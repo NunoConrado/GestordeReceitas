@@ -382,7 +382,7 @@ BEGIN
 END$$
 
 -- execucao: começa sempre em curso, com atribuição vigente de uma versão
--- aprovada, numa máquina ativa (RN12)
+-- aprovada, numa máquina ativa e sem outro lote em curso (RN12)
 CREATE TRIGGER trg_execucao_bi BEFORE INSERT ON execucao
 FOR EACH ROW
 BEGIN
@@ -390,14 +390,16 @@ BEGIN
   DECLARE v_fim DATETIME;
   DECLARE v_estado_versao VARCHAR(20);
   DECLARE v_estado_maquina VARCHAR(20);
+  DECLARE v_id_maquina INT UNSIGNED;
+  DECLARE v_n INT DEFAULT 0;
   SET NEW.estado = 'EM_CURSO';
   SET NEW.fim = NULL;
   SET NEW.quantidade = NULL;
   IF NEW.inicio IS NULL THEN
     SET NEW.inicio = NOW();
   END IF;
-  SELECT a.data_inicio, a.data_fim, v.estado, m.estado
-    INTO v_inicio, v_fim, v_estado_versao, v_estado_maquina
+  SELECT a.data_inicio, a.data_fim, v.estado, m.estado, a.id_maquina
+    INTO v_inicio, v_fim, v_estado_versao, v_estado_maquina, v_id_maquina
     FROM atribuicao a
     JOIN versao_receita v ON v.id_versao = a.id_versao
     JOIN maquina m ON m.id_maquina = a.id_maquina
@@ -409,6 +411,12 @@ BEGIN
   END IF;
   IF v_estado_maquina <> 'ATIVA' THEN
     SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'RN12: a máquina não está ativa.';
+  END IF;
+  SELECT COUNT(*) INTO v_n
+    FROM execucao e JOIN atribuicao a ON a.id_atribuicao = e.id_atribuicao
+   WHERE e.estado = 'EM_CURSO' AND a.id_maquina = v_id_maquina;
+  IF v_n > 0 THEN
+    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'RN12: a máquina já tem um lote em curso.';
   END IF;
 END$$
 
