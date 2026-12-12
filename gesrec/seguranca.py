@@ -33,7 +33,6 @@ PERMISSOES = {
     "atribuicoes.gerir": {"TECNICO"},
     "operador": {"OPERADOR"},
     "auditoria": {"APROVADOR", "ADMIN"},
-    "exportar": {"TECNICO", "APROVADOR", "ADMIN"},
 }
 
 # Menu de cada perfil (RI02): as opções não permitidas nem aparecem.

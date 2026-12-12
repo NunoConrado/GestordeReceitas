@@ -212,7 +212,7 @@ def comparar():
 # ----------------------------------------------------------------- exportações
 
 @bp.route("/versoes/<int:id_versao>/exportar.csv")
-@seguranca.requer("exportar")
+@seguranca.requer("receitas.ver")
 def versao_csv(id_versao):
     bd = obter_bd()
     v = receitas.obter_versao(bd, id_versao)
@@ -223,7 +223,7 @@ def versao_csv(id_versao):
 
 
 @bp.route("/versoes/<int:id_versao>/ficha.pdf")
-@seguranca.requer("exportar")
+@seguranca.requer("receitas.ver")
 def versao_pdf(id_versao):
     bd = obter_bd()
     v = receitas.obter_versao(bd, id_versao)

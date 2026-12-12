@@ -139,7 +139,7 @@ def lotes():
 
 
 @bp.route("/lotes/exportar.csv")
-@seguranca.requer("exportar")
+@seguranca.requer("auditoria", "receitas.ver")
 def lotes_csv():
     de, ate, _ = _filtros_lotes()
     itens, _p = producao.listar_lotes(obter_bd(), q=request.args.get("q", ""), estado=request.args.get("estado", ""),
@@ -156,7 +156,7 @@ def lote(codigo):
 
 
 @bp.route("/lotes/<codigo>/relatorio.pdf")
-@seguranca.requer("exportar")
+@seguranca.requer("auditoria", "receitas.ver")
 def lote_pdf(codigo):
     cab, params = producao.rastreabilidade(obter_bd(), codigo)
     return Response(exportacao.pdf_relatorio_lote(cab, params, g.utilizador["nome"]), mimetype="application/pdf",

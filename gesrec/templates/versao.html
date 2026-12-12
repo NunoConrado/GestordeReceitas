@@ -8,10 +8,8 @@
     <h1><span class="mono">{{ v.receita_codigo }}</span> versão {{ v.numero_versao }}</h1></div>
   <div class="acoes">
     {% if v.estado == 'RASCUNHO' and pode('versoes.editar') %}<a class="btn" href="{{ url_for('receitas.versao_editar', id_versao=v.id_versao) }}">Editar parâmetros</a>{% endif %}
-    {% if pode('exportar') %}
     <a class="btn btn-sec" href="{{ url_for('receitas.versao_pdf', id_versao=v.id_versao) }}">Ficha em PDF</a>
     <a class="btn btn-sec" href="{{ url_for('receitas.versao_csv', id_versao=v.id_versao) }}">Exportar CSV</a>
-    {% endif %}
   </div>
 </div>
 

@@ -3,7 +3,7 @@
 {% block titulo %}Lotes{% endblock %}
 {% block conteudo %}
 <div class="pagina-cab"><div><h1>Lotes e rastreabilidade</h1><p class="sub">De cada lote, a máquina, a versão da receita, quem a aprovou e os valores usados.</p></div>
-  {% if pode('exportar') %}<div class="acoes"><a class="btn btn-sec" href="{{ url_for('producao.lotes_csv', q=q, estado=estado, maquina=maquina, de=de, ate=ate) }}">Exportar CSV</a></div>{% endif %}</div>
+  <div class="acoes"><a class="btn btn-sec" href="{{ url_for('producao.lotes_csv', q=q, estado=estado, maquina=maquina, de=de, ate=ate) }}">Exportar CSV</a></div></div>
 <form class="filtros" method="get">
   <div class="campo larga"><label for="q">Pesquisar</label><input type="search" id="q" name="q" value="{{ q }}" placeholder="Código do lote ou receita"></div>
   <div class="campo"><label for="maquina">Máquina</label><select id="maquina" name="maquina"><option value="">Todas</option>{% for m in maquinas %}<option value="{{ m.id_maquina }}" {{ 'selected' if maquina == m.id_maquina }}>{{ m.codigo }}</option>{% endfor %}</select></div>

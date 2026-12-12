@@ -4,7 +4,7 @@
 {% block conteudo %}
 <div class="pagina-cab"><div><p class="migalhas"><a href="{{ url_for('producao.lotes') }}">Lotes</a></p>
   <h1>Lote <span class="mono">{{ cab.codigo_lote }}</span> {{ selo(cab.estado_execucao) }}</h1></div>
-  {% if pode('exportar') %}<div class="acoes"><a class="btn btn-sec" href="{{ url_for('producao.lote_pdf', codigo=cab.codigo_lote) }}">Relatório em PDF</a></div>{% endif %}</div>
+  <div class="acoes"><a class="btn btn-sec" href="{{ url_for('producao.lote_pdf', codigo=cab.codigo_lote) }}">Relatório em PDF</a></div></div>
 <dl class="legenda">
   <div><dt>Receita</dt><dd class="grande">{{ cab.receita_nome }}</dd></div>
   <div><dt>Máquina</dt><dd class="mono">{{ cab.maquina }}</dd></div>

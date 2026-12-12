@@ -250,15 +250,15 @@ pre.json { background: var(--tinta); color: #e8eef3; padding: 14px 16px; border-
 
 /* -------------------------------------------------------------------- ecrãs pequenos */
 @media (max-width: 860px) {
-  .cols-2, .cols-3, .cols-4, .cols-2-1, .form-grelha { grid-template-columns: 1fr; }
+  .cols-2, .cols-3, .cols-4, .cols-2-1, .form-grelha { grid-template-columns: minmax(0, 1fr); }
   .cols-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .topo-in { flex-wrap: wrap; gap: 4px 16px; padding: 8px 16px 0; }
   .principal { order: 3; flex-basis: 100%; }
   .utilizador { margin-left: auto; }
-  .legenda { grid-template-columns: 1fr 1fr; }
+  .legenda { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .legenda > div { border-right: 1px solid var(--tinta) !important; border-bottom: 1px solid var(--tinta) !important; }
   .legenda .carimbo { grid-row: auto; }
-  .param-op { grid-template-columns: 1fr; }
+  .param-op { grid-template-columns: minmax(0, 1fr); }
   h1 { font-size: 26px; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
