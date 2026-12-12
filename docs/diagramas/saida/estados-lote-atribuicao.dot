@@ -1,0 +1,29 @@
+digraph lote {
+  rankdir=TB; nodesep=1.1; ranksep=0.8; splines=true; compound=true;
+
+  graph [fontname="Carlito", fontsize=12, bgcolor="white", pad=0.25];
+  node  [fontname="Carlito", fontsize=11.5, shape=plain, fontcolor="#1d2a35"];
+  edge  [fontname="Carlito", fontsize=11.5, color="#1d2a35", fontcolor="#5b6a77", arrowsize=0.8, labelfontname="Carlito", labelfontsize=12.5, labelfontcolor="#1d2a35"];
+  subgraph cluster_lote { label=<<B>Lote (execução)</B>>; labeljust=l; fontsize=14; color="#9aa5ae"; style="rounded,dashed"; margin=18;
+    ini1 [shape=circle, style=filled, fillcolor="#1d2a35", color="#1d2a35", width=0.22, fixedsize=true, label=""];
+    f1 [shape=doublecircle, style=filled, fillcolor="#1d2a35", color="#1d2a35", width=0.17, fixedsize=true, label=""];
+    f2 [shape=doublecircle, style=filled, fillcolor="#1d2a35", color="#1d2a35", width=0.17, fixedsize=true, label=""];
+    curso [shape=box, style="rounded,filled", fillcolor="#e6edfa", color="#1f3f8f", fontsize=14, margin="0.28,0.14", label="Em curso"];
+    concluida [shape=box, style="rounded,filled", fillcolor="#e6edfa", color="#1f3f8f", fontsize=14, margin="0.28,0.14", label="Concluída"];
+    interrompida [shape=box, style="rounded,filled", fillcolor="#e6edfa", color="#1f3f8f", fontsize=14, margin="0.28,0.14", label="Interrompida"];
+  }
+  subgraph cluster_atrib { label=<<B>Atribuição</B>>; labeljust=l; fontsize=14; color="#9aa5ae"; style="rounded,dashed"; margin=18;
+    ini2 [shape=circle, style=filled, fillcolor="#1d2a35", color="#1d2a35", width=0.22, fixedsize=true, label=""];
+    f3 [shape=doublecircle, style=filled, fillcolor="#1d2a35", color="#1d2a35", width=0.17, fixedsize=true, label=""];
+    vigente [shape=box, style="rounded,filled", fillcolor="#e6edfa", color="#1f3f8f", fontsize=14, margin="0.28,0.14", label="Vigente\n(sem data de fim)"];
+    terminada [shape=box, style="rounded,filled", fillcolor="#e6edfa", color="#1f3f8f", fontsize=14, margin="0.28,0.14", label="Terminada\n(com data de fim)"];
+  }
+  ini1 -> curso [label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="2" BGCOLOR="white"><TR><TD><FONT POINT-SIZE="12" COLOR="#1d2a35">iniciar lote<BR/>[atribuição vigente, máquina ativa,<BR/>nenhum outro lote em curso] (RN12)</FONT></TD></TR></TABLE>>];
+  curso -> concluida [label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="2" BGCOLOR="white"><TR><TD><FONT POINT-SIZE="12" COLOR="#1d2a35">concluir<BR/>[quantidade indicada]</FONT></TD></TR></TABLE>>];
+  curso -> interrompida [label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="2" BGCOLOR="white"><TR><TD><FONT POINT-SIZE="12" COLOR="#1d2a35">interromper<BR/>[motivo indicado]</FONT></TD></TR></TABLE>>];
+  concluida -> f1;
+  interrompida -> f2;
+  ini2 -> vigente [label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="2" BGCOLOR="white"><TR><TD><FONT POINT-SIZE="12" COLOR="#1d2a35">atribuir [versão aprovada, máquina ativa,<BR/>sem outra aberta da mesma receita]<BR/>(RN09, RN10)</FONT></TD></TR></TABLE>>];
+  vigente -> terminada [label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="2" BGCOLOR="white"><TR><TD><FONT POINT-SIZE="12" COLOR="#1d2a35">revogar<BR/>ou obsoletar a versão (RN11)</FONT></TD></TR></TABLE>>];
+  terminada -> f3;
+}

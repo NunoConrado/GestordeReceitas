@@ -1,0 +1,23 @@
+digraph versao {
+  rankdir=TB; nodesep=1.5; ranksep=0.6; splines=true;
+
+  graph [fontname="Carlito", fontsize=12, bgcolor="white", pad=0.25];
+  node  [fontname="Carlito", fontsize=11.5, shape=plain, fontcolor="#1d2a35"];
+  edge  [fontname="Carlito", fontsize=11.5, color="#1d2a35", fontcolor="#5b6a77", arrowsize=0.8, labelfontname="Carlito", labelfontsize=12.5, labelfontcolor="#1d2a35"];
+  ini [shape=circle, style=filled, fillcolor="#1d2a35", color="#1d2a35", width=0.22, fixedsize=true, label=""];
+  f1 [shape=doublecircle, style=filled, fillcolor="#1d2a35", color="#1d2a35", width=0.17, fixedsize=true, label=""];
+  f2 [shape=doublecircle, style=filled, fillcolor="#1d2a35", color="#1d2a35", width=0.17, fixedsize=true, label=""];
+  rascunho [shape=box, style="rounded,filled", fillcolor="#e6edfa", color="#1f3f8f", fontsize=14, margin="0.28,0.14", label="Rascunho"];
+  revisao [shape=box, style="rounded,filled", fillcolor="#e6edfa", color="#1f3f8f", fontsize=14, margin="0.28,0.14", label="Em revisão"];
+  aprovada [shape=box, style="rounded,filled", fillcolor="#e6edfa", color="#1f3f8f", fontsize=14, margin="0.28,0.14", label="Aprovada"];
+  rejeitada [shape=box, style="rounded,filled", fillcolor="#e6edfa", color="#1f3f8f", fontsize=14, margin="0.28,0.14", label="Rejeitada"];
+  obsoleta [shape=box, style="rounded,filled", fillcolor="#e6edfa", color="#1f3f8f", fontsize=14, margin="0.28,0.14", label="Obsoleta"];
+  ini -> rascunho [label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="2" BGCOLOR="white"><TR><TD><FONT POINT-SIZE="12" COLOR="#1d2a35">criar versão<BR/>(nova ou copiada de outra)</FONT></TD></TR></TABLE>>];
+  rascunho -> rascunho [label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="2" BGCOLOR="white"><TR><TD><FONT POINT-SIZE="12" COLOR="#1d2a35">editar os valores (RN02)</FONT></TD></TR></TABLE>>, tailport=e, headport=e];
+  rascunho -> revisao [label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="2" BGCOLOR="white"><TR><TD><FONT POINT-SIZE="12" COLOR="#1d2a35">submeter<BR/>[pelo menos 1 parâmetro] (RN06)</FONT></TD></TR></TABLE>>];
+  revisao -> aprovada [label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="2" BGCOLOR="white"><TR><TD><FONT POINT-SIZE="12" COLOR="#1d2a35">aprovar<BR/>[aprovador ≠ criador] (RN04)</FONT></TD></TR></TABLE>>];
+  revisao -> rejeitada [label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="2" BGCOLOR="white"><TR><TD><FONT POINT-SIZE="12" COLOR="#1d2a35">rejeitar<BR/>[com comentário] (RN05)</FONT></TD></TR></TABLE>>];
+  aprovada -> obsoleta [label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="2" BGCOLOR="white"><TR><TD><FONT POINT-SIZE="12" COLOR="#1d2a35">obsoletar [com motivo] (RN05)<BR/>/ termina as atribuições abertas (RN11)</FONT></TD></TR></TABLE>>];
+  rejeitada -> f1;
+  obsoleta -> f2;
+}
