@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="pt-PT"><head><meta charset="utf-8"><title>Utilizador: criar e editar · mockup · GesRec</title>
+<link rel="stylesheet" href="../wireframe.css"></head>
+<body><div class="folha">
+<div class="navega"><a href="../index.html">Todos os ecrãs</a><a href="13-utilizadores.html">« Utilizadores</a><span class="sep"></span></div>
+<h1>14. Utilizador: criar e editar</h1>
+<p class="meta"><b>Casos de uso:</b> UC02 · <b>Requisitos:</b> RF02, RF03, RS02, RS03, RS12 · <b>Regras de negócio:</b> RN16</p>
+<p class="meta">O formulário do Administrador para criar uma conta ou editar uma que existe.</p>
+<div class="moldura" id="moldura"><div class="ecra " style="width:1100px"><div class="topo"><div class="logo"><b></b>GesRec</div><div class="menu rel"><span class="">Início</span><span class="ativo">Utilizadores</span><span class="">Máquinas</span><span class="">Lotes</span><span class="">Auditoria</span></div><div class="quem"><u>Marta Oliveira</u> &nbsp;|&nbsp; Administrador &nbsp;|&nbsp; <u>Sair</u></div></div><div class="corpo"><p class="migalhas">Utilizadores</p><h2 class="t">Novo utilizador</h2><div class="painel"><div class="linha"><div class="col rel"><i class="n esq">1</i><div class="campo rel"><label>Nome completo</label><div class="entrada ">&nbsp;</div></div></div><div class="col"><div class="campo rel"><label>Nome de utilizador</label><div class="entrada ">&nbsp;</div><p class="ajuda">Letras minúsculas, números, ponto, hífen ou sublinhado.</p></div></div></div>
+      <div class="linha"><div class="col"><div class="campo rel"><label>E-mail</label><div class="entrada ">&nbsp;</div></div></div><div class="col"><div class="campo rel"><label>Perfil</label><div class="entrada cheia sel">Escolher…</div></div></div></div>
+      <div class="rel"><i class="n esq">2</i><div class="campo rel"><label>Palavra-passe inicial</label><div class="entrada ">&nbsp;</div><p class="ajuda">Pelo menos 10 caracteres, com letras e números.</p></div></div>
+      <div class="rel"><i class="n esq">3</i><div class="campo rel"><label>Conta (só ao editar)</label><div class="entrada cheia sel">Ativa</div><p class="ajuda">As contas não se apagam: desativam-se, para manter o histórico.</p></div></div>
+      <div class="linha" style="margin-top:6px"><span class="btn p">Guardar</span><span class="btn">Cancelar</span></div></div></div></div></div>
+<ol class="legenda-notas"><li><i class="n fora">1</i><span>Só se guardam o nome, o nome de utilizador e o e-mail de cada pessoa (RS12). O nome de utilizador não se altera depois de criado.</span></li><li><i class="n fora">2</i><span>A palavra-passe inicial tem de ter pelo menos 10 caracteres, com letras e números; na base de dados fica só o resumo criptográfico (RS02, RS03). Ao editar, o campo é opcional e serve para repor a palavra-passe e desbloquear a conta.</span></li><li><i class="n fora">3</i><span>Ao editar aparece o campo «Conta», para desativar. As contas não se apagam, para manter o histórico (RN16). O Administrador não se desativa nem muda o seu próprio perfil, para o sistema nunca ficar sem quem o administre.</span></li></ol>
+</div></body></html>
