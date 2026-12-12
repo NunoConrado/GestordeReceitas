@@ -1,0 +1,245 @@
+{
+ "commits": [
+  {
+   "hash": "f78e339",
+   "data": "12/12/2026 23:28",
+   "autor": "Claude",
+   "pais": [
+    "8e48a22bb68b3bf3b75f0b141b584f03bef7e691"
+   ],
+   "refs": [
+    "HEAD -> docs/relatorio"
+   ],
+   "assunto": "Acrescenta a medição de desempenho com 10 000 versões e 100 000 execuções (RNF01 e RNF02)"
+  },
+  {
+   "hash": "8e48a22",
+   "data": "12/12/2026 23:22",
+   "autor": "Claude",
+   "pais": [
+    "0b8e8ea7cd006d6d31605e51c615a0e58699e421"
+   ],
+   "refs": [],
+   "assunto": "Corrige os wireframes para coincidirem com os dados de exemplo e com o protótipo"
+  },
+  {
+   "hash": "0b8e8ea",
+   "data": "12/12/2026 23:12",
+   "autor": "Claude",
+   "pais": [
+    "b2b4d08e43dd8ba590d4f66020ce0c6b85413815"
+   ],
+   "refs": [
+    "docs/diagramas"
+   ],
+   "assunto": "Acrescenta os diagramas: casos de uso, processos, classes, modelo de dados e estados"
+  },
+  {
+   "hash": "b2b4d08",
+   "data": "12/12/2026 22:58",
+   "autor": "Claude",
+   "pais": [
+    "b53d0b301501db06b180a45dc94e5eaaf53b4f00"
+   ],
+   "refs": [
+    "feature/aplicacao"
+   ],
+   "assunto": "Acrescenta os mockups dos ecrãs principais"
+  },
+  {
+   "hash": "b53d0b3",
+   "data": "12/12/2026 22:51",
+   "autor": "Claude",
+   "pais": [
+    "ce959feaefcecef75b0cd21a828144b9e1307a14"
+   ],
+   "refs": [],
+   "assunto": "Amplia as capturas de ecrã e evita que o ecrã do operador salte para o fim"
+  },
+  {
+   "hash": "ce959fe",
+   "data": "12/12/2026 22:48",
+   "autor": "Claude",
+   "pais": [
+    "4bb1da298abd84ea9ec5d6725aa229d2e0e7ecd4"
+   ],
+   "refs": [],
+   "assunto": "Acrescenta os testes dos fluxos de trabalho e os testes em navegador real"
+  },
+  {
+   "hash": "4bb1da2",
+   "data": "12/12/2026 22:48",
+   "autor": "Claude",
+   "pais": [
+    "18cc9e20cf359f29b5506f3339099a78e5ce1da8"
+   ],
+   "refs": [],
+   "assunto": "Acrescenta os testes de segurança e dos utilitários da aplicação"
+  },
+  {
+   "hash": "18cc9e2",
+   "data": "12/12/2026 22:48",
+   "autor": "Claude",
+   "pais": [
+    "6c6a0eb5156c4bd71daad89d417c19efeca363e1"
+   ],
+   "refs": [],
+   "assunto": "Simplifica as permissões de exportação e corrige as colunas em ecrãs estreitos"
+  },
+  {
+   "hash": "6c6a0eb",
+   "data": "12/12/2026 22:39",
+   "autor": "Claude",
+   "pais": [
+    "e73b4730e4f610c2cc9be05db9fecf04f0cce6be"
+   ],
+   "refs": [],
+   "assunto": "Acrescenta o script de capturas de ecrã e a versão anterior do relatório"
+  },
+  {
+   "hash": "ffcdf07",
+   "data": "12/12/2026 22:39",
+   "autor": "Claude",
+   "pais": [
+    "eaf8277dc34b3becabe498cfe64a9bd5c8135d38"
+   ],
+   "refs": [
+    "correcao/um-lote-por-maquina"
+   ],
+   "assunto": "Acrescenta à RN12 a regra de um só lote em curso por máquina"
+  },
+  {
+   "hash": "560e5c7",
+   "data": "12/12/2026 22:39",
+   "autor": "Claude",
+   "pais": [
+    "eaf8277dc34b3becabe498cfe64a9bd5c8135d38",
+    "ffcdf072a6a2815abd6fc8cdacdc91b4be70f54f"
+   ],
+   "refs": [
+    "origin/main",
+    "origin/HEAD",
+    "main"
+   ],
+   "assunto": "Junta a correção da regra de um lote por máquina"
+  },
+  {
+   "hash": "e73b473",
+   "data": "12/12/2026 22:39",
+   "autor": "Claude",
+   "pais": [
+    "28b441c5eef0aa45d1749117d56a27e1cc49d3e6"
+   ],
+   "refs": [],
+   "assunto": "Acrescenta os ecrãs, o estilo e o JavaScript de apoio"
+  },
+  {
+   "hash": "28b441c",
+   "data": "12/12/2026 22:39",
+   "autor": "Claude",
+   "pais": [
+    "190506278711b1ae30f0fe52ebcc3423bf86b60c"
+   ],
+   "refs": [],
+   "assunto": "Acrescenta as rotas da aplicação (Flask)"
+  },
+  {
+   "hash": "1905062",
+   "data": "12/12/2026 22:39",
+   "autor": "Claude",
+   "pais": [
+    "da90d4bd4b2861732005c5430527006d7b74efbb"
+   ],
+   "refs": [],
+   "assunto": "Acrescenta a camada de dados, a segurança e a lógica de negócio"
+  },
+  {
+   "hash": "da90d4b",
+   "data": "12/12/2026 22:39",
+   "autor": "Claude",
+   "pais": [
+    "560e5c7c7aaba8a2badbf3c1cb2d0e4f95bd79f6"
+   ],
+   "refs": [],
+   "assunto": "Acrescenta os tipos de letra B612 e Barlow Semi Condensed"
+  },
+  {
+   "hash": "b65822c",
+   "data": "12/12/2026 22:23",
+   "autor": "Claude",
+   "pais": [
+    "000da0575a67b71c6a3177f189e76f1626358f17"
+   ],
+   "refs": [
+    "feature/base-de-dados"
+   ],
+   "assunto": "Adiciona testes automáticos às regras de negócio da base de dados"
+  },
+  {
+   "hash": "eaf8277",
+   "data": "12/12/2026 22:23",
+   "autor": "Claude",
+   "pais": [
+    "7dbe7e57f181265164da445e10b4f03c7415213e",
+    "b65822c87594d70716e3c7824f7750f5b47f3aa0"
+   ],
+   "refs": [],
+   "assunto": "Junta a base de dados e os respetivos testes"
+  },
+  {
+   "hash": "000da05",
+   "data": "12/12/2026 22:23",
+   "autor": "Claude",
+   "pais": [
+    "7dbe7e57f181265164da445e10b4f03c7415213e"
+   ],
+   "refs": [],
+   "assunto": "Adiciona o script da base de dados (9 tabelas, 2 ligações N:N)"
+  },
+  {
+   "hash": "7dbe7e5",
+   "data": "17/11/2026 15:03",
+   "autor": "NunoConrado",
+   "pais": [],
+   "refs": [
+    "grafted"
+   ],
+   "assunto": "Initial commit"
+  }
+ ],
+ "ramos": [
+  "correcao/um-lote-por-maquina",
+  "docs/diagramas",
+  "docs/relatorio",
+  "feature/aplicacao",
+  "feature/base-de-dados",
+  "main"
+ ],
+ "etiquetas": [],
+ "grafico": [
+  "* f78e339 (HEAD -> docs/relatorio) Acrescenta a medição de desempenho com 10 000 versões e 100 000 execuções (RNF01 e RNF02)",
+  "* 8e48a22 Corrige os wireframes para coincidirem com os dados de exemplo e com o protótipo",
+  "* 0b8e8ea (docs/diagramas) Acrescenta os diagramas: casos de uso, processos, classes, modelo de dados e estados",
+  "* b2b4d08 (feature/aplicacao) Acrescenta os mockups dos ecrãs principais",
+  "* b53d0b3 Amplia as capturas de ecrã e evita que o ecrã do operador salte para o fim",
+  "* ce959fe Acrescenta os testes dos fluxos de trabalho e os testes em navegador real",
+  "* 4bb1da2 Acrescenta os testes de segurança e dos utilitários da aplicação",
+  "* 18cc9e2 Simplifica as permissões de exportação e corrige as colunas em ecrãs estreitos",
+  "* 6c6a0eb Acrescenta o script de capturas de ecrã e a versão anterior do relatório",
+  "* e73b473 Acrescenta os ecrãs, o estilo e o JavaScript de apoio",
+  "* 28b441c Acrescenta as rotas da aplicação (Flask)",
+  "* 1905062 Acrescenta a camada de dados, a segurança e a lógica de negócio",
+  "* da90d4b Acrescenta os tipos de letra B612 e Barlow Semi Condensed",
+  "*   560e5c7 (origin/main, origin/HEAD, main) Junta a correção da regra de um lote por máquina",
+  "|\\  ",
+  "| * ffcdf07 (correcao/um-lote-por-maquina) Acrescenta à RN12 a regra de um só lote em curso por máquina",
+  "|/  ",
+  "*   eaf8277 Junta a base de dados e os respetivos testes",
+  "|\\  ",
+  "| * b65822c (feature/base-de-dados) Adiciona testes automáticos às regras de negócio da base de dados",
+  "| * 000da05 Adiciona o script da base de dados (9 tabelas, 2 ligações N:N)",
+  "|/  ",
+  "* 7dbe7e5 (grafted) Initial commit"
+ ],
+ "ficheiros_seguidos": 161
+}

@@ -1,0 +1,640 @@
+{
+ "total": 261,
+ "ficheiros": {
+  "test_bd_regras.py": {
+   "total": 51,
+   "funcoes": [
+    {
+     "nome": "test_nove_tabelas_e_duas_ligacoes_nn",
+     "casos": 1,
+     "doc": ""
+    },
+    {
+     "nome": "test_numero_de_gatilhos_vistas_e_restricoes",
+     "casos": 1,
+     "doc": ""
+    },
+    {
+     "nome": "test_motor_e_codificacao",
+     "casos": 1,
+     "doc": ""
+    },
+    {
+     "nome": "test_dados_de_exemplo",
+     "casos": 1,
+     "doc": ""
+    },
+    {
+     "nome": "test_rn04_criador_nao_aprova",
+     "casos": 1,
+     "doc": ""
+    },
+    {
+     "nome": "test_rn02_nao_se_altera_parametro_de_versao_aprovada",
+     "casos": 1,
+     "doc": ""
+    },
+    {
+     "nome": "test_rn02_versoes_fora_do_rascunho_ficam_fixas",
+     "casos": 4,
+     "doc": ""
+    },
+    {
+     "nome": "test_rn02_rascunho_edita_se_normalmente",
+     "casos": 1,
+     "doc": ""
+    },
+    {
+     "nome": "test_rn03_numeracao_sequencial_e_identidade_fixa",
+     "casos": 1,
+     "doc": ""
+    },
+    {
+     "nome": "test_rn01_versao_nasce_em_rascunho",
+     "casos": 1,
+     "doc": ""
+    },
+    {
+     "nome": "test_rn01_transicoes_proibidas",
+     "casos": 7,
+     "doc": ""
+    },
+    {
+     "nome": "test_rn01_ciclo_completo_permitido",
+     "casos": 1,
+     "doc": ""
+    },
+    {
+     "nome": "test_rn05_rejeicao_exige_comentario_e_obsolescencia_exige_motivo",
+     "casos": 1,
+     "doc": ""
+    },
+    {
+     "nome": "test_rn06_submeter_exige_parametros",
+     "casos": 1,
+     "doc": ""
+    },
+    {
+     "nome": "test_rn07_limites_absolutos_e_coerencia",
+     "casos": 1,
+     "doc": ""
+    },
+    {
+     "nome": "test_rn08_parametro_so_uma_vez_por_versao",
+     "casos": 1,
+     "doc": ""
+    },
+    {
+     "nome": "test_rn09_so_versoes_aprovadas_e_maquinas_ativas",
+     "casos": 1,
+     "doc": ""
+    },
+    {
+     "nome": "test_rn10_uma_atribuicao_aberta_por_maquina_e_receita",
+     "casos": 1,
+     "doc": ""
+    },
+    {
+     "nome": "test_rn11_obsoletar_termina_atribuicoes_em_aberto",
+     "casos": 1,
+     "doc": ""
+    },
+    {
+     "nome": "test_rn11_atribuicao_so_se_termina",
+     "casos": 1,
+     "doc": ""
+    },
+    {
+     "nome": "test_rn12_execucao_exige_atribuicao_vigente",
+     "casos": 1,
+     "doc": ""
+    },
+    {
+     "nome": "test_rn12_um_lote_em_curso_por_maquina",
+     "casos": 1,
+     "doc": ""
+    },
+    {
+     "nome": "test_rn12_execucao_recusada_em_maquina_fora_de_servico",
+     "casos": 1,
+     "doc": ""
+    },
+    {
+     "nome": "test_rn13_execucao_terminada_nao_se_altera",
+     "casos": 1,
+     "doc": ""
+    },
+    {
+     "nome": "test_rn13_conclusao_exige_quantidade",
+     "casos": 1,
+     "doc": ""
+    },
+    {
+     "nome": "test_rn14_codigo_de_lote_unico",
+     "casos": 1,
+     "doc": ""
+    },
+    {
+     "nome": "test_rn15_auditoria_so_se_insere",
+     "casos": 1,
+     "doc": ""
+    },
+    {
+     "nome": "test_rn16_nao_se_apagam_dados_com_historico",
+     "casos": 1,
+     "doc": ""
+    },
+    {
+     "nome": "test_rn16_parametro_desativado_nao_entra_em_versoes",
+     "casos": 1,
+     "doc": ""
+    },
+    {
+     "nome": "test_conta_da_aplicacao_tem_privilegios_minimos",
+     "casos": 1,
+     "doc": ""
+    },
+    {
+     "nome": "test_as_oito_consultas_existem",
+     "casos": 1,
+     "doc": ""
+    },
+    {
+     "nome": "test_consultas_devolvem_o_esperado",
+     "casos": 8,
+     "doc": ""
+    },
+    {
+     "nome": "test_q4_diferencas_entre_versoes",
+     "casos": 1,
+     "doc": ""
+    },
+    {
+     "nome": "test_q7_e_q6_valores",
+     "casos": 1,
+     "doc": ""
+    },
+    {
+     "nome": "test_ciclo_de_vida_completo_numa_transacao",
+     "casos": 1,
+     "doc": "Uma versão nova percorre tudo, desde o rascunho até ao lote concluído."
+    }
+   ],
+   "doc_modulo": "Testes à base de dados: estrutura, dados de exemplo, regras de negócio e consultas.\n\nCada teste corre numa transação que se desfaz no fim. A coluna «Regra» da secção de\ntestes do relatório corresponde aos códigos RNxx usados aqui."
+  },
+  "test_e2e_navegador.py": {
+   "total": 17,
+   "funcoes": [
+    {
+     "nome": "test_paginas_carregam_sem_erros_na_consola_nem_violacoes_de_csp",
+     "casos": 1,
+     "doc": ""
+    },
+    {
+     "nome": "test_tipos_de_letra_proprios_carregam",
+     "casos": 1,
+     "doc": ""
+    },
+    {
+     "nome": "test_editor_assinala_valores_invalidos_na_hora",
+     "casos": 1,
+     "doc": ""
+    },
+    {
+     "nome": "test_enter_no_editor_guarda_em_vez_de_retirar_uma_linha",
+     "casos": 1,
+     "doc": ""
+    },
+    {
+     "nome": "test_concluir_lote_pede_quantidade_e_confirmacao",
+     "casos": 1,
+     "doc": ""
+    },
+    {
+     "nome": "test_rejeitar_versao_exige_comentario_e_confirmacao",
+     "casos": 1,
+     "doc": ""
+    },
+    {
+     "nome": "test_dialogo_fecha_com_escape_sem_executar_a_acao",
+     "casos": 1,
+     "doc": ""
+    },
+    {
+     "nome": "test_ecra_do_operador_no_tablet_tem_alvos_grandes_e_nao_transborda",
+     "casos": 1,
+     "doc": ""
+    },
+    {
+     "nome": "test_ecra_do_operador_abre_no_topo_com_o_foco_no_codigo_do_lote",
+     "casos": 1,
+     "doc": "O leitor de códigos de barras escreve no campo do lote, mas a página não salta para o fim."
+    },
+    {
+     "nome": "test_operador_chega_a_receita_da_maquina_em_poucos_cliques_rnf03",
+     "casos": 1,
+     "doc": "Depois de iniciar sessão (que não conta), o Operador chega à receita da máquina em, no máximo, 3 cliques."
+    },
+    {
+     "nome": "test_ecras_pequenos_nao_transbordam_na_horizontal",
+     "casos": 5,
+     "doc": ""
+    },
+    {
+     "nome": "test_foco_do_teclado_fica_visivel_e_ha_ligacao_para_saltar",
+     "casos": 1,
+     "doc": ""
+    },
+    {
+     "nome": "test_contraste_do_texto_principal",
+     "casos": 1,
+     "doc": "O texto e as etiquetas de estado têm de cumprir o contraste AA (4,5 para 1) do WCAG."
+    }
+   ],
+   "doc_modulo": "Testes de ponta a ponta, num navegador real (Chrome, através do Playwright).\n\nVão ao que os testes HTTP não veem: JavaScript, caixas de confirmação, política de segurança de conteúdo,\ntipos de letra, tamanho dos botões no tablet e ecrãs pequenos. Se o Playwright ou o Chrome não estiverem\ninstalados, estes testes são ignorados.\n\nVariável de ambiente: CHROME_PATH (por omissão /usr/bin/google-chrome)."
+  },
+  "test_fluxos_app.py": {
+   "total": 36,
+   "funcoes": [
+    {
+     "nome": "test_ciclo_completo_da_receita_ao_lote",
+     "casos": 1,
+     "doc": ""
+    },
+    {
+     "nome": "test_editor_recusa_valores_invalidos_e_nao_grava_nada",
+     "casos": 1,
+     "doc": ""
+    },
+    {
+     "nome": "test_editor_aceita_virgula_decimal_e_acrescenta_e_retira_linhas",
+     "casos": 1,
+     "doc": ""
+    },
+    {
+     "nome": "test_botao_por_omissao_do_editor_guarda_e_nao_retira",
+     "casos": 1,
+     "doc": "Se o utilizador carregar em Enter, o formulário usa o primeiro botão: tem de ser o de guardar."
+    },
+    {
+     "nome": "test_submeter_sem_parametros_e_recusado_rn06",
+     "casos": 1,
+     "doc": ""
+    },
+    {
+     "nome": "test_rejeicao_exige_comentario_rn05",
+     "casos": 1,
+     "doc": ""
+    },
+    {
+     "nome": "test_quem_criou_a_versao_nao_a_aprova_rn04",
+     "casos": 1,
+     "doc": ""
+    },
+    {
+     "nome": "test_aprovados_pendentes_aparecem_na_fila_do_aprovador",
+     "casos": 1,
+     "doc": ""
+    },
+    {
+     "nome": "test_nova_versao_copia_os_valores_e_salta_parametros_desativados",
+     "casos": 1,
+     "doc": ""
+    },
+    {
+     "nome": "test_falha_a_meio_de_uma_operacao_nao_deixa_nada_gravado_rnf06",
+     "casos": 1,
+     "doc": "Criar uma versão com cópia faz três gravações: a versão, os parâmetros copiados e o registo de auditoria."
+    },
+    {
+     "nome": "test_comparar_versoes",
+     "casos": 1,
+     "doc": ""
+    },
+    {
+     "nome": "test_comparar_versoes_de_receitas_diferentes_e_recusado",
+     "casos": 1,
+     "doc": ""
+    },
+    {
+     "nome": "test_atribuicao_regras_rn09_rn10",
+     "casos": 1,
+     "doc": ""
+    },
+    {
+     "nome": "test_atribuicao_agendada_nao_e_vigente_ainda",
+     "casos": 1,
+     "doc": ""
+    },
+    {
+     "nome": "test_revogar_atribuicao_rn11",
+     "casos": 1,
+     "doc": ""
+    },
+    {
+     "nome": "test_obsoletar_termina_atribuicoes_rn11",
+     "casos": 1,
+     "doc": ""
+    },
+    {
+     "nome": "test_nao_se_obsoleta_nem_revoga_com_lote_em_curso",
+     "casos": 1,
+     "doc": ""
+    },
+    {
+     "nome": "test_operador_regras_rn12_rn13_rn14",
+     "casos": 1,
+     "doc": ""
+    },
+    {
+     "nome": "test_interromper_lote_exige_motivo",
+     "casos": 1,
+     "doc": ""
+    },
+    {
+     "nome": "test_nao_se_inicia_lote_em_maquina_em_manutencao_nem_com_atribuicao_terminada",
+     "casos": 1,
+     "doc": ""
+    },
+    {
+     "nome": "test_codigo_de_lote_sugerido_segue_a_sequencia",
+     "casos": 1,
+     "doc": ""
+    },
+    {
+     "nome": "test_maquinas_duplicadas_e_codigos_invalidos",
+     "casos": 1,
+     "doc": ""
+    },
+    {
+     "nome": "test_editar_estado_da_maquina_fica_na_auditoria",
+     "casos": 1,
+     "doc": ""
+    },
+    {
+     "nome": "test_parametros_limites_e_duplicados",
+     "casos": 1,
+     "doc": ""
+    },
+    {
+     "nome": "test_parametro_desativado_nao_se_oferece_no_editor",
+     "casos": 1,
+     "doc": ""
+    },
+    {
+     "nome": "test_utilizadores_validacoes",
+     "casos": 1,
+     "doc": ""
+    },
+    {
+     "nome": "test_administrador_nao_se_desativa_nem_muda_o_proprio_perfil",
+     "casos": 1,
+     "doc": ""
+    },
+    {
+     "nome": "test_alterar_a_propria_palavra_passe",
+     "casos": 1,
+     "doc": ""
+    },
+    {
+     "nome": "test_auditoria_filtros_e_paginas",
+     "casos": 1,
+     "doc": ""
+    },
+    {
+     "nome": "test_registos_de_auditoria_nao_se_alteram_nem_apagam",
+     "casos": 1,
+     "doc": "Mesmo que a aplicação tivesse um erro, a conta que usa não tem permissão para mexer na auditoria."
+    },
+    {
+     "nome": "test_csv_da_versao",
+     "casos": 1,
+     "doc": ""
+    },
+    {
+     "nome": "test_csv_neutraliza_formulas_em_nomes_de_parametros",
+     "casos": 1,
+     "doc": ""
+    },
+    {
+     "nome": "test_pdf_da_ficha_e_do_lote",
+     "casos": 1,
+     "doc": ""
+    },
+    {
+     "nome": "test_lotes_pesquisa_e_filtros_rf23",
+     "casos": 1,
+     "doc": "A lista de lotes pesquisa por código e filtra por estado, máquina e período."
+    },
+    {
+     "nome": "test_csv_de_lotes_e_da_auditoria",
+     "casos": 1,
+     "doc": ""
+    },
+    {
+     "nome": "test_envio_simulado_para_a_maquina",
+     "casos": 1,
+     "doc": ""
+    }
+   ],
+   "doc_modulo": "Testes funcionais da aplicação: o ciclo de vida de uma receita, as regras de negócio vistas pela\ninterface, os dados mestre e as exportações. Cada ecrã é usado como o utilizador o usaria (pedidos HTTP)."
+  },
+  "test_seguranca_app.py": {
+   "total": 131,
+   "funcoes": [
+    {
+     "nome": "test_login_certo_vai_para_o_painel",
+     "casos": 1,
+     "doc": ""
+    },
+    {
+     "nome": "test_login_errado_da_sempre_a_mesma_mensagem",
+     "casos": 4,
+     "doc": ""
+    },
+    {
+     "nome": "test_resumo_da_palavra_passe_e_bcrypt_e_nao_o_texto",
+     "casos": 1,
+     "doc": ""
+    },
+    {
+     "nome": "test_bloqueio_apos_cinco_tentativas_falhadas",
+     "casos": 1,
+     "doc": ""
+    },
+    {
+     "nome": "test_conta_desativada_nao_entra",
+     "casos": 1,
+     "doc": ""
+    },
+    {
+     "nome": "test_sair_faz_post_e_apaga_a_sessao",
+     "casos": 1,
+     "doc": ""
+    },
+    {
+     "nome": "test_sessao_expira_por_inatividade",
+     "casos": 1,
+     "doc": ""
+    },
+    {
+     "nome": "test_sessao_dentro_do_prazo_continua",
+     "casos": 1,
+     "doc": ""
+    },
+    {
+     "nome": "test_id_de_sessao_muda_ao_entrar",
+     "casos": 1,
+     "doc": ""
+    },
+    {
+     "nome": "test_paginas_pedem_autenticacao",
+     "casos": 17,
+     "doc": ""
+    },
+    {
+     "nome": "test_proximo_so_aceita_caminhos_locais",
+     "casos": 1,
+     "doc": ""
+    },
+    {
+     "nome": "test_post_sem_codigo_csrf_e_recusado",
+     "casos": 1,
+     "doc": ""
+    },
+    {
+     "nome": "test_post_com_codigo_csrf_errado_e_recusado",
+     "casos": 1,
+     "doc": ""
+    },
+    {
+     "nome": "test_login_tambem_exige_csrf",
+     "casos": 1,
+     "doc": ""
+    },
+    {
+     "nome": "test_codigo_csrf_aceite_no_cabecalho",
+     "casos": 1,
+     "doc": ""
+    },
+    {
+     "nome": "test_cabecalhos_de_seguranca",
+     "casos": 1,
+     "doc": ""
+    },
+    {
+     "nome": "test_paginas_sem_estilos_nem_scripts_inline",
+     "casos": 1,
+     "doc": "A política de segurança de conteúdo não aceita código inline, por isso nenhum ecrã o pode ter."
+    },
+    {
+     "nome": "test_matriz_de_permissoes_get",
+     "casos": 70,
+     "doc": ""
+    },
+    {
+     "nome": "test_acoes_proibidas_dao_403_e_nao_gravam",
+     "casos": 13,
+     "doc": ""
+    },
+    {
+     "nome": "test_menu_so_mostra_o_que_o_perfil_pode_usar",
+     "casos": 1,
+     "doc": ""
+    },
+    {
+     "nome": "test_pesquisas_resistem_a_injecao_de_sql",
+     "casos": 6,
+     "doc": ""
+    },
+    {
+     "nome": "test_curingas_do_like_nao_devolvem_tudo",
+     "casos": 1,
+     "doc": ""
+    },
+    {
+     "nome": "test_texto_do_utilizador_aparece_escapado",
+     "casos": 1,
+     "doc": ""
+    },
+    {
+     "nome": "test_pedido_demasiado_grande_e_recusado",
+     "casos": 1,
+     "doc": ""
+    },
+    {
+     "nome": "test_identificadores_invalidos_dao_404",
+     "casos": 1,
+     "doc": ""
+    },
+    {
+     "nome": "test_erro_de_regra_nao_mostra_detalhes_internos",
+     "casos": 1,
+     "doc": ""
+    }
+   ],
+   "doc_modulo": "Testes de segurança e de permissões da aplicação (RS01 a RS12)."
+  },
+  "test_util.py": {
+   "total": 26,
+   "funcoes": [
+    {
+     "nome": "test_parse_decimal_aceita_virgula_e_ponto",
+     "casos": 5,
+     "doc": ""
+    },
+    {
+     "nome": "test_parse_decimal_recusa_valores_invalidos",
+     "casos": 8,
+     "doc": ""
+    },
+    {
+     "nome": "test_fmt_num_usa_virgula_e_tira_zeros_inuteis",
+     "casos": 1,
+     "doc": ""
+    },
+    {
+     "nome": "test_formatos_de_data",
+     "casos": 1,
+     "doc": ""
+    },
+    {
+     "nome": "test_parse_data",
+     "casos": 1,
+     "doc": ""
+    },
+    {
+     "nome": "test_like_neutraliza_curingas",
+     "casos": 1,
+     "doc": ""
+    },
+    {
+     "nome": "test_codigo_valido",
+     "casos": 1,
+     "doc": ""
+    },
+    {
+     "nome": "test_paginacao",
+     "casos": 1,
+     "doc": ""
+    },
+    {
+     "nome": "test_csv_tem_bom_ponto_e_virgula_e_virgula_decimal",
+     "casos": 1,
+     "doc": ""
+    },
+    {
+     "nome": "test_csv_neutraliza_formulas",
+     "casos": 5,
+     "doc": ""
+    },
+    {
+     "nome": "test_csv_nao_estraga_numeros_negativos",
+     "casos": 1,
+     "doc": ""
+    }
+   ],
+   "doc_modulo": "Testes unitários das funções de apoio (números, datas, texto, exportação). Não precisam de base de dados."
+  }
+ }
+}

@@ -194,6 +194,22 @@ def test_ecra_do_operador_abre_no_topo_com_o_foco_no_codigo_do_lote(ecra):
     assert e.p.evaluate("document.querySelector('[autofocus]') === null")
 
 
+def test_operador_chega_a_receita_da_maquina_em_poucos_cliques_rnf03(ecra):
+    """Depois de iniciar sessão (que não conta), o Operador chega à receita da máquina em, no máximo, 3 cliques.
+    Há dois caminhos: a máquina no próprio início (1 clique) e o menu «Receita da máquina» e o botão «Abrir» (2 cliques)."""
+    e = ecra("tcosta")
+    e.p.get_by_role("link", name="INJ-01").first.click()  # 1.º clique
+    e.p.wait_for_load_state("networkidle")
+    assert e.p.get_by_text("Temperatura do cilindro").first.is_visible()
+
+    e.ir("/")
+    e.p.get_by_role("link", name="Receita da máquina").click()  # 1.º clique
+    e.p.wait_for_load_state("networkidle")
+    e.p.locator(".cartao-op", has_text="INJ-01").get_by_role("link", name="Abrir").click()  # 2.º clique
+    e.p.wait_for_load_state("networkidle")
+    assert e.p.get_by_text("Temperatura do cilindro").first.is_visible()
+
+
 @pytest.mark.parametrize("caminho, utilizador", [("/receitas", "rmoreira"), ("/versoes/2", "rmoreira"), ("/operador", "tcosta"),
                                                  ("/comparar?a=2&b=3", "rmoreira"), ("/auditoria", "admin")])
 def test_ecras_pequenos_nao_transbordam_na_horizontal(ecra, caminho, utilizador):

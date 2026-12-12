@@ -1,0 +1,221 @@
+[
+ {
+  "id": "Utilizador",
+  "nome": "Utilizador",
+  "atributos": [
+   "- idUtilizador: inteiro",
+   "- nome: texto",
+   "- username: texto",
+   "- email: texto",
+   "- perfil: Perfil",
+   "- ativo: booleano",
+   "- tentativasFalhadas: inteiro",
+   "- bloqueadoAte: data e hora [0..1]"
+  ],
+  "operacoes": [
+   "+ autenticar(palavraPasse)",
+   "+ alterarPalavraPasse()",
+   "+ alterarPerfil()",
+   "+ desativar()"
+  ],
+  "estereotipo": null,
+  "associacao": false
+ },
+ {
+  "id": "Receita",
+  "nome": "Receita",
+  "atributos": [
+   "- idReceita: inteiro",
+   "- codigo: texto",
+   "- nome: texto",
+   "- produto: texto",
+   "- descricao: texto [0..1]",
+   "- ativo: booleano",
+   "- criadaEm: data e hora"
+  ],
+  "operacoes": [
+   "+ novaVersao()",
+   "+ desativar()",
+   "+ historico()"
+  ],
+  "estereotipo": null,
+  "associacao": false
+ },
+ {
+  "id": "VersaoReceita",
+  "nome": "VersaoReceita",
+  "atributos": [
+   "- idVersao: inteiro",
+   "- numeroVersao: inteiro",
+   "- estado: EstadoVersao",
+   "- notas: texto [0..1]",
+   "- criadaEm: data e hora",
+   "- submetidaEm: data e hora [0..1]",
+   "- decididaEm: data e hora [0..1]",
+   "- comentarioDecisao: texto [0..1]",
+   "- obsoletaEm: data e hora [0..1]",
+   "- motivoObsolescencia: texto [0..1]"
+  ],
+  "operacoes": [
+   "+ definirParametro()",
+   "+ submeter()",
+   "+ aprovar()",
+   "+ rejeitar(comentario)",
+   "+ obsoletar(motivo)",
+   "+ copiar()",
+   "+ comparar(outra)"
+  ],
+  "estereotipo": null,
+  "associacao": false
+ },
+ {
+  "id": "Parametro",
+  "nome": "Parametro",
+  "atributos": [
+   "- idParametro: inteiro",
+   "- nome: texto",
+   "- unidade: texto",
+   "- limiteAbsMin: decimal [0..1]",
+   "- limiteAbsMax: decimal [0..1]",
+   "- ativo: booleano"
+  ],
+  "operacoes": [
+   "+ desativar()"
+  ],
+  "estereotipo": null,
+  "associacao": false
+ },
+ {
+  "id": "ValorParametro",
+  "nome": "ValorParametro",
+  "atributos": [
+   "- valorNominal: decimal",
+   "- valorMin: decimal",
+   "- valorMax: decimal"
+  ],
+  "operacoes": [
+   "+ validar()"
+  ],
+  "estereotipo": null,
+  "associacao": true
+ },
+ {
+  "id": "Maquina",
+  "nome": "Maquina",
+  "atributos": [
+   "- idMaquina: inteiro",
+   "- codigo: texto",
+   "- designacao: texto",
+   "- tipo: texto",
+   "- localizacao: texto [0..1]",
+   "- estado: EstadoMaquina"
+  ],
+  "operacoes": [
+   "+ colocarEmManutencao()",
+   "+ desativar()",
+   "+ receitaVigente()"
+  ],
+  "estereotipo": null,
+  "associacao": false
+ },
+ {
+  "id": "Atribuicao",
+  "nome": "Atribuicao",
+  "atributos": [
+   "- idAtribuicao: inteiro",
+   "- dataInicio: data e hora",
+   "- dataFim: data e hora [0..1]"
+  ],
+  "operacoes": [
+   "+ revogar()",
+   "+ vigente(): booleano"
+  ],
+  "estereotipo": null,
+  "associacao": true
+ },
+ {
+  "id": "Execucao",
+  "nome": "Execucao",
+  "atributos": [
+   "- idExecucao: inteiro",
+   "- codigoLote: texto",
+   "- inicio: data e hora",
+   "- fim: data e hora [0..1]",
+   "- estado: EstadoExecucao",
+   "- quantidade: inteiro [0..1]",
+   "- observacoes: texto [0..1]"
+  ],
+  "operacoes": [
+   "+ concluir(quantidade)",
+   "+ interromper(motivo)"
+  ],
+  "estereotipo": null,
+  "associacao": false
+ },
+ {
+  "id": "RegistoAuditoria",
+  "nome": "RegistoAuditoria",
+  "atributos": [
+   "- idAuditoria: inteiro",
+   "- quando: data e hora",
+   "- acao: texto",
+   "- entidade: texto",
+   "- idEntidade: inteiro [0..1]",
+   "- detalhe: texto [0..1]"
+  ],
+  "operacoes": [],
+  "estereotipo": "só de inserção",
+  "associacao": false
+ },
+ {
+  "id": "Perfil",
+  "nome": "Perfil",
+  "atributos": [
+   "OPERADOR",
+   "TECNICO",
+   "APROVADOR",
+   "ADMIN"
+  ],
+  "operacoes": [],
+  "estereotipo": "enumeração",
+  "associacao": false
+ },
+ {
+  "id": "EstadoVersao",
+  "nome": "EstadoVersao",
+  "atributos": [
+   "RASCUNHO",
+   "EM_REVISAO",
+   "APROVADA",
+   "REJEITADA",
+   "OBSOLETA"
+  ],
+  "operacoes": [],
+  "estereotipo": "enumeração",
+  "associacao": false
+ },
+ {
+  "id": "EstadoMaquina",
+  "nome": "EstadoMaquina",
+  "atributos": [
+   "ATIVA",
+   "EM_MANUTENCAO",
+   "INATIVA"
+  ],
+  "operacoes": [],
+  "estereotipo": "enumeração",
+  "associacao": false
+ },
+ {
+  "id": "EstadoExecucao",
+  "nome": "EstadoExecucao",
+  "atributos": [
+   "EM_CURSO",
+   "CONCLUIDA",
+   "INTERROMPIDA"
+  ],
+  "operacoes": [],
+  "estereotipo": "enumeração",
+  "associacao": false
+ }
+]
