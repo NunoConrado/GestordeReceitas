@@ -213,8 +213,16 @@ def test_rn12_execucao_exige_atribuicao_vigente(sql):  # T5
                            "VALUES ('L-TESTE-1', 1, 5)")
     assert codigo == SIGNAL and "RN12" in msg
     nova = sql.exec("INSERT INTO execucao (codigo_lote, id_atribuicao, id_operador) "
-                    "VALUES ('L-TESTE-2', 3, 5)")
+                    "VALUES ('L-TESTE-2', 4, 5)")
     assert sql.um("SELECT estado FROM execucao WHERE id_execucao=%s", (nova,))["estado"] == "EM_CURSO"
+
+
+def test_rn12_um_lote_em_curso_por_maquina(sql):
+    codigo, msg = sql.erro("INSERT INTO execucao (codigo_lote, id_atribuicao, id_operador) "
+                           "VALUES ('L-TESTE-4', 3, 5)")  # a INJ-01 já tem o L2612-001 em curso
+    assert codigo == SIGNAL and "RN12" in msg and "em curso" in msg
+    sql.exec("UPDATE execucao SET estado='CONCLUIDA', quantidade=10 WHERE id_execucao=7")
+    sql.exec("INSERT INTO execucao (codigo_lote, id_atribuicao, id_operador) VALUES ('L-TESTE-4', 3, 5)")
 
 
 def test_rn12_execucao_recusada_em_maquina_fora_de_servico(sql):
@@ -241,7 +249,7 @@ def test_rn13_conclusao_exige_quantidade(sql):
 
 def test_rn14_codigo_de_lote_unico(sql):
     codigo, msg = sql.erro("INSERT INTO execucao (codigo_lote, id_atribuicao, id_operador) "
-                           "VALUES ('L2610-001', 3, 5)")
+                           "VALUES ('L2610-001', 4, 5)")
     assert codigo == DUPLICADO and "uq_execucao_lote" in msg
 
 
