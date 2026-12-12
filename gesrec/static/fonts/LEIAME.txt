@@ -1,0 +1,4 @@
+Tipos de letra incluídos na aplicação (para funcionar sem Internet):
+- B612 e B612 Mono (texto e valores), desenhados para ecrãs de cabina de avião, licença SIL OFL 1.1.
+- Barlow Semi Condensed (títulos e menus), licença SIL OFL 1.1.
+Os textos das licenças estão nos ficheiros LICENCA-*.txt.
