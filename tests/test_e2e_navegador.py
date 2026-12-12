@@ -186,6 +186,14 @@ def test_ecra_do_operador_no_tablet_tem_alvos_grandes_e_nao_transborda(ecra):
     assert tamanho >= 30  # o valor a usar lê-se de longe
 
 
+def test_ecra_do_operador_abre_no_topo_com_o_foco_no_codigo_do_lote(ecra):
+    """O leitor de códigos de barras escreve no campo do lote, mas a página não salta para o fim."""
+    e = ecra("tcosta", largura=1024, altura=768).ir("/operador/maquina/2")
+    assert e.p.evaluate("window.scrollY") == 0
+    assert e.p.evaluate("document.activeElement.name") == "codigo_lote"
+    assert e.p.evaluate("document.querySelector('[autofocus]') === null")
+
+
 @pytest.mark.parametrize("caminho, utilizador", [("/receitas", "rmoreira"), ("/versoes/2", "rmoreira"), ("/operador", "tcosta"),
                                                  ("/comparar?a=2&b=3", "rmoreira"), ("/auditoria", "admin")])
 def test_ecras_pequenos_nao_transbordam_na_horizontal(ecra, caminho, utilizador):

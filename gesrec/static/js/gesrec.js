@@ -89,4 +89,13 @@
   document.querySelectorAll("tr.linha-param").forEach(function (linha) {
     linha.addEventListener("input", function () { verificar(linha); });
   });
+
+  /* ---- Foco no campo do lote, sem fazer a página saltar -------------------------------
+     O campo fica no fim da receita. Com o atributo «autofocus» o navegador levava a página até lá
+     e o operador deixava de ver os valores a usar; assim o leitor de códigos de barras escreve logo
+     no campo e o ecrã fica no topo. */
+  var foco = document.querySelector("[data-foco='sem-saltar']");
+  if (foco) {
+    try { foco.focus({ preventScroll: true }); } catch (e) { foco.focus(); }
+  }
 })();

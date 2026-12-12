@@ -133,7 +133,7 @@ input[aria-invalid="true"], textarea[aria-invalid="true"], select[aria-invalid="
 /* ------------------------------------------------------------------- tabelas */
 .tabela-caixa { overflow-x: auto; border: 1px solid var(--linha); border-radius: var(--raio); background: var(--painel); }
 table.tabela { width: 100%; border-collapse: collapse; font-size: 14.5px; }
-.tabela caption { text-align: left; padding: 12px 14px 0; font: 600 17px var(--titulo); }
+.tabela caption { text-align: left; padding: 12px 14px 8px; font: 600 17px var(--titulo); }
 .tabela th { text-align: left; font: 600 14.5px var(--titulo); color: var(--tinta-2); padding: 9px 12px; border-bottom: 2px solid var(--linha-forte); background: var(--cinza-claro); white-space: nowrap; }
 .tabela td { padding: 9px 12px; border-bottom: 1px solid var(--linha); vertical-align: middle; }
 .tabela tr:last-child td { border-bottom: 0; }

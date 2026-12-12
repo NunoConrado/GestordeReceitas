@@ -51,7 +51,7 @@
     <input type="hidden" name="id_atribuicao" value="{{ v.id_atribuicao }}"><input type="hidden" name="id_maquina" value="{{ m.id_maquina }}">
     <div class="filtros sem-margem">
       <div class="campo larga"><label for="lote-{{ v.id_atribuicao }}">Código do lote</label>
-        <input type="text" id="lote-{{ v.id_atribuicao }}" name="codigo_lote" value="{{ sugestao }}" required maxlength="30" autocomplete="off" {% if loop.first %}autofocus{% endif %}>
+        <input type="text" id="lote-{{ v.id_atribuicao }}" name="codigo_lote" value="{{ sugestao }}" required maxlength="30" autocomplete="off" {% if loop.first %}data-foco="sem-saltar"{% endif %}>
         <p class="ajuda">Leia o código de barras ou escreva-o. Se não souber, fica o próximo da sequência.</p></div>
       <button class="btn btn-grande" type="submit">Iniciar lote</button>
     </div>
