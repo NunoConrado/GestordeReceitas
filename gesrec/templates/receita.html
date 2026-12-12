@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% from "_macros.html" import selo, csrf %}
+{% block titulo %}{{ r.codigo }}{% endblock %}
+{% block conteudo %}
+<div class="pagina-cab"><div><p class="migalhas"><a href="{{ url_for('receitas.lista') }}">Receitas</a></p>
+  <h1><span class="mono">{{ r.codigo }}</span> {{ r.nome }}</h1>
+  <p class="sub">{{ r.produto }}{% if r.descricao %}. {{ r.descricao }}{% endif %}{% if not r.ativo %} <span class="selo selo-INATIVA">Desativada</span>{% endif %}</p></div>
+  <div class="acoes">
+    {% if pode('receitas.gerir') %}<a class="btn btn-sec" href="{{ url_for('receitas.editar', id_receita=r.id_receita) }}">Editar receita</a>{% endif %}
+  </div></div>
+
+{% if pode('versoes.editar') and r.ativo %}
+<div class="painel">
+  <h2>Criar versão nova</h2>
+  <form method="post" action="{{ url_for('receitas.versao_nova', id_receita=r.id_receita) }}" class="filtros sem-margem">
+    {{ csrf() }}
+    <div class="campo larga"><label for="copiar">Partir de</label>
+      <select id="copiar" name="copiar_de"><option value="">Versão vazia</option>
+      {% for v in versoes %}<option value="{{ v.id_versao }}">Copiar os valores da versão {{ v.numero_versao }} ({{ ESTADOS[v.estado]|lower }})</option>{% endfor %}</select></div>
+    <button class="btn" type="submit">Criar rascunho</button>
+  </form>
+</div>
+{% endif %}
+
+<div class="tabela-caixa"><table class="tabela">
+  <caption>Versões</caption>
+  <thead><tr><th>Versão</th><th>Estado</th><th class="num">Parâmetros</th><th>Criada</th><th>Decisão</th><th></th></tr></thead>
+  <tbody>{% for v in versoes %}
+  <tr>
+    <td class="mono"><b>v{{ v.numero_versao }}</b></td><td>{{ selo(v.estado) }}</td><td class="num">{{ v.n_parametros }}</td>
+    <td>{{ v.criada_em|dt }}<br><span class="suave pequeno">{{ v.criador }}</span></td>
+    <td>{% if v.aprovador %}{{ v.decidida_em|dt }}<br><span class="suave pequeno">{{ v.aprovador }}</span>{% else %}<span class="suave">—</span>{% endif %}</td>
+    <td class="acao">
+      {% if v.estado == 'RASCUNHO' and pode('versoes.editar') %}<a class="btn btn-pequeno" href="{{ url_for('receitas.versao_editar', id_versao=v.id_versao) }}">Continuar</a>{% endif %}
+      <a class="btn btn-sec btn-pequeno" href="{{ url_for('receitas.versao', id_versao=v.id_versao) }}">Ver</a>
+    </td>
+  </tr>{% endfor %}</tbody>
+</table></div>
+{% endblock %}

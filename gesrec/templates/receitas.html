@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% from "_macros.html" import paginacao, selo %}
+{% block titulo %}Receitas{% endblock %}
+{% block conteudo %}
+<div class="pagina-cab"><h1>Receitas</h1>
+  {% if pode('receitas.gerir') %}<div class="acoes"><a class="btn" href="{{ url_for('receitas.nova') }}">Nova receita</a></div>{% endif %}</div>
+<form class="filtros" method="get">
+  <div class="campo larga"><label for="q">Pesquisar</label><input type="search" id="q" name="q" value="{{ q }}" placeholder="Código, nome ou produto"></div>
+  <div class="campo"><label for="estado">Com versão</label>
+    <select id="estado" name="estado"><option value="">Qualquer estado</option>{% for k, v in estados.items() %}<option value="{{ k }}" {{ 'selected' if k == estado }}>{{ v }}</option>{% endfor %}</select></div>
+  <button class="btn btn-sec" type="submit">Filtrar</button>
+</form>
+{% if itens %}
+<div class="tabela-caixa"><table class="tabela">
+  <thead><tr><th>Código</th><th>Receita</th><th>Produto</th><th class="num">Versões</th><th>Última versão</th><th class="num">Aprovadas</th><th></th></tr></thead>
+  <tbody>{% for r in itens %}
+  <tr class="{{ 'linha-inativa' if not r.ativo }}">
+    <td class="mono"><b><a href="{{ url_for('receitas.detalhe', id_receita=r.id_receita) }}">{{ r.codigo }}</a></b></td>
+    <td>{{ r.nome }}{% if not r.ativo %} <span class="suave">(desativada)</span>{% endif %}</td><td>{{ r.produto }}</td>
+    <td class="num">{{ r.n_versoes }}</td>
+    <td><a href="{{ url_for('receitas.versao', id_versao=r.id_ultima) }}">v{{ r.ultima }}</a> {{ selo(r.estado_ultima) }}</td>
+    <td class="num">{{ r.n_aprovadas }}</td>
+    <td class="acao"><a class="btn btn-sec btn-pequeno" href="{{ url_for('receitas.detalhe', id_receita=r.id_receita) }}">Abrir</a></td>
+  </tr>{% endfor %}</tbody>
+</table></div>
+{{ paginacao(pag, 'receitas.lista', q=q, estado=estado) }}
+{% else %}<div class="vazio">Nenhuma receita corresponde à pesquisa.</div>{% endif %}
+{% endblock %}

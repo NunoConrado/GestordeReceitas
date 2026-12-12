@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% from "_macros.html" import campo, csrf %}
+{% block titulo %}{{ 'Editar receita' if r else 'Nova receita' }}{% endblock %}
+{% block conteudo %}
+{% set d = f if f else (r or {}) %}
+<div class="pagina-cab"><div><p class="migalhas"><a href="{{ url_for('receitas.lista') }}">Receitas</a>{% if r %} / <a href="{{ url_for('receitas.detalhe', id_receita=r.id_receita) }}">{{ r.codigo }}</a>{% endif %}</p>
+  <h1>{{ r.codigo if r else 'Nova receita' }}</h1>
+  {% if not r %}<p class="sub">Ao criar a receita fica logo a versão 1, em rascunho, pronta para receber os parâmetros.</p>{% endif %}</div></div>
+<div class="painel">
+  {% if erro %}<p class="aviso aviso-erro" role="alert">{{ erro.mensagem }}</p>{% endif %}
+  <form method="post">
+    {{ csrf() }}
+    <div class="form-grelha">
+      {% if r %}<div class="campo"><label for="c-codigo">Código</label><input type="text" id="c-codigo" value="{{ r.codigo }}" disabled><p class="ajuda">O código não se altera.</p></div>
+      {% else %}{{ campo('codigo', 'Código', d.codigo, ajuda='Por exemplo REC-004. Guarda-se em maiúsculas.') }}{% endif %}
+      {{ campo('nome', 'Nome', d.nome) }}
+      {{ campo('produto', 'Produto', d.produto, ajuda='A peça ou o produto que esta receita faz.') }}
+      {% if r %}
+      <div class="campo"><label for="c-ativo">Estado</label>
+        <select id="c-ativo" name="ativo"><option value="1" {{ 'selected' if (not f and r.ativo) or (f and d.get('ativo') == '1') }}>Ativa</option><option value="0" {{ 'selected' if (not f and not r.ativo) or (f and d.get('ativo') == '0') }}>Desativada</option></select>
+        <p class="ajuda">Uma receita desativada não aceita versões novas.</p></div>
+      {% endif %}
+      <div class="campo largo"><label for="c-descricao">Descrição (opcional)</label>
+        <textarea id="c-descricao" name="descricao" maxlength="300">{{ d.descricao or '' }}</textarea></div>
+    </div>
+    <div class="botoes"><button class="btn" type="submit">{{ 'Guardar' if r else 'Criar receita' }}</button><a class="btn btn-sec" href="{{ url_for('receitas.detalhe', id_receita=r.id_receita) if r else url_for('receitas.lista') }}">Cancelar</a></div>
+  </form>
+</div>
+{% endblock %}

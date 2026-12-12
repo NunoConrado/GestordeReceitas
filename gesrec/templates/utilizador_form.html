@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% from "_macros.html" import campo, csrf %}
+{% set d = f if f else (u or {}) %}
+{% block titulo %}{{ 'Editar utilizador' if u else 'Novo utilizador' }}{% endblock %}
+{% block conteudo %}
+<div class="pagina-cab"><div><p class="migalhas"><a href="{{ url_for('acesso.utilizadores') }}">Utilizadores</a></p>
+  <h1>{{ u.nome if u else 'Novo utilizador' }}</h1></div></div>
+<div class="painel">
+  {% if erro %}<p class="aviso aviso-erro" role="alert">{{ erro.mensagem }}</p>{% endif %}
+  <form method="post" autocomplete="off">
+    {{ csrf() }}
+    <div class="form-grelha">
+      {{ campo('nome', 'Nome completo', d.nome, erro=erro.mensagem if erro and erro.campo == 'nome') }}
+      {% if u %}
+      <div class="campo"><label for="c-username">Nome de utilizador</label><input type="text" id="c-username" value="{{ u.username }}" disabled><p class="ajuda">Não se altera depois de criado.</p></div>
+      {% else %}
+      {{ campo('username', 'Nome de utilizador', d.username, erro=erro.mensagem if erro and erro.campo == 'username', ajuda='Letras minúsculas, números, ponto, hífen ou sublinhado.', extra='autocapitalize="none"') }}
+      {% endif %}
+      {{ campo('email', 'E-mail', d.email, 'email', erro=erro.mensagem if erro and erro.campo == 'email') }}
+      <div class="campo"><label for="c-perfil">Perfil</label>
+        <select id="c-perfil" name="perfil" required>{% for k, v in perfis.items() %}<option value="{{ k }}" {{ 'selected' if k == d.perfil }}>{{ v }}</option>{% endfor %}</select></div>
+      {% if u %}
+      <div class="campo"><label for="c-ativo">Conta</label>
+        <select id="c-ativo" name="ativo">{% set ativa = (d.get('ativo')|string in ('1', 'True')) if f else (u.ativo|string in ('1', 'True')) %}<option value="1" {{ 'selected' if ativa }}>Ativa</option><option value="0" {{ 'selected' if not ativa }}>Desativada</option></select>
+        <p class="ajuda">As contas não se apagam: desativam-se, para manter o histórico.</p></div>
+      {% endif %}
+      <div class="campo {{ '' if u else 'largo' }}"><label for="c-password">{{ 'Nova palavra-passe' if u else 'Palavra-passe inicial' }}{% if u %} (opcional){% endif %}</label>
+        <input type="password" id="c-password" name="password" autocomplete="new-password" {{ '' if u else 'required' }} minlength="10">
+        <p class="ajuda">{{ 'Preencha só para repor a palavra-passe e desbloquear a conta.' if u else 'Pelo menos 10 caracteres, com letras e números.' }}</p></div>
+    </div>
+    <div class="botoes"><button class="btn" type="submit">Guardar</button><a class="btn btn-sec" href="{{ url_for('acesso.utilizadores') }}">Cancelar</a></div>
+  </form>
+</div>
+{% endblock %}

@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% from "_macros.html" import paginacao, selo %}
+{% block titulo %}Máquinas{% endblock %}
+{% block conteudo %}
+<div class="pagina-cab"><h1>Máquinas</h1>
+  <div class="acoes"><a class="btn" href="{{ url_for('cadastros.maquina_nova') }}">Nova máquina</a></div></div>
+<form class="filtros" method="get">
+  <div class="campo larga"><label for="q">Pesquisar</label><input type="search" id="q" name="q" value="{{ q }}" placeholder="Código, designação ou tipo"></div>
+  <div class="campo"><label for="estado">Estado</label>
+    <select id="estado" name="estado"><option value="">Todos</option>{% for k, v in estados.items() %}<option value="{{ k }}" {{ 'selected' if k == estado }}>{{ v }}</option>{% endfor %}</select></div>
+  <button class="btn btn-sec" type="submit">Filtrar</button>
+</form>
+{% if itens %}
+<div class="tabela-caixa"><table class="tabela">
+  <thead><tr><th>Código</th><th>Designação</th><th>Tipo</th><th>Localização</th><th>Estado</th><th class="num">Receitas vigentes</th><th></th></tr></thead>
+  <tbody>{% for m in itens %}
+  <tr class="{{ 'linha-inativa' if m.estado == 'INATIVA' }}">
+    <td class="mono"><b>{{ m.codigo }}</b></td><td>{{ m.designacao }}</td><td>{{ m.tipo }}</td><td>{{ m.localizacao or '—' }}</td>
+    <td>{{ selo(m.estado) }}</td><td class="num">{{ m.vigentes }}</td>
+    <td class="acao"><a class="btn btn-sec btn-pequeno" href="{{ url_for('cadastros.maquina_editar', id_maquina=m.id_maquina) }}">Editar</a></td>
+  </tr>{% endfor %}</tbody>
+</table></div>
+{{ paginacao(pag, 'cadastros.maquinas', q=q, estado=estado) }}
+{% else %}<div class="vazio">Nenhuma máquina corresponde à pesquisa.</div>{% endif %}
+{% endblock %}

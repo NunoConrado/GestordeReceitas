@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block titulo %}Aprovações{% endblock %}
+{% block conteudo %}
+<div class="pagina-cab"><h1>Versões por aprovar</h1>
+  <p class="sub">Da mais antiga para a mais recente.</p></div>
+{% if itens %}
+<div class="tabela-caixa"><table class="tabela">
+  <thead><tr><th>Receita</th><th>Versão</th><th>Criada por</th><th>Submetida em</th><th class="num">Parâmetros</th><th>Notas</th><th></th></tr></thead>
+  <tbody>{% for v in itens %}
+  <tr>
+    <td><b class="mono">{{ v.receita_codigo }}</b> <span class="suave">{{ v.receita_nome }}</span></td><td class="mono">v{{ v.numero_versao }}</td>
+    <td>{{ v.criador }}</td><td>{{ v.submetida_em|dt }}</td><td class="num">{{ v.n_parametros }}</td><td>{{ v.notas or '—' }}</td>
+    <td class="acao"><a class="btn btn-pequeno" href="{{ url_for('receitas.versao', id_versao=v.id_versao) }}">Analisar</a></td>
+  </tr>{% endfor %}</tbody>
+</table></div>
+{% else %}<div class="vazio">Não há versões à espera de decisão.</div>{% endif %}
+{% endblock %}

@@ -1,0 +1,98 @@
+{% extends "base.html" %}
+{% from "_macros.html" import selo %}
+{% block titulo %}Início{% endblock %}
+{% block conteudo %}
+{% set u = g.utilizador %}
+<div class="pagina-cab">
+  <div><h1>Olá, {{ u.nome.split(' ')[0] }}</h1>
+  <p class="sub">{{ PERFIS[u.perfil] }}. {{ 'Escolha a máquina onde vai trabalhar.' if u.perfil == 'OPERADOR' else 'Resumo do que precisa da sua atenção.' }}</p></div>
+</div>
+
+{% if u.perfil == 'OPERADOR' %}
+<div class="grelha cols-3 espaco-baixo">
+  <div class="numero"><b>{{ totais.lotes_em_curso }}</b><span>lotes em curso na fábrica</span></div>
+  <div class="numero"><b>{{ totais.maquinas_ativas }}</b><span>máquinas ativas</span></div>
+  <div class="numero {{ 'alerta' if totais.maquinas_sem_receita }}"><b>{{ totais.maquinas_sem_receita }}</b><span>máquinas sem receita vigente</span></div>
+</div>
+<div class="painel">
+  <div class="painel-cab"><h2>Máquinas</h2><a class="btn" href="{{ url_for('producao.operador') }}">Abrir o ecrã do operador</a></div>
+  <ul class="lista-simples">
+  {% for m in maquinas %}
+    <li><span><a href="{{ url_for('producao.operador_maquina', id_maquina=m.id_maquina) }}"><b class="mono">{{ m.codigo }}</b></a>
+      <span class="suave"> {{ m.designacao }}</span></span>
+      <span>{% if m.lote %}{{ selo('EM_CURSO') }} <span class="mono">{{ m.lote.codigo_lote }}</span>
+      {% elif m.vigentes %}{{ m.vigentes|map(attribute='receita')|join(', ') }}{% else %}<span class="suave">Sem receita vigente</span>{% endif %}</span></li>
+  {% endfor %}
+  </ul>
+</div>
+<div class="painel">
+  <div class="painel-cab"><h2>Os meus últimos lotes</h2><a href="{{ url_for('producao.execucoes') }}">Ver todos</a></div>
+  {% if meus_lotes %}
+  <ul class="lista-simples">{% for l in meus_lotes %}
+    <li><span><a class="mono" href="{{ url_for('producao.execucoes') }}?q={{ l.codigo_lote }}">{{ l.codigo_lote }}</a> <span class="suave">{{ l.maquina }}, {{ l.receita }} v{{ l.numero_versao }}</span></span>{{ selo(l.estado) }}</li>
+  {% endfor %}</ul>
+  {% else %}<p class="suave sem-margem">Ainda não começou nenhum lote.</p>{% endif %}
+</div>
+
+{% elif u.perfil == 'TECNICO' %}
+<div class="grelha cols-4 espaco-baixo">
+  <div class="numero"><b>{{ totais.rascunhos }}</b><span>rascunhos</span></div>
+  <div class="numero"><b>{{ totais.pendentes }}</b><span>à espera de aprovação</span></div>
+  <div class="numero"><b>{{ totais.aprovadas }}</b><span>versões aprovadas</span></div>
+  <div class="numero {{ 'alerta' if totais.maquinas_sem_receita }}"><b>{{ totais.maquinas_sem_receita }}</b><span>máquinas ativas sem receita</span></div>
+</div>
+<div class="grelha cols-2">
+  <div class="painel">
+    <div class="painel-cab"><h2>Rascunhos por acabar</h2><a class="btn btn-sec btn-pequeno" href="{{ url_for('receitas.nova') }}">Nova receita</a></div>
+    {% if rascunhos %}<ul class="lista-simples">{% for r in rascunhos %}
+      <li><a href="{{ url_for('receitas.versao_editar', id_versao=r.id_versao) }}"><b class="mono">{{ r.codigo }}</b> versão {{ r.numero_versao }}</a><span class="suave pequeno">{{ r.nome }}</span></li>
+    {% endfor %}</ul>{% else %}<p class="suave sem-margem">Não há rascunhos.</p>{% endif %}
+  </div>
+  <div class="painel">
+    <div class="painel-cab"><h2>Rejeitadas</h2></div>
+    {% if rejeitadas %}<ul class="lista-simples">{% for r in rejeitadas %}
+      <li><span><a href="{{ url_for('receitas.versao', id_versao=r.id_versao) }}"><b class="mono">{{ r.codigo }}</b> versão {{ r.numero_versao }}</a><br><span class="suave pequeno">{{ r.comentario_decisao }}</span></span></li>
+    {% endfor %}</ul>{% else %}<p class="suave sem-margem">Nenhuma versão rejeitada.</p>{% endif %}
+  </div>
+</div>
+{% if sem_receita %}
+<div class="painel">
+  <div class="painel-cab"><h2>Máquinas ativas sem receita vigente</h2><a href="{{ url_for('producao.atribuicoes') }}">Atribuir receitas</a></div>
+  {% for m in sem_receita %}<span class="chip">{{ m.codigo }} {{ m.designacao }}</span>{% endfor %}
+</div>
+{% endif %}
+
+{% elif u.perfil == 'APROVADOR' %}
+<div class="grelha cols-3 espaco-baixo">
+  <div class="numero {{ 'alerta' if totais.pendentes }}"><b>{{ totais.pendentes }}</b><span>versões à espera da sua decisão</span></div>
+  <div class="numero"><b>{{ totais.aprovadas }}</b><span>versões aprovadas</span></div>
+  <div class="numero"><b>{{ totais.lotes_em_curso }}</b><span>lotes em curso</span></div>
+</div>
+<div class="painel">
+  <div class="painel-cab"><h2>Para aprovar</h2><a href="{{ url_for('receitas.aprovacoes') }}">Ver todas</a></div>
+  {% if pendentes %}<ul class="lista-simples">{% for v in pendentes %}
+    <li><span><a href="{{ url_for('receitas.versao', id_versao=v.id_versao) }}"><b class="mono">{{ v.receita_codigo }}</b> versão {{ v.numero_versao }}</a> <span class="suave">{{ v.receita_nome }}</span></span><span class="suave pequeno">submetida por {{ v.criador }}, {{ v.submetida_em|dt }}</span></li>
+  {% endfor %}</ul>{% else %}<p class="suave sem-margem">Não há versões à espera de decisão.</p>{% endif %}
+</div>
+<div class="painel">
+  <div class="painel-cab"><h2>Atividade recente</h2><a href="{{ url_for('consultas.auditoria_lista') }}">Ver auditoria</a></div>
+  <ul class="lista-simples">{% for a in recentes %}
+    <li><span>{{ a.utilizador or 'Desconhecido' }}: {{ a.acao|replace('_', ' ')|lower }} <span class="suave">{{ a.detalhe or '' }}</span></span><span class="suave pequeno">{{ a.quando|dt }}</span></li>
+  {% endfor %}</ul>
+</div>
+
+{% else %}
+<div class="grelha cols-4 espaco-baixo">
+  <div class="numero"><b>{{ totais.utilizadores_ativos }}</b><span>utilizadores ativos</span></div>
+  <div class="numero {{ 'alerta' if totais.contas_bloqueadas }}"><b>{{ totais.contas_bloqueadas }}</b><span>contas bloqueadas</span></div>
+  <div class="numero"><b>{{ totais.maquinas_ativas }}</b><span>máquinas ativas</span></div>
+  <div class="numero"><b>{{ totais.lotes_em_curso }}</b><span>lotes em curso</span></div>
+</div>
+<div class="painel">
+  <div class="painel-cab"><h2>Atividade recente</h2><a href="{{ url_for('consultas.auditoria_lista') }}">Ver auditoria</a></div>
+  <ul class="lista-simples">{% for a in recentes %}
+    <li><span>{{ a.utilizador or 'Desconhecido' }}: {{ a.acao|replace('_', ' ')|lower }} <span class="suave">{{ a.detalhe or '' }}</span></span><span class="suave pequeno">{{ a.quando|dt }}</span></li>
+  {% endfor %}</ul>
+</div>
+{% endif %}
+{% endblock %}

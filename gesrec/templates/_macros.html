@@ -1,0 +1,63 @@
+{# Peças reutilizáveis: selos de estado, faixa de tolerância, paginação e campos. #}
+
+{% macro csrf() %}<input type="hidden" name="csrf" value="{{ csrf_token() }}">{% endmacro %}
+
+{% set _rotulos = {
+  'RASCUNHO': 'Rascunho', 'EM_REVISAO': 'Em revisão', 'APROVADA': 'Aprovada', 'REJEITADA': 'Rejeitada',
+  'OBSOLETA': 'Obsoleta', 'EM_CURSO': 'Em curso', 'CONCLUIDA': 'Concluída', 'INTERROMPIDA': 'Interrompida',
+  'ATIVA': 'Ativa', 'EM_MANUTENCAO': 'Em manutenção', 'INATIVA': 'Inativa',
+  'VIGENTE': 'Vigente', 'AGENDADA': 'Agendada', 'TERMINADA': 'Terminada'} %}
+
+{# Selo de estado: o ícone e o texto dizem o estado; a cor só reforça. #}
+{% macro selo(estado) %}
+<span class="selo selo-{{ estado }}">
+  <svg viewBox="0 0 14 14" aria-hidden="true" focusable="false">
+  {% if estado in ('APROVADA', 'CONCLUIDA', 'ATIVA', 'VIGENTE') %}<path d="M2.5 7.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2"/>
+  {% elif estado in ('REJEITADA', 'INTERROMPIDA') %}<path d="M3 3l8 8M11 3l-8 8" fill="none" stroke="currentColor" stroke-width="2"/>
+  {% elif estado in ('EM_REVISAO', 'EM_MANUTENCAO', 'AGENDADA') %}<circle cx="7" cy="7" r="5.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M7 4v3.3l2.2 1.3" fill="none" stroke="currentColor" stroke-width="1.6"/>
+  {% elif estado == 'EM_CURSO' %}<path d="M4 2.5l7 4.5-7 4.5z" fill="currentColor"/>
+  {% elif estado in ('OBSOLETA', 'INATIVA', 'TERMINADA') %}<path d="M2 5h10v6.5H2zM1.5 2.5h11V5h-11z" fill="none" stroke="currentColor" stroke-width="1.4"/>
+  {% else %}<circle cx="7" cy="7" r="5.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-dasharray="2.4 2"/>{% endif %}
+  </svg>{{ _rotulos.get(estado, estado) }}</span>
+{% endmacro %}
+
+{# Faixa de tolerância: a zona entre o mínimo e o máximo e um traço no valor nominal. #}
+{% macro faixa_tol(minimo, nominal, maximo, grande=false, ref=none) %}
+{% set p = pos_faixa(nominal, minimo, maximo) %}
+<svg class="faixa{% if grande %} faixa-grande{% endif %}" viewBox="0 0 100 22" preserveAspectRatio="none" role="img"
+     aria-label="Nominal {{ nominal|num }}, entre {{ minimo|num }} e {{ maximo|num }}">
+  <rect class="pista" x="0.5" y="6" width="99" height="10"/>
+  <rect class="zona" x="8" y="3" width="84" height="16"/>
+  <line class="nominal" x1="{{ 8 + 84 * p / 100 }}" x2="{{ 8 + 84 * p / 100 }}" y1="1" y2="21"/>
+  {% if ref is not none %}{% set q = pos_faixa(ref, minimo, maximo) %}
+  <line class="ref" x1="{{ 8 + 84 * q / 100 }}" x2="{{ 8 + 84 * q / 100 }}" y1="1" y2="21"/>{% endif %}
+</svg>
+{% endmacro %}
+
+{% macro paginacao(pag, endpoint) %}
+{% if pag and pag.paginas > 1 %}
+<nav class="paginacao" aria-label="Páginas">
+  {% if pag.pagina > 1 %}<a href="{{ url_for(endpoint, pagina=pag.pagina - 1, **kwargs) }}">Anterior</a>{% endif %}
+  {% for n in range(1, pag.paginas + 1) %}
+    {% if n == pag.pagina %}<span aria-current="page">{{ n }}</span>
+    {% elif n <= 2 or n > pag.paginas - 2 or (n - pag.pagina)|abs <= 1 %}<a href="{{ url_for(endpoint, pagina=n, **kwargs) }}">{{ n }}</a>{% endif %}
+  {% endfor %}
+  {% if pag.pagina < pag.paginas %}<a href="{{ url_for(endpoint, pagina=pag.pagina + 1, **kwargs) }}">Seguinte</a>{% endif %}
+  <span class="total">{{ pag.total }} registos</span>
+</nav>
+{% elif pag %}<p class="pequeno suave">{{ pag.total }} registo{{ '' if pag.total == 1 else 's' }}</p>{% endif %}
+{% endmacro %}
+
+{% macro campo(nome, rotulo, valor='', tipo='text', erro=none, ajuda=none, obrigatorio=true, extra='') %}
+<div class="campo">
+  <label for="c-{{ nome }}">{{ rotulo }}{% if not obrigatorio %} (opcional){% endif %}</label>
+  <input type="{{ tipo }}" id="c-{{ nome }}" name="{{ nome }}" value="{{ valor if valor is not none else '' }}"
+         {% if obrigatorio %}required{% endif %} {% if erro %}aria-invalid="true" aria-describedby="e-{{ nome }}"{% endif %} {{ extra|safe }}>
+  {% if ajuda %}<p class="ajuda">{{ ajuda }}</p>{% endif %}
+  {% if erro %}<p class="erro-campo" id="e-{{ nome }}">{{ erro }}</p>{% endif %}
+</div>
+{% endmacro %}
+
+{% macro vazio(texto, ligacao=none, rotulo=none) %}
+<div class="vazio"><p>{{ texto }}</p>{% if ligacao %}<a class="btn" href="{{ ligacao }}">{{ rotulo }}</a>{% endif %}</div>
+{% endmacro %}

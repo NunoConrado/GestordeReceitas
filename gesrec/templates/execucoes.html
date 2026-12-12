@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% from "_macros.html" import paginacao, selo %}
+{% block titulo %}Os meus lotes{% endblock %}
+{% block conteudo %}
+<div class="pagina-cab"><h1>Os meus lotes</h1></div>
+<form class="filtros" method="get">
+  <div class="campo larga"><label for="q">Pesquisar</label><input type="search" id="q" name="q" value="{{ q }}" placeholder="Código do lote ou receita"></div>
+  <div class="campo"><label for="estado">Estado</label><select id="estado" name="estado"><option value="">Todos</option>{% for k, v in estados.items() %}<option value="{{ k }}" {{ 'selected' if k == estado }}>{{ v }}</option>{% endfor %}</select></div>
+  <button class="btn btn-sec" type="submit">Filtrar</button>
+</form>
+{% if itens %}
+<div class="tabela-caixa"><table class="tabela">
+  <thead><tr><th>Lote</th><th>Máquina</th><th>Receita</th><th>Início</th><th>Fim</th><th class="num">Quantidade</th><th>Estado</th></tr></thead>
+  <tbody>{% for l in itens %}
+  <tr><td class="mono"><b>{{ l.codigo_lote }}</b></td><td class="mono">{{ l.maquina }}</td><td>{{ l.receita }} v{{ l.numero_versao }}</td>
+    <td>{{ l.inicio|dt }}</td><td>{{ l.fim|dt }}</td><td class="num">{{ l.quantidade if l.quantidade is not none else '—' }}</td><td>{{ selo(l.estado) }}</td></tr>
+  {% endfor %}</tbody>
+</table></div>
+{{ paginacao(pag, 'producao.execucoes', q=q, estado=estado) }}
+{% else %}<div class="vazio">Ainda não há lotes registados em seu nome.</div>{% endif %}
+{% endblock %}

@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% from "_macros.html" import selo, faixa_tol %}
+{% block titulo %}Lote {{ cab.codigo_lote }}{% endblock %}
+{% block conteudo %}
+<div class="pagina-cab"><div><p class="migalhas"><a href="{{ url_for('producao.lotes') }}">Lotes</a></p>
+  <h1>Lote <span class="mono">{{ cab.codigo_lote }}</span> {{ selo(cab.estado_execucao) }}</h1></div>
+  {% if pode('exportar') %}<div class="acoes"><a class="btn btn-sec" href="{{ url_for('producao.lote_pdf', codigo=cab.codigo_lote) }}">Relatório em PDF</a></div>{% endif %}</div>
+<dl class="legenda">
+  <div><dt>Receita</dt><dd class="grande">{{ cab.receita_nome }}</dd></div>
+  <div><dt>Máquina</dt><dd class="mono">{{ cab.maquina }}</dd></div>
+  <div><dt>Versão</dt><dd class="grande mono">{{ cab.numero_versao }}</dd></div>
+  <div class="carimbo"><div class="carimbo-caixa carimbo-APROVADA">Versão aprovada<small>{{ cab.aprovador or '—' }}, {{ cab.aprovada_em|data }}</small></div></div>
+  <div><dt>Operador</dt><dd>{{ cab.operador }}</dd></div>
+  <div><dt>Início</dt><dd>{{ cab.inicio|dt }}</dd></div>
+  <div><dt>Fim</dt><dd>{{ cab.fim|dt }}{% if cab.quantidade is not none %}<br><span class="suave pequeno">{{ cab.quantidade }} peças</span>{% endif %}</dd></div>
+</dl>
+{% if cab.observacoes %}<div class="painel"><h3>Observações</h3><p class="sem-margem">{{ cab.observacoes }}</p></div>{% endif %}
+<div class="tabela-caixa"><table class="tabela">
+  <caption>Valores da receita usados neste lote</caption>
+  <thead><tr><th>Parâmetro</th><th>Unidade</th><th class="num">Mínimo</th><th class="num">Nominal</th><th class="num">Máximo</th><th>Faixa</th></tr></thead>
+  <tbody>{% for p in params %}
+  <tr><td><b>{{ p.parametro }}</b></td><td>{{ p.unidade }}</td><td class="num">{{ p.valor_min|num }}</td><td class="num"><b>{{ p.valor_nominal|num }}</b></td><td class="num">{{ p.valor_max|num }}</td>
+    <td class="faixa-td">{{ faixa_tol(p.valor_min, p.valor_nominal, p.valor_max) }}</td></tr>
+  {% endfor %}</tbody>
+</table></div>
+<p class="suave pequeno espaco-cima">Os valores vêm da versão aprovada, que não se pode alterar. Por isso este registo mostra sempre o que estava em vigor quando o lote foi feito.</p>
+{% endblock %}

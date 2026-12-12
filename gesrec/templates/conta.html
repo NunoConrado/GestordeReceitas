@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% from "_macros.html" import campo, csrf %}
+{% block titulo %}A minha conta{% endblock %}
+{% block conteudo %}
+<div class="pagina-cab"><h1>A minha conta</h1></div>
+<div class="grelha cols-2">
+  <div class="painel">
+    <h2>Dados</h2>
+    <dl class="sem-margem">
+      <dt class="suave pequeno">Nome</dt><dd>{{ g.utilizador.nome }}</dd>
+      <dt class="suave pequeno">Utilizador</dt><dd class="mono">{{ g.utilizador.username }}</dd>
+      <dt class="suave pequeno">E-mail</dt><dd>{{ g.utilizador.email }}</dd>
+      <dt class="suave pequeno">Perfil</dt><dd>{{ PERFIS[g.utilizador.perfil] }}</dd>
+    </dl>
+  </div>
+  <div class="painel">
+    <h2>Mudar a palavra-passe</h2>
+    {% if erro %}<p class="aviso aviso-erro" role="alert">{{ erro }}</p>{% endif %}
+    <form method="post" autocomplete="off">
+      {{ csrf() }}
+      <div class="grelha">
+        <div class="campo"><label for="atual">Palavra-passe atual</label><input type="password" id="atual" name="atual" required autocomplete="current-password" {% if campo == 'atual' %}aria-invalid="true"{% endif %}></div>
+        <div class="campo"><label for="nova">Nova palavra-passe</label><input type="password" id="nova" name="nova" required autocomplete="new-password" minlength="10" {% if campo == 'nova' %}aria-invalid="true"{% endif %}>
+          <p class="ajuda">Pelo menos 10 caracteres, com letras e números.</p></div>
+        <div class="campo"><label for="confirmacao">Repita a nova palavra-passe</label><input type="password" id="confirmacao" name="confirmacao" required autocomplete="new-password" {% if campo == 'confirmacao' %}aria-invalid="true"{% endif %}></div>
+      </div>
+      <div class="botoes"><button class="btn" type="submit">Guardar palavra-passe</button></div>
+    </form>
+  </div>
+</div>
+{% endblock %}

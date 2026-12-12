@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% from "_macros.html" import campo, csrf %}
+{% set d = f if f else (m or {}) %}
+{% block titulo %}{{ 'Editar máquina' if m else 'Nova máquina' }}{% endblock %}
+{% block conteudo %}
+<div class="pagina-cab"><div><p class="migalhas"><a href="{{ url_for('cadastros.maquinas') }}">Máquinas</a></p>
+  <h1>{{ m.codigo if m else 'Nova máquina' }}</h1></div></div>
+<div class="painel">
+  {% if erro %}<p class="aviso aviso-erro" role="alert">{{ erro.mensagem }}</p>{% endif %}
+  <form method="post">
+    {{ csrf() }}
+    <div class="form-grelha">
+      {{ campo('codigo', 'Código', d.codigo, ajuda='Por exemplo INJ-03. Guarda-se em maiúsculas.') }}
+      {{ campo('designacao', 'Designação', d.designacao) }}
+      {{ campo('tipo', 'Tipo', d.tipo, ajuda='Injeção, extrusão, estufa...') }}
+      {{ campo('localizacao', 'Localização', d.localizacao, obrigatorio=false) }}
+      <div class="campo"><label for="c-estado">Estado</label>
+        <select id="c-estado" name="estado">{% for k, v in estados.items() %}<option value="{{ k }}" {{ 'selected' if k == (d.estado or 'ATIVA') }}>{{ v }}</option>{% endfor %}</select>
+        <p class="ajuda">Só as máquinas ativas recebem receitas e iniciam lotes.</p></div>
+    </div>
+    <div class="botoes"><button class="btn" type="submit">Guardar</button><a class="btn btn-sec" href="{{ url_for('cadastros.maquinas') }}">Cancelar</a></div>
+  </form>
+</div>
+{% endblock %}

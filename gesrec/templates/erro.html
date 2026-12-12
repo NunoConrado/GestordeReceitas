@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block titulo %}{{ titulo }}{% endblock %}
+{% block conteudo %}
+<div class="erro-pagina">
+  <div class="codigo">{{ codigo }}</div>
+  <h1>{{ titulo }}</h1>
+  <p>{{ texto }}</p>
+  <p><a class="btn" href="{{ url_for('consultas.painel') if g.utilizador else url_for('acesso.entrar') }}">Voltar ao início</a></p>
+</div>
+{% endblock %}
