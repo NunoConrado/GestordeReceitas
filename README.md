@@ -24,6 +24,7 @@ está em `docs/relatorio/saida/GesRec_relatorio_E2.docx` e em `.pdf`.
 | `docs/diagramas/` | Os diagramas (casos de uso, processos, classes, entidade-relação e estados) e o programa que os gera. |
 | `docs/capturas/`, `docs/desempenho/` | As capturas do protótipo e os resultados da medição de desempenho. |
 | `docs/relatorio/` | O gerador do relatório, os dados que ele lê e o relatório em Word e em PDF. |
+| `docs/apresentacao/` | A apresentação do trabalho, em PowerPoint (`GesRec_apresentacao_E2.pptx`). |
 | `docs/versao-anterior/` | O relatório da primeira versão do trabalho (novembro de 2026), guardado para comparação. |
 
 ## Instalar e executar
