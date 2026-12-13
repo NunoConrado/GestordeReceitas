@@ -227,6 +227,29 @@ def test_foco_do_teclado_fica_visivel_e_ha_ligacao_para_saltar(ecra):
     assert contorno[0] != "none" and contorno[1] >= 2
 
 
+@pytest.mark.parametrize("caminho, utilizador", [("/", "rmoreira"), ("/receitas/1", "rmoreira"), ("/versoes/7/editar", "rmoreira"), ("/versoes/3", "cpinto"),
+                                                 ("/lotes", "cpinto"), ("/operador/maquina/2", "tcosta"), ("/utilizadores/novo", "admin")])
+def test_letra_visivel_nunca_fica_abaixo_de_14_px_ri10(ecra, caminho, utilizador):
+    """RI10: nenhum texto visível tem menos de 14 px (o texto corrente tem 15 px e as etiquetas 14 px)."""
+    e = ecra(utilizador).ir(caminho)
+    pequenos = e.p.evaluate("""
+    (() => {
+      const res = [];
+      const nos = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+      while (nos.nextNode()) {
+        const n = nos.currentNode;
+        if (!n.textContent.trim()) continue;
+        const el = n.parentElement;
+        if (!el || el.closest('script, style, svg, noscript, .so-leitor') || el.offsetParent === null) continue;  // .so-leitor: só para leitores de ecrã
+        const tam = parseFloat(getComputedStyle(el).fontSize);
+        if (tam < 14) res.push([tam, el.className || el.tagName, n.textContent.trim().slice(0, 30)]);
+      }
+      return res.slice(0, 5);
+    })()
+    """)
+    assert pequenos == [], pequenos
+
+
 def test_contraste_do_texto_principal(ecra):
     """O texto e as etiquetas de estado têm de cumprir o contraste AA (4,5 para 1) do WCAG."""
     e = ecra("rmoreira").ir("/versoes/2")
