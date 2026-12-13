@@ -39,4 +39,6 @@ def ler_configuracao():
         # RS07: com HTTPS ligado, o cookie de sessão só viaja cifrado
         "COOKIE_SEGURO": env("GESREC_HTTPS", "0") == "1",
         "ITENS_POR_PAGINA": int(env("GESREC_ITENS_POR_PAGINA", "15")),
+        # RS16: o ecrã de entrada só mostra os utilizadores e a palavra-passe de exemplo numa instalação de demonstração
+        "MODO_DEMONSTRACAO": env("GESREC_DEMO", "0") == "1",
     }

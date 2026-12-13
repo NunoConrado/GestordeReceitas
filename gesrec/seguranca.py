@@ -1,4 +1,4 @@
-"""Autenticação, sessões, permissões e proteção contra CSRF (secção 2.3 do relatório)."""
+"""Autenticação, sessões, permissões e proteção contra CSRF (requisitos de segurança, secção 3.3 do relatório)."""
 import hmac
 import re
 import secrets
@@ -18,7 +18,7 @@ PERFIS = {
     "ADMIN": "Administrador",
 }
 
-# Matriz de permissões (secção 3.3 do relatório). É aplicada no servidor, em cada pedido (RS04).
+# Matriz de permissões (casos de uso por perfil, secção 4.1 do relatório). É aplicada no servidor, em cada pedido (RS04).
 PERMISSOES = {
     "utilizadores": {"ADMIN"},
     "maquinas": {"TECNICO", "ADMIN"},
