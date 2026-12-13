@@ -15,7 +15,9 @@
         <input type="password" id="password" name="password" required autocomplete="current-password"></div>
       <button class="btn" type="submit">Entrar</button>
     </form>
+    {% if config.MODO_DEMONSTRACAO %}
     <p class="demo">Instalação de demonstração. Utilizadores: admin, rmoreira, cpinto, tcosta. Palavra-passe: GesRec2026!</p>
+    {% endif %}
   </div>
 </div>
 {% endblock %}
