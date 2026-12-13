@@ -78,12 +78,12 @@ module.exports = (c, d, L) => {
       cab: ["Data", "Commit", "Mensagem"], larg: [1500, 1000, 6900], fonte: 16, alinhar: [null, "centro"],
       linhas: ordem.map((x) => [x.data, `\`${x.hash}\``, x.assunto + (etiquetaDoCommit[x.hash] ? ` (${etiquetaDoCommit[x.hash].join(", ")})` : "")]),
     }),
-    c.p(`Os commits do trabalho concentram-se em ${dias.length === 1 ? "um dia" : dias.length + " dias"} (${dias.join(" e ")}), os dias em que o projeto foi refeito; o primeiro commit é o do repositório criado no GitHub. Seguem a ordem em que as partes ficaram prontas: primeiro a base de dados, depois a aplicação e os testes, depois os diagramas e o relatório. As datas são as reais, sem alterações. Esta lista acaba no último commit feito antes de se gerar o relatório: o commit que guarda o relatório já gerado, a sua junção ao \`main\` e a etiqueta da entrega vêm depois e não aparecem aqui. Do relatório da primeira versão, de novembro, guarda-se só o documento, em \`docs/versao-anterior/\`.`),
+    c.p(`Os commits do trabalho concentram-se em ${dias.length === 1 ? "um dia" : dias.length + " dias"} (${dias.join(" e ")}), os dias em que o projeto foi refeito. As datas são as reais, sem alterações. A lista acaba no último commit feito antes de gerar o relatório: o commit que guarda o relatório já gerado, a sua junção ao \`main\` e a etiqueta da entrega vêm depois. Do relatório da primeira versão, de novembro, guarda-se só o documento, em \`docs/versao-anterior/\`.`),
 
     // ---------------------------------------------------------------------- etiquetas
     ...(g.etiquetas.length ? [
       c.h2("Etiquetas", { id: "git-tags" }),
-      c.p("As etiquetas marcam as versões que merecem ser reencontradas. São anotadas, isto é, guardam uma mensagem e fazem parte do histórico. A etiqueta `v1.0.0`, da entrega do trabalho, é criada sobre o commit que junta ao `main` o relatório já gerado, por isso só existe depois deste documento e não aparece na tabela.", { manter: true }),
+      c.p("As etiquetas marcam as versões que merecem ser reencontradas e são anotadas: guardam uma mensagem e fazem parte do histórico. A `v1.0.0`, da entrega, é criada sobre a última junção do relatório ao `main`, por isso não aparece na tabela.", { manter: true }),
       ...c.tabela({
         id: "tab-tags", legenda: "Etiquetas do repositório.",
         cab: ["Etiqueta", "Commit", "Mensagem"], larg: [1400, 1100, 6900], fonte: 18, alinhar: [null, "centro"],
@@ -105,7 +105,6 @@ module.exports = (c, d, L) => {
         ["Juntar um ramo ao principal, deixando-o visível", "`git switch main`, `git merge --no-ff feature/nome`"],
         ["Marcar uma versão", "`git tag -a v1.0.0 -m \"Entrega do trabalho E2\"`"],
         ["Enviar para o GitHub, com as etiquetas", "`git push origin main`, `git push origin --tags`"],
-        ["Ver o histórico em gráfico", "`git log --all --graph --oneline`"],
       ],
     }),
   ];
