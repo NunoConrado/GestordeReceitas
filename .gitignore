@@ -16,3 +16,6 @@ htmlcov/
 .DS_Store
 Thumbs.db
 node_modules/
+
+# Resultados intermédios do gerador do relatório
+docs/relatorio/saida/refs.json
