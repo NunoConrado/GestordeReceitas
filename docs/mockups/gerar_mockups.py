@@ -334,8 +334,8 @@ def _operador_maquinas():
       [("O valor a usar de cada parâmetro é o que mais se destaca (RI03).",),
        ("Dos lados, o mínimo e o máximo. A faixa desenha o intervalo do mínimo ao máximo e marca o valor nominal (RI03).",),
        ("Campo do código do lote, que aceita um leitor de códigos de barras (funciona como um teclado). Já traz o código seguinte da sequência (RI11, RN14).",),
-       ("«Iniciar lote» só funciona com receita vigente, máquina ativa e nenhum outro lote em curso nessa máquina (RF21, RN12).",),
-       ("Lote em curso: quantidade produzida, observações, e os botões «Concluir» e «Interromper», que pedem confirmação (RF22, RI06). Um lote terminado já não se altera (RN13).",)])
+       ("«Iniciar lote» só funciona com receita vigente, máquina ativa e nenhum outro lote em curso nessa máquina (RF21, RN12). Enquanto há um lote em curso, o campo e o botão não aparecem.",),
+       ("Lote em curso, desenhado por baixo só para mostrar os dois momentos do ecrã (no protótipo aparece por cima da receita): quantidade produzida, observações, e os botões «Concluir» e «Interromper», que pedem confirmação (RF22, RI06). Um lote terminado já não se altera (RN13).",)])
 def _operador_receita():
     def par(nome, un, mn, nom, mx, i=None, i_faixa=None):
         return (f'<div class="op-linha"><div><span class="nome">{nome}</span><br><span class="suave peq">{un}</span></div>'
@@ -347,7 +347,7 @@ def _operador_receita():
     <h2 class="t"><span class="mono">INJ-02</span> Injetora 2 (200 t)</h2><p class="sub">Injeção de plástico, Pavilhão A, linha 2 {selo("Ativa", "ok")}</p>
     {bloco("painel esp", f'<h3 class="s"><span class="mono">REC-001</span> versão 2</h3>' + par("Pressão de compactação", "bar", "440", "470", "500", 1, 2) + par("Pressão de injeção", "bar", "930", "980", "1030")
            + f'<div class="linha centro" style="margin-top:12px"><div class="col rel">{n(3, "esq")}{campo("Código do lote", "L2612-002", "mono", ajuda="Leia o código de barras ou escreva-o.")}</div><div class="rel" style="margin-top:-8px">{n(4)}{botao("Iniciar lote", "grande p")}</div></div>')}
-    {bloco("painel", f'<h3 class="s">Lote em curso <span class="mono">L2612-001</span> (INJ-01)</h3><div class="linha centro">{campo("Quantidade produzida", "", "mono")}<div class="col">{campo("Observações", "")}</div></div><div class="linha" style="gap:10px">{botao("Concluir lote", "grande p")}{botao("Interromper lote", "grande perigo")}</div>', 5)}"""
+    {bloco("painel", f'<h3 class="s">Lote em curso <span class="mono">L2612-001</span> (INJ-02)</h3><div class="linha centro">{campo("Quantidade produzida", "", "mono")}<div class="col">{campo("Observações", "")}</div></div><div class="linha" style="gap:10px">{botao("Concluir lote", "grande p")}{botao("Interromper lote", "grande perigo")}</div>', 5)}"""
     return pagina_ecra(TOPO_OP, "Receita da máquina", OPE, corpo, largura=900, classe="tablet")
 
 
