@@ -26,7 +26,7 @@ module.exports = (c, d, L) => {
     ["Protótipo", `${d.wireframes.length} wireframes e uma aplicação web funcional (${n(linhasCodigo)} linhas de Python, HTML, CSS e JavaScript) com 25 capturas de ecrã`],
     ["Testes", `${t.total} testes automáticos, todos a passar: ${porFicheiro("test_bd_regras.py")} à base de dados, ${porFicheiro("test_fluxos_app.py")} aos fluxos da aplicação, ${porFicheiro("test_seguranca_app.py")} à segurança, ${porFicheiro("test_util.py")} a funções de apoio e ${porFicheiro("test_e2e_navegador.py")} num navegador real`],
     ["Desempenho", `Medido com ${n(d.desempenho.contagens.versao_receita)} versões, ${n(d.desempenho.contagens.execucao)} lotes e ${n(d.desempenho.contagens.auditoria)} registos de auditoria: a página mais lenta demora ${Math.round(d.desempenho.pior_pagina_ms)} ms (limite de 2 000 ms)`],
-    ["Git", `${commits} commits em ${d.git.ramos.length} ramos, com ${fusoes} fusões${d.git.etiquetas.length ? ` e ${d.git.etiquetas.length} etiquetas de versão` : ""}`],
+    ["Git", `${commits} commits em ${d.git.ramos.length} ramos, com ${fusoes} fusões e etiquetas de versão (contados até à geração deste documento, secção {sec:git-hist})`],
   ];
 
   const grelha = [
