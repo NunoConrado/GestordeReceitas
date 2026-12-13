@@ -194,6 +194,22 @@ def test_ecra_do_operador_abre_no_topo_com_o_foco_no_codigo_do_lote(ecra):
     assert e.p.evaluate("document.querySelector('[autofocus]') === null")
 
 
+def test_operador_chega_a_receita_da_maquina_em_poucos_cliques_rnf03(ecra):
+    """Depois de iniciar sessão (que não conta), o Operador chega à receita da máquina em, no máximo, 3 cliques.
+    Há dois caminhos: a máquina no próprio início (1 clique) e o menu «Receita da máquina» e o botão «Abrir» (2 cliques)."""
+    e = ecra("tcosta")
+    e.p.get_by_role("link", name="INJ-01").first.click()  # 1.º clique
+    e.p.wait_for_load_state("networkidle")
+    assert e.p.get_by_text("Temperatura do cilindro").first.is_visible()
+
+    e.ir("/")
+    e.p.get_by_role("link", name="Receita da máquina").click()  # 1.º clique
+    e.p.wait_for_load_state("networkidle")
+    e.p.locator(".cartao-op", has_text="INJ-01").get_by_role("link", name="Abrir").click()  # 2.º clique
+    e.p.wait_for_load_state("networkidle")
+    assert e.p.get_by_text("Temperatura do cilindro").first.is_visible()
+
+
 @pytest.mark.parametrize("caminho, utilizador", [("/receitas", "rmoreira"), ("/versoes/2", "rmoreira"), ("/operador", "tcosta"),
                                                  ("/comparar?a=2&b=3", "rmoreira"), ("/auditoria", "admin")])
 def test_ecras_pequenos_nao_transbordam_na_horizontal(ecra, caminho, utilizador):
@@ -209,6 +225,29 @@ def test_foco_do_teclado_fica_visivel_e_ha_ligacao_para_saltar(ecra):
     e.p.keyboard.press("Tab")
     contorno = e.p.evaluate("(() => { const s = getComputedStyle(document.activeElement); return [s.outlineStyle, parseFloat(s.outlineWidth)]; })()")
     assert contorno[0] != "none" and contorno[1] >= 2
+
+
+@pytest.mark.parametrize("caminho, utilizador", [("/", "rmoreira"), ("/receitas/1", "rmoreira"), ("/versoes/7/editar", "rmoreira"), ("/versoes/3", "cpinto"),
+                                                 ("/lotes", "cpinto"), ("/operador/maquina/2", "tcosta"), ("/utilizadores/novo", "admin")])
+def test_letra_visivel_nunca_fica_abaixo_de_14_px_ri10(ecra, caminho, utilizador):
+    """RI10: nenhum texto visível tem menos de 14 px (o texto corrente tem 15 px e as etiquetas 14 px)."""
+    e = ecra(utilizador).ir(caminho)
+    pequenos = e.p.evaluate("""
+    (() => {
+      const res = [];
+      const nos = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+      while (nos.nextNode()) {
+        const n = nos.currentNode;
+        if (!n.textContent.trim()) continue;
+        const el = n.parentElement;
+        if (!el || el.closest('script, style, svg, noscript, .so-leitor') || el.offsetParent === null) continue;  // .so-leitor: só para leitores de ecrã
+        const tam = parseFloat(getComputedStyle(el).fontSize);
+        if (tam < 14) res.push([tam, el.className || el.tagName, n.textContent.trim().slice(0, 30)]);
+      }
+      return res.slice(0, 5);
+    })()
+    """)
+    assert pequenos == [], pequenos
 
 
 def test_contraste_do_texto_principal(ecra):

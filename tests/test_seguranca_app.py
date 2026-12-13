@@ -1,4 +1,4 @@
-"""Testes de segurança e de permissões da aplicação (RS01 a RS12)."""
+"""Testes de segurança e de permissões da aplicação (RS01 a RS16)."""
 import re
 
 import bcrypt
@@ -277,6 +277,17 @@ def test_texto_do_utilizador_aparece_escapado(entrar, db_app):
 def test_pedido_demasiado_grande_e_recusado(entrar):
     r = entrar("rmoreira").post("/receitas/nova", {"codigo": "REC-GRANDE", "nome": "x" * 300_000, "produto": "y"})
     assert r.status_code == 413
+
+
+def test_ecra_de_entrada_so_mostra_contas_e_palavra_passe_em_modo_de_demonstracao(anonimo, app, monkeypatch):
+    # por omissão (instalação real) o ecrã de entrada não revela nenhuma conta nem a palavra-passe de exemplo
+    assert app.config["MODO_DEMONSTRACAO"] is False
+    texto = anonimo.get("/entrar").get_data(as_text=True)
+    assert SENHA not in texto and "rmoreira" not in texto and "demonstração" not in texto
+    # numa instalação de demonstração (GESREC_DEMO=1) a nota aparece
+    monkeypatch.setitem(app.config, "MODO_DEMONSTRACAO", True)
+    texto = anonimo.get("/entrar").get_data(as_text=True)
+    assert "Instalação de demonstração" in texto and SENHA in texto
 
 
 def test_identificadores_invalidos_dao_404(entrar):

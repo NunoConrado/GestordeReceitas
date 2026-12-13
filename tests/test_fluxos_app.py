@@ -256,6 +256,43 @@ def test_nova_versao_copia_os_valores_e_salta_parametros_desativados(entrar, db_
         tec.post(f"/parametros/{ciclo}", {**campos, "ativo": "1"})
 
 
+def test_falha_a_meio_de_uma_operacao_nao_deixa_nada_gravado_rnf06(entrar, db_app, monkeypatch):
+    """Criar uma versão com cópia faz três gravações: a versão, os parâmetros copiados e o registo de auditoria.
+    Se a última falhar, as duas primeiras desfazem-se (tudo ou nada)."""
+    from gesrec.servicos import auditoria
+
+    tec = entrar("rmoreira")
+    v1 = aprovada(entrar, db_app, "REC-RB")
+    receita = db_app.um("SELECT id_receita AS i FROM versao_receita WHERE id_versao = %s", (v1,))["i"]
+
+    def contagens():
+        return tuple(db_app.um(f"SELECT COUNT(*) AS n FROM {t}")["n"] for t in ("versao_receita", "versao_parametro", "auditoria"))
+
+    antes = contagens()
+
+    def falha(*args, **kw):
+        raise RuntimeError("falha provocada pelo teste")
+
+    monkeypatch.setattr(auditoria, "registar", falha)
+    assert tec.post(f"/receitas/{receita}/versoes", {"copiar_de": str(v1)}).status_code == 500
+    assert contagens() == antes
+    monkeypatch.undo()
+    # sem a falha, a mesma operação grava as três coisas
+    assert tec.post(f"/receitas/{receita}/versoes", {"copiar_de": str(v1)}).status_code == 302
+    depois = contagens()
+    assert (depois[0] - antes[0], depois[1] - antes[1], depois[2] - antes[2]) == (1, 2, 1)
+
+
+def test_pagina_da_receita_mostra_o_historico_de_versoes_rf25(entrar, db_app):
+    """A página de uma receita lista todas as versões, com o estado, quem as criou e quem decidiu."""
+    receita = db_app.um("SELECT id_receita AS i FROM receita WHERE codigo = 'REC-001'")["i"]
+    html = pagina(entrar("rmoreira").get(f"/receitas/{receita}"))
+    for v in ("v1", "v2", "v3"):
+        assert f"<b>{v}</b>" in html, v
+    for esperado in ("Obsoleta", "Aprovada", "Em revisão", "Sofia Almeida", "Rui Moreira", "Carlos Pinto"):
+        assert esperado in html, esperado
+
+
 def test_comparar_versoes(entrar):
     html = pagina(entrar("rmoreira").get("/comparar?a=2&b=3"))
     resumo = dict(re.findall(r"<b>(\d+)</b><span>(\w+)</span>", html)[i][::-1] for i in range(4))
@@ -548,6 +585,26 @@ def test_pdf_da_ficha_e_do_lote(entrar):
         assert "REC-001" in texto and "Pressão de injeção" in texto and "Carlos Pinto" in texto and "980" in texto
         texto = subprocess.run(["pdftotext", "-", "-"], input=relatorio.data, capture_output=True).stdout.decode()
         assert "L2610-001" in texto and "INJ-01" in texto and "4500" in texto
+
+
+def test_lotes_pesquisa_e_filtros_rf23(entrar, db_app):
+    """A lista de lotes pesquisa por código e filtra por estado, máquina e período."""
+    apr = entrar("cpinto")
+
+    def codigos(**filtros):
+        return set(re.findall(r"L2\d{3}-\d{3}", pagina(apr.get("/lotes", query_string=filtros))))
+
+    por_codigo = codigos(q="L2610")
+    assert {"L2610-001", "L2610-002"} <= por_codigo and not {"L2609-001", "L2611-001"} & por_codigo
+    interrompidos = codigos(estado="INTERROMPIDA")
+    assert "L2610-002" in interrompidos and "L2610-001" not in interrompidos
+    em_curso = codigos(estado="EM_CURSO")
+    assert "L2612-001" in em_curso and "L2610-001" not in em_curso
+    da_inj02 = codigos(maquina=str(idm(db_app, "INJ-02")))
+    assert {"L2609-002", "L2610-002"} <= da_inj02 and "L2610-001" not in da_inj02
+    setembro = codigos(de="2026-09-01", ate="2026-09-30")
+    assert {"L2609-001", "L2609-002"} <= setembro and not {"L2610-001", "L2611-001", "L2612-001"} & setembro
+    assert "Data inválida" in pagina(apr.get("/lotes", query_string={"de": "ontem"}))
 
 
 def test_csv_de_lotes_e_da_auditoria(entrar):

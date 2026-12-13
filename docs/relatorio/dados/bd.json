@@ -1,0 +1,1302 @@
+{
+ "tabelas": {
+  "atribuicao": {
+   "colunas": [
+    {
+     "nome": "id_atribuicao",
+     "tipo": "int unsigned",
+     "nulo": false,
+     "omissao": null,
+     "extra": "auto_increment",
+     "chave": "PRI"
+    },
+    {
+     "nome": "id_maquina",
+     "tipo": "int unsigned",
+     "nulo": false,
+     "omissao": null,
+     "extra": "",
+     "chave": "MUL"
+    },
+    {
+     "nome": "id_versao",
+     "tipo": "int unsigned",
+     "nulo": false,
+     "omissao": null,
+     "extra": "",
+     "chave": "MUL"
+    },
+    {
+     "nome": "id_atribuidor",
+     "tipo": "int unsigned",
+     "nulo": false,
+     "omissao": null,
+     "extra": "",
+     "chave": "MUL"
+    },
+    {
+     "nome": "data_inicio",
+     "tipo": "datetime",
+     "nulo": false,
+     "omissao": "CURRENT_TIMESTAMP",
+     "extra": "DEFAULT_GENERATED",
+     "chave": ""
+    },
+    {
+     "nome": "data_fim",
+     "tipo": "datetime",
+     "nulo": true,
+     "omissao": null,
+     "extra": "",
+     "chave": ""
+    }
+   ],
+   "chaves": [
+    {
+     "nome": "fk_atribuicao_atribuidor",
+     "coluna": "id_atribuidor",
+     "tipo": "FOREIGN KEY",
+     "ref_tabela": "utilizador",
+     "ref_coluna": "id_utilizador",
+     "ao_apagar": "NO ACTION",
+     "ao_atualizar": "NO ACTION"
+    },
+    {
+     "nome": "fk_atribuicao_maquina",
+     "coluna": "id_maquina",
+     "tipo": "FOREIGN KEY",
+     "ref_tabela": "maquina",
+     "ref_coluna": "id_maquina",
+     "ao_apagar": "NO ACTION",
+     "ao_atualizar": "NO ACTION"
+    },
+    {
+     "nome": "fk_atribuicao_versao",
+     "coluna": "id_versao",
+     "tipo": "FOREIGN KEY",
+     "ref_tabela": "versao_receita",
+     "ref_coluna": "id_versao",
+     "ao_apagar": "NO ACTION",
+     "ao_atualizar": "NO ACTION"
+    },
+    {
+     "nome": "PRIMARY",
+     "coluna": "id_atribuicao",
+     "tipo": "PRIMARY KEY",
+     "ref_tabela": null,
+     "ref_coluna": null,
+     "ao_apagar": null,
+     "ao_atualizar": null
+    }
+   ],
+   "checks": [
+    {
+     "nome": "ck_atribuicao_datas",
+     "clausula": "((`data_fim` is null) or (`data_fim` >= `data_inicio`))"
+    }
+   ],
+   "indices": [
+    {
+     "nome": "fk_atribuicao_atribuidor",
+     "unico": false,
+     "colunas": [
+      "id_atribuidor"
+     ]
+    },
+    {
+     "nome": "fk_atribuicao_versao",
+     "unico": false,
+     "colunas": [
+      "id_versao"
+     ]
+    },
+    {
+     "nome": "idx_atribuicao_maquina",
+     "unico": false,
+     "colunas": [
+      "id_maquina",
+      "data_fim"
+     ]
+    },
+    {
+     "nome": "PRIMARY",
+     "unico": true,
+     "colunas": [
+      "id_atribuicao"
+     ]
+    }
+   ]
+  },
+  "auditoria": {
+   "colunas": [
+    {
+     "nome": "id_auditoria",
+     "tipo": "bigint unsigned",
+     "nulo": false,
+     "omissao": null,
+     "extra": "auto_increment",
+     "chave": "PRI"
+    },
+    {
+     "nome": "quando",
+     "tipo": "datetime",
+     "nulo": false,
+     "omissao": "CURRENT_TIMESTAMP",
+     "extra": "DEFAULT_GENERATED",
+     "chave": "MUL"
+    },
+    {
+     "nome": "id_utilizador",
+     "tipo": "int unsigned",
+     "nulo": true,
+     "omissao": null,
+     "extra": "",
+     "chave": "MUL"
+    },
+    {
+     "nome": "acao",
+     "tipo": "varchar(30)",
+     "nulo": false,
+     "omissao": null,
+     "extra": "",
+     "chave": ""
+    },
+    {
+     "nome": "entidade",
+     "tipo": "varchar(30)",
+     "nulo": false,
+     "omissao": null,
+     "extra": "",
+     "chave": "MUL"
+    },
+    {
+     "nome": "id_entidade",
+     "tipo": "int unsigned",
+     "nulo": true,
+     "omissao": null,
+     "extra": "",
+     "chave": ""
+    },
+    {
+     "nome": "detalhe",
+     "tipo": "varchar(500)",
+     "nulo": true,
+     "omissao": null,
+     "extra": "",
+     "chave": ""
+    }
+   ],
+   "chaves": [
+    {
+     "nome": "fk_auditoria_utilizador",
+     "coluna": "id_utilizador",
+     "tipo": "FOREIGN KEY",
+     "ref_tabela": "utilizador",
+     "ref_coluna": "id_utilizador",
+     "ao_apagar": "NO ACTION",
+     "ao_atualizar": "NO ACTION"
+    },
+    {
+     "nome": "PRIMARY",
+     "coluna": "id_auditoria",
+     "tipo": "PRIMARY KEY",
+     "ref_tabela": null,
+     "ref_coluna": null,
+     "ao_apagar": null,
+     "ao_atualizar": null
+    }
+   ],
+   "checks": [],
+   "indices": [
+    {
+     "nome": "fk_auditoria_utilizador",
+     "unico": false,
+     "colunas": [
+      "id_utilizador"
+     ]
+    },
+    {
+     "nome": "idx_auditoria_entidade",
+     "unico": false,
+     "colunas": [
+      "entidade",
+      "id_entidade"
+     ]
+    },
+    {
+     "nome": "idx_auditoria_quando",
+     "unico": false,
+     "colunas": [
+      "quando"
+     ]
+    },
+    {
+     "nome": "PRIMARY",
+     "unico": true,
+     "colunas": [
+      "id_auditoria"
+     ]
+    }
+   ]
+  },
+  "execucao": {
+   "colunas": [
+    {
+     "nome": "id_execucao",
+     "tipo": "int unsigned",
+     "nulo": false,
+     "omissao": null,
+     "extra": "auto_increment",
+     "chave": "PRI"
+    },
+    {
+     "nome": "codigo_lote",
+     "tipo": "varchar(30)",
+     "nulo": false,
+     "omissao": null,
+     "extra": "",
+     "chave": "UNI"
+    },
+    {
+     "nome": "id_atribuicao",
+     "tipo": "int unsigned",
+     "nulo": false,
+     "omissao": null,
+     "extra": "",
+     "chave": "MUL"
+    },
+    {
+     "nome": "id_operador",
+     "tipo": "int unsigned",
+     "nulo": false,
+     "omissao": null,
+     "extra": "",
+     "chave": "MUL"
+    },
+    {
+     "nome": "inicio",
+     "tipo": "datetime",
+     "nulo": false,
+     "omissao": "CURRENT_TIMESTAMP",
+     "extra": "DEFAULT_GENERATED",
+     "chave": "MUL"
+    },
+    {
+     "nome": "fim",
+     "tipo": "datetime",
+     "nulo": true,
+     "omissao": null,
+     "extra": "",
+     "chave": ""
+    },
+    {
+     "nome": "estado",
+     "tipo": "enum('EM_CURSO','CONCLUIDA','INTERROMPIDA')",
+     "nulo": false,
+     "omissao": "EM_CURSO",
+     "extra": "",
+     "chave": ""
+    },
+    {
+     "nome": "quantidade",
+     "tipo": "int unsigned",
+     "nulo": true,
+     "omissao": null,
+     "extra": "",
+     "chave": ""
+    },
+    {
+     "nome": "observacoes",
+     "tipo": "varchar(300)",
+     "nulo": true,
+     "omissao": null,
+     "extra": "",
+     "chave": ""
+    }
+   ],
+   "chaves": [
+    {
+     "nome": "fk_execucao_atribuicao",
+     "coluna": "id_atribuicao",
+     "tipo": "FOREIGN KEY",
+     "ref_tabela": "atribuicao",
+     "ref_coluna": "id_atribuicao",
+     "ao_apagar": "NO ACTION",
+     "ao_atualizar": "NO ACTION"
+    },
+    {
+     "nome": "fk_execucao_operador",
+     "coluna": "id_operador",
+     "tipo": "FOREIGN KEY",
+     "ref_tabela": "utilizador",
+     "ref_coluna": "id_utilizador",
+     "ao_apagar": "NO ACTION",
+     "ao_atualizar": "NO ACTION"
+    },
+    {
+     "nome": "PRIMARY",
+     "coluna": "id_execucao",
+     "tipo": "PRIMARY KEY",
+     "ref_tabela": null,
+     "ref_coluna": null,
+     "ao_apagar": null,
+     "ao_atualizar": null
+    },
+    {
+     "nome": "uq_execucao_lote",
+     "coluna": "codigo_lote",
+     "tipo": "UNIQUE",
+     "ref_tabela": null,
+     "ref_coluna": null,
+     "ao_apagar": null,
+     "ao_atualizar": null
+    }
+   ],
+   "checks": [
+    {
+     "nome": "ck_execucao_datas",
+     "clausula": "((`fim` is null) or (`fim` >= `inicio`))"
+    },
+    {
+     "nome": "ck_execucao_quantidade",
+     "clausula": "((`estado` <> _utf8mb4\\'CONCLUIDA\\') or (`quantidade` is not null))"
+    },
+    {
+     "nome": "ck_rn13_fim_consistente",
+     "clausula": "(((`estado` = _utf8mb4\\'EM_CURSO\\') and (`fim` is null)) or ((`estado` <> _utf8mb4\\'EM_CURSO\\') and (`fim` is not null)))"
+    }
+   ],
+   "indices": [
+    {
+     "nome": "fk_execucao_atribuicao",
+     "unico": false,
+     "colunas": [
+      "id_atribuicao"
+     ]
+    },
+    {
+     "nome": "fk_execucao_operador",
+     "unico": false,
+     "colunas": [
+      "id_operador"
+     ]
+    },
+    {
+     "nome": "idx_execucao_inicio",
+     "unico": false,
+     "colunas": [
+      "inicio"
+     ]
+    },
+    {
+     "nome": "PRIMARY",
+     "unico": true,
+     "colunas": [
+      "id_execucao"
+     ]
+    },
+    {
+     "nome": "uq_execucao_lote",
+     "unico": true,
+     "colunas": [
+      "codigo_lote"
+     ]
+    }
+   ]
+  },
+  "maquina": {
+   "colunas": [
+    {
+     "nome": "id_maquina",
+     "tipo": "int unsigned",
+     "nulo": false,
+     "omissao": null,
+     "extra": "auto_increment",
+     "chave": "PRI"
+    },
+    {
+     "nome": "codigo",
+     "tipo": "varchar(20)",
+     "nulo": false,
+     "omissao": null,
+     "extra": "",
+     "chave": "UNI"
+    },
+    {
+     "nome": "designacao",
+     "tipo": "varchar(100)",
+     "nulo": false,
+     "omissao": null,
+     "extra": "",
+     "chave": ""
+    },
+    {
+     "nome": "tipo",
+     "tipo": "varchar(50)",
+     "nulo": false,
+     "omissao": null,
+     "extra": "",
+     "chave": ""
+    },
+    {
+     "nome": "localizacao",
+     "tipo": "varchar(80)",
+     "nulo": true,
+     "omissao": null,
+     "extra": "",
+     "chave": ""
+    },
+    {
+     "nome": "estado",
+     "tipo": "enum('ATIVA','EM_MANUTENCAO','INATIVA')",
+     "nulo": false,
+     "omissao": "ATIVA",
+     "extra": "",
+     "chave": ""
+    }
+   ],
+   "chaves": [
+    {
+     "nome": "PRIMARY",
+     "coluna": "id_maquina",
+     "tipo": "PRIMARY KEY",
+     "ref_tabela": null,
+     "ref_coluna": null,
+     "ao_apagar": null,
+     "ao_atualizar": null
+    },
+    {
+     "nome": "uq_maquina_codigo",
+     "coluna": "codigo",
+     "tipo": "UNIQUE",
+     "ref_tabela": null,
+     "ref_coluna": null,
+     "ao_apagar": null,
+     "ao_atualizar": null
+    }
+   ],
+   "checks": [],
+   "indices": [
+    {
+     "nome": "PRIMARY",
+     "unico": true,
+     "colunas": [
+      "id_maquina"
+     ]
+    },
+    {
+     "nome": "uq_maquina_codigo",
+     "unico": true,
+     "colunas": [
+      "codigo"
+     ]
+    }
+   ]
+  },
+  "parametro": {
+   "colunas": [
+    {
+     "nome": "id_parametro",
+     "tipo": "int unsigned",
+     "nulo": false,
+     "omissao": null,
+     "extra": "auto_increment",
+     "chave": "PRI"
+    },
+    {
+     "nome": "nome",
+     "tipo": "varchar(60)",
+     "nulo": false,
+     "omissao": null,
+     "extra": "",
+     "chave": "UNI"
+    },
+    {
+     "nome": "unidade",
+     "tipo": "varchar(15)",
+     "nulo": false,
+     "omissao": null,
+     "extra": "",
+     "chave": ""
+    },
+    {
+     "nome": "limite_abs_min",
+     "tipo": "decimal(12,3)",
+     "nulo": true,
+     "omissao": null,
+     "extra": "",
+     "chave": ""
+    },
+    {
+     "nome": "limite_abs_max",
+     "tipo": "decimal(12,3)",
+     "nulo": true,
+     "omissao": null,
+     "extra": "",
+     "chave": ""
+    },
+    {
+     "nome": "ativo",
+     "tipo": "tinyint(1)",
+     "nulo": false,
+     "omissao": "1",
+     "extra": "",
+     "chave": ""
+    }
+   ],
+   "chaves": [
+    {
+     "nome": "PRIMARY",
+     "coluna": "id_parametro",
+     "tipo": "PRIMARY KEY",
+     "ref_tabela": null,
+     "ref_coluna": null,
+     "ao_apagar": null,
+     "ao_atualizar": null
+    },
+    {
+     "nome": "uq_parametro_nome",
+     "coluna": "nome",
+     "tipo": "UNIQUE",
+     "ref_tabela": null,
+     "ref_coluna": null,
+     "ao_apagar": null,
+     "ao_atualizar": null
+    }
+   ],
+   "checks": [
+    {
+     "nome": "ck_parametro_limites",
+     "clausula": "((`limite_abs_min` is null) or (`limite_abs_max` is null) or (`limite_abs_min` <= `limite_abs_max`))"
+    }
+   ],
+   "indices": [
+    {
+     "nome": "PRIMARY",
+     "unico": true,
+     "colunas": [
+      "id_parametro"
+     ]
+    },
+    {
+     "nome": "uq_parametro_nome",
+     "unico": true,
+     "colunas": [
+      "nome"
+     ]
+    }
+   ]
+  },
+  "receita": {
+   "colunas": [
+    {
+     "nome": "id_receita",
+     "tipo": "int unsigned",
+     "nulo": false,
+     "omissao": null,
+     "extra": "auto_increment",
+     "chave": "PRI"
+    },
+    {
+     "nome": "codigo",
+     "tipo": "varchar(20)",
+     "nulo": false,
+     "omissao": null,
+     "extra": "",
+     "chave": "UNI"
+    },
+    {
+     "nome": "nome",
+     "tipo": "varchar(100)",
+     "nulo": false,
+     "omissao": null,
+     "extra": "",
+     "chave": ""
+    },
+    {
+     "nome": "produto",
+     "tipo": "varchar(100)",
+     "nulo": false,
+     "omissao": null,
+     "extra": "",
+     "chave": ""
+    },
+    {
+     "nome": "descricao",
+     "tipo": "varchar(300)",
+     "nulo": true,
+     "omissao": null,
+     "extra": "",
+     "chave": ""
+    },
+    {
+     "nome": "ativo",
+     "tipo": "tinyint(1)",
+     "nulo": false,
+     "omissao": "1",
+     "extra": "",
+     "chave": ""
+    },
+    {
+     "nome": "criada_em",
+     "tipo": "datetime",
+     "nulo": false,
+     "omissao": "CURRENT_TIMESTAMP",
+     "extra": "DEFAULT_GENERATED",
+     "chave": ""
+    }
+   ],
+   "chaves": [
+    {
+     "nome": "PRIMARY",
+     "coluna": "id_receita",
+     "tipo": "PRIMARY KEY",
+     "ref_tabela": null,
+     "ref_coluna": null,
+     "ao_apagar": null,
+     "ao_atualizar": null
+    },
+    {
+     "nome": "uq_receita_codigo",
+     "coluna": "codigo",
+     "tipo": "UNIQUE",
+     "ref_tabela": null,
+     "ref_coluna": null,
+     "ao_apagar": null,
+     "ao_atualizar": null
+    }
+   ],
+   "checks": [],
+   "indices": [
+    {
+     "nome": "PRIMARY",
+     "unico": true,
+     "colunas": [
+      "id_receita"
+     ]
+    },
+    {
+     "nome": "uq_receita_codigo",
+     "unico": true,
+     "colunas": [
+      "codigo"
+     ]
+    }
+   ]
+  },
+  "utilizador": {
+   "colunas": [
+    {
+     "nome": "id_utilizador",
+     "tipo": "int unsigned",
+     "nulo": false,
+     "omissao": null,
+     "extra": "auto_increment",
+     "chave": "PRI"
+    },
+    {
+     "nome": "nome",
+     "tipo": "varchar(100)",
+     "nulo": false,
+     "omissao": null,
+     "extra": "",
+     "chave": ""
+    },
+    {
+     "nome": "username",
+     "tipo": "varchar(30)",
+     "nulo": false,
+     "omissao": null,
+     "extra": "",
+     "chave": "UNI"
+    },
+    {
+     "nome": "email",
+     "tipo": "varchar(120)",
+     "nulo": false,
+     "omissao": null,
+     "extra": "",
+     "chave": "UNI"
+    },
+    {
+     "nome": "password_hash",
+     "tipo": "varchar(255)",
+     "nulo": false,
+     "omissao": null,
+     "extra": "",
+     "chave": ""
+    },
+    {
+     "nome": "perfil",
+     "tipo": "enum('OPERADOR','TECNICO','APROVADOR','ADMIN')",
+     "nulo": false,
+     "omissao": null,
+     "extra": "",
+     "chave": ""
+    },
+    {
+     "nome": "ativo",
+     "tipo": "tinyint(1)",
+     "nulo": false,
+     "omissao": "1",
+     "extra": "",
+     "chave": ""
+    },
+    {
+     "nome": "tentativas_falhadas",
+     "tipo": "tinyint unsigned",
+     "nulo": false,
+     "omissao": "0",
+     "extra": "",
+     "chave": ""
+    },
+    {
+     "nome": "bloqueado_ate",
+     "tipo": "datetime",
+     "nulo": true,
+     "omissao": null,
+     "extra": "",
+     "chave": ""
+    },
+    {
+     "nome": "criado_em",
+     "tipo": "datetime",
+     "nulo": false,
+     "omissao": "CURRENT_TIMESTAMP",
+     "extra": "DEFAULT_GENERATED",
+     "chave": ""
+    }
+   ],
+   "chaves": [
+    {
+     "nome": "PRIMARY",
+     "coluna": "id_utilizador",
+     "tipo": "PRIMARY KEY",
+     "ref_tabela": null,
+     "ref_coluna": null,
+     "ao_apagar": null,
+     "ao_atualizar": null
+    },
+    {
+     "nome": "uq_utilizador_email",
+     "coluna": "email",
+     "tipo": "UNIQUE",
+     "ref_tabela": null,
+     "ref_coluna": null,
+     "ao_apagar": null,
+     "ao_atualizar": null
+    },
+    {
+     "nome": "uq_utilizador_username",
+     "coluna": "username",
+     "tipo": "UNIQUE",
+     "ref_tabela": null,
+     "ref_coluna": null,
+     "ao_apagar": null,
+     "ao_atualizar": null
+    }
+   ],
+   "checks": [
+    {
+     "nome": "ck_utilizador_username",
+     "clausula": "(char_length(`username`) >= 3)"
+    }
+   ],
+   "indices": [
+    {
+     "nome": "PRIMARY",
+     "unico": true,
+     "colunas": [
+      "id_utilizador"
+     ]
+    },
+    {
+     "nome": "uq_utilizador_email",
+     "unico": true,
+     "colunas": [
+      "email"
+     ]
+    },
+    {
+     "nome": "uq_utilizador_username",
+     "unico": true,
+     "colunas": [
+      "username"
+     ]
+    }
+   ]
+  },
+  "versao_parametro": {
+   "colunas": [
+    {
+     "nome": "id_versao",
+     "tipo": "int unsigned",
+     "nulo": false,
+     "omissao": null,
+     "extra": "",
+     "chave": "PRI"
+    },
+    {
+     "nome": "id_parametro",
+     "tipo": "int unsigned",
+     "nulo": false,
+     "omissao": null,
+     "extra": "",
+     "chave": "PRI"
+    },
+    {
+     "nome": "valor_nominal",
+     "tipo": "decimal(12,3)",
+     "nulo": false,
+     "omissao": null,
+     "extra": "",
+     "chave": ""
+    },
+    {
+     "nome": "valor_min",
+     "tipo": "decimal(12,3)",
+     "nulo": false,
+     "omissao": null,
+     "extra": "",
+     "chave": ""
+    },
+    {
+     "nome": "valor_max",
+     "tipo": "decimal(12,3)",
+     "nulo": false,
+     "omissao": null,
+     "extra": "",
+     "chave": ""
+    }
+   ],
+   "chaves": [
+    {
+     "nome": "fk_vp_parametro",
+     "coluna": "id_parametro",
+     "tipo": "FOREIGN KEY",
+     "ref_tabela": "parametro",
+     "ref_coluna": "id_parametro",
+     "ao_apagar": "NO ACTION",
+     "ao_atualizar": "NO ACTION"
+    },
+    {
+     "nome": "fk_vp_versao",
+     "coluna": "id_versao",
+     "tipo": "FOREIGN KEY",
+     "ref_tabela": "versao_receita",
+     "ref_coluna": "id_versao",
+     "ao_apagar": "NO ACTION",
+     "ao_atualizar": "NO ACTION"
+    },
+    {
+     "nome": "PRIMARY",
+     "coluna": "id_versao",
+     "tipo": "PRIMARY KEY",
+     "ref_tabela": null,
+     "ref_coluna": null,
+     "ao_apagar": null,
+     "ao_atualizar": null
+    },
+    {
+     "nome": "PRIMARY",
+     "coluna": "id_parametro",
+     "tipo": "PRIMARY KEY",
+     "ref_tabela": null,
+     "ref_coluna": null,
+     "ao_apagar": null,
+     "ao_atualizar": null
+    }
+   ],
+   "checks": [
+    {
+     "nome": "ck_rn07_min_nominal_max",
+     "clausula": "((`valor_min` <= `valor_nominal`) and (`valor_nominal` <= `valor_max`))"
+    }
+   ],
+   "indices": [
+    {
+     "nome": "fk_vp_parametro",
+     "unico": false,
+     "colunas": [
+      "id_parametro"
+     ]
+    },
+    {
+     "nome": "PRIMARY",
+     "unico": true,
+     "colunas": [
+      "id_versao",
+      "id_parametro"
+     ]
+    }
+   ]
+  },
+  "versao_receita": {
+   "colunas": [
+    {
+     "nome": "id_versao",
+     "tipo": "int unsigned",
+     "nulo": false,
+     "omissao": null,
+     "extra": "auto_increment",
+     "chave": "PRI"
+    },
+    {
+     "nome": "id_receita",
+     "tipo": "int unsigned",
+     "nulo": false,
+     "omissao": null,
+     "extra": "",
+     "chave": "MUL"
+    },
+    {
+     "nome": "numero_versao",
+     "tipo": "smallint unsigned",
+     "nulo": false,
+     "omissao": "0",
+     "extra": "",
+     "chave": ""
+    },
+    {
+     "nome": "estado",
+     "tipo": "enum('RASCUNHO','EM_REVISAO','APROVADA','REJEITADA','OBSOLETA')",
+     "nulo": false,
+     "omissao": "RASCUNHO",
+     "extra": "",
+     "chave": "MUL"
+    },
+    {
+     "nome": "notas",
+     "tipo": "varchar(300)",
+     "nulo": true,
+     "omissao": null,
+     "extra": "",
+     "chave": ""
+    },
+    {
+     "nome": "id_criador",
+     "tipo": "int unsigned",
+     "nulo": false,
+     "omissao": null,
+     "extra": "",
+     "chave": "MUL"
+    },
+    {
+     "nome": "criada_em",
+     "tipo": "datetime",
+     "nulo": false,
+     "omissao": "CURRENT_TIMESTAMP",
+     "extra": "DEFAULT_GENERATED",
+     "chave": ""
+    },
+    {
+     "nome": "submetida_em",
+     "tipo": "datetime",
+     "nulo": true,
+     "omissao": null,
+     "extra": "",
+     "chave": ""
+    },
+    {
+     "nome": "id_aprovador",
+     "tipo": "int unsigned",
+     "nulo": true,
+     "omissao": null,
+     "extra": "",
+     "chave": "MUL"
+    },
+    {
+     "nome": "decidida_em",
+     "tipo": "datetime",
+     "nulo": true,
+     "omissao": null,
+     "extra": "",
+     "chave": ""
+    },
+    {
+     "nome": "comentario_decisao",
+     "tipo": "varchar(300)",
+     "nulo": true,
+     "omissao": null,
+     "extra": "",
+     "chave": ""
+    },
+    {
+     "nome": "obsoleta_em",
+     "tipo": "datetime",
+     "nulo": true,
+     "omissao": null,
+     "extra": "",
+     "chave": ""
+    },
+    {
+     "nome": "motivo_obsolescencia",
+     "tipo": "varchar(300)",
+     "nulo": true,
+     "omissao": null,
+     "extra": "",
+     "chave": ""
+    }
+   ],
+   "chaves": [
+    {
+     "nome": "fk_versao_aprovador",
+     "coluna": "id_aprovador",
+     "tipo": "FOREIGN KEY",
+     "ref_tabela": "utilizador",
+     "ref_coluna": "id_utilizador",
+     "ao_apagar": "NO ACTION",
+     "ao_atualizar": "NO ACTION"
+    },
+    {
+     "nome": "fk_versao_criador",
+     "coluna": "id_criador",
+     "tipo": "FOREIGN KEY",
+     "ref_tabela": "utilizador",
+     "ref_coluna": "id_utilizador",
+     "ao_apagar": "NO ACTION",
+     "ao_atualizar": "NO ACTION"
+    },
+    {
+     "nome": "fk_versao_receita",
+     "coluna": "id_receita",
+     "tipo": "FOREIGN KEY",
+     "ref_tabela": "receita",
+     "ref_coluna": "id_receita",
+     "ao_apagar": "NO ACTION",
+     "ao_atualizar": "NO ACTION"
+    },
+    {
+     "nome": "PRIMARY",
+     "coluna": "id_versao",
+     "tipo": "PRIMARY KEY",
+     "ref_tabela": null,
+     "ref_coluna": null,
+     "ao_apagar": null,
+     "ao_atualizar": null
+    },
+    {
+     "nome": "uq_versao_numero",
+     "coluna": "id_receita",
+     "tipo": "UNIQUE",
+     "ref_tabela": null,
+     "ref_coluna": null,
+     "ao_apagar": null,
+     "ao_atualizar": null
+    },
+    {
+     "nome": "uq_versao_numero",
+     "coluna": "numero_versao",
+     "tipo": "UNIQUE",
+     "ref_tabela": null,
+     "ref_coluna": null,
+     "ao_apagar": null,
+     "ao_atualizar": null
+    }
+   ],
+   "checks": [
+    {
+     "nome": "ck_rn01_decisao_com_aprovador",
+     "clausula": "(((`estado` in (_utf8mb4\\'RASCUNHO\\',_utf8mb4\\'EM_REVISAO\\')) and (`id_aprovador` is null)) or ((`estado` in (_utf8mb4\\'APROVADA\\',_utf8mb4\\'REJEITADA\\',_utf8mb4\\'OBSOLETA\\')) and (`id_aprovador` is not null)))"
+    },
+    {
+     "nome": "ck_rn03_numero_positivo",
+     "clausula": "(`numero_versao` >= 1)"
+    },
+    {
+     "nome": "ck_rn04_criador_diferente_aprovador",
+     "clausula": "((`id_aprovador` is null) or (`id_aprovador` <> `id_criador`))"
+    },
+    {
+     "nome": "ck_rn05_obsolescencia_com_motivo",
+     "clausula": "((`estado` <> _utf8mb4\\'OBSOLETA\\') or (char_length(trim(coalesce(`motivo_obsolescencia`,_utf8mb4\\'\\'))) > 0))"
+    },
+    {
+     "nome": "ck_rn05_rejeicao_com_comentario",
+     "clausula": "((`estado` <> _utf8mb4\\'REJEITADA\\') or (char_length(trim(coalesce(`comentario_decisao`,_utf8mb4\\'\\'))) > 0))"
+    }
+   ],
+   "indices": [
+    {
+     "nome": "fk_versao_aprovador",
+     "unico": false,
+     "colunas": [
+      "id_aprovador"
+     ]
+    },
+    {
+     "nome": "fk_versao_criador",
+     "unico": false,
+     "colunas": [
+      "id_criador"
+     ]
+    },
+    {
+     "nome": "idx_versao_estado",
+     "unico": false,
+     "colunas": [
+      "estado"
+     ]
+    },
+    {
+     "nome": "PRIMARY",
+     "unico": true,
+     "colunas": [
+      "id_versao"
+     ]
+    },
+    {
+     "nome": "uq_versao_numero",
+     "unico": true,
+     "colunas": [
+      "id_receita",
+      "numero_versao"
+     ]
+    }
+   ]
+  }
+ },
+ "gatilhos": [
+  {
+   "nome": "trg_atribuicao_bi",
+   "tabela": "atribuicao",
+   "momento": "BEFORE",
+   "evento": "INSERT"
+  },
+  {
+   "nome": "trg_atribuicao_bu",
+   "tabela": "atribuicao",
+   "momento": "BEFORE",
+   "evento": "UPDATE"
+  },
+  {
+   "nome": "trg_auditoria_bd",
+   "tabela": "auditoria",
+   "momento": "BEFORE",
+   "evento": "DELETE"
+  },
+  {
+   "nome": "trg_auditoria_bu",
+   "tabela": "auditoria",
+   "momento": "BEFORE",
+   "evento": "UPDATE"
+  },
+  {
+   "nome": "trg_execucao_bi",
+   "tabela": "execucao",
+   "momento": "BEFORE",
+   "evento": "INSERT"
+  },
+  {
+   "nome": "trg_execucao_bu",
+   "tabela": "execucao",
+   "momento": "BEFORE",
+   "evento": "UPDATE"
+  },
+  {
+   "nome": "trg_versao_parametro_bd",
+   "tabela": "versao_parametro",
+   "momento": "BEFORE",
+   "evento": "DELETE"
+  },
+  {
+   "nome": "trg_versao_parametro_bi",
+   "tabela": "versao_parametro",
+   "momento": "BEFORE",
+   "evento": "INSERT"
+  },
+  {
+   "nome": "trg_versao_parametro_bu",
+   "tabela": "versao_parametro",
+   "momento": "BEFORE",
+   "evento": "UPDATE"
+  },
+  {
+   "nome": "trg_versao_receita_au",
+   "tabela": "versao_receita",
+   "momento": "AFTER",
+   "evento": "UPDATE"
+  },
+  {
+   "nome": "trg_versao_receita_bi",
+   "tabela": "versao_receita",
+   "momento": "BEFORE",
+   "evento": "INSERT"
+  },
+  {
+   "nome": "trg_versao_receita_bu",
+   "tabela": "versao_receita",
+   "momento": "BEFORE",
+   "evento": "UPDATE"
+  }
+ ],
+ "vistas": [
+  {
+   "nome": "vw_parametros_versao",
+   "colunas": [
+    "id_versao",
+    "receita",
+    "numero_versao",
+    "id_parametro",
+    "parametro",
+    "unidade",
+    "valor_nominal",
+    "valor_min",
+    "valor_max"
+   ]
+  },
+  {
+   "nome": "vw_rastreabilidade_lote",
+   "colunas": [
+    "codigo_lote",
+    "estado_execucao",
+    "inicio",
+    "fim",
+    "quantidade",
+    "observacoes",
+    "maquina",
+    "receita",
+    "receita_nome",
+    "id_versao",
+    "numero_versao",
+    "operador",
+    "aprovador",
+    "aprovada_em",
+    "parametro",
+    "unidade",
+    "valor_nominal",
+    "valor_min",
+    "valor_max"
+   ]
+  },
+  {
+   "nome": "vw_receitas_vigentes",
+   "colunas": [
+    "id_maquina",
+    "maquina",
+    "maquina_designacao",
+    "estado_maquina",
+    "id_atribuicao",
+    "data_inicio",
+    "id_receita",
+    "receita",
+    "receita_nome",
+    "produto",
+    "id_versao",
+    "numero_versao"
+   ]
+  }
+ ],
+ "contagens_exemplo": {
+  "atribuicao": 6,
+  "auditoria": 30,
+  "execucao": 7,
+  "maquina": 5,
+  "parametro": 9,
+  "receita": 3,
+  "utilizador": 6,
+  "versao_parametro": 35,
+  "versao_receita": 7
+ },
+ "mysql": "8.0.46-0ubuntu0.24.04.6"
+}

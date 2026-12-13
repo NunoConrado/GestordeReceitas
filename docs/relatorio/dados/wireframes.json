@@ -1,0 +1,199 @@
+[
+ {
+  "ficheiro": "01-entrar",
+  "titulo": "01. Entrar",
+  "ucs": "UC01",
+  "requisitos": "RF01, RF04, RS01, RS03, RS06, RI07",
+  "regras": "",
+  "resumo": "Único ecrã que se vê sem ter sessão iniciada.",
+  "notas": [
+   "Mensagem igual para um utilizador que não existe e para uma palavra-passe errada, para não revelar que contas existem (RS03, RI07).",
+   "Dois campos e um botão. O campo da palavra-passe esconde o que se escreve e aceita o gestor de palavras-passe do navegador (RS02).",
+   "Depois de 5 tentativas falhadas seguidas a conta fica bloqueada 15 minutos; o aviso diz quanto falta (RS03).",
+   "Não há «criar conta» nem «recuperar palavra-passe»: as contas são criadas pelo Administrador (RF02)."
+  ]
+ },
+ {
+  "ficheiro": "02-painel-tecnico",
+  "titulo": "02. Início do Técnico de Processo",
+  "ucs": "UC05, UC06, UC07, UC10",
+  "requisitos": "RF04, RF07, RF13, RF18, RI02, RI05",
+  "regras": "RN09",
+  "resumo": "O que precisa da atenção do Técnico de Processo, num olhar.",
+  "notas": [
+   "O menu mostra só o que o perfil pode fazer (RI02). Cada perfil tem o seu, e o servidor volta a verificar a permissão (RS04).",
+   "Quatro números: rascunhos, versões à espera de aprovação, versões aprovadas e máquinas ativas sem receita. O último fica destacado quando não é zero (RI05).",
+   "Rascunhos por acabar, com ligação direta ao editor, e o botão para criar uma receita nova (RF07).",
+   "Versões rejeitadas, com o comentário do Aprovador à vista, para o Técnico corrigir (RF13).",
+   "Máquinas ativas sem receita vigente, com ligação para atribuir uma versão aprovada (RF18, RN09)."
+  ]
+ },
+ {
+  "ficheiro": "03-receitas",
+  "titulo": "03. Lista de receitas",
+  "ucs": "UC05",
+  "requisitos": "RF04, RF07, RF25, RI02, RI05, RI09",
+  "regras": "",
+  "resumo": "Procurar uma receita e ver em que estado está a última versão.",
+  "notas": [
+   "Pesquisa por código, nome ou produto, e filtro pelas receitas que têm versões num dado estado (RF07, RI09).",
+   "O estado aparece em texto e em cor, nunca só em cor (RI05).",
+   "O botão «Nova receita» só aparece a quem pode criar receitas, o Técnico de Processo (RF04, RI02).",
+   "A listagem é paginada; «Abrir» leva ao histórico de versões da receita (RF25)."
+  ]
+ },
+ {
+  "ficheiro": "04-versao",
+  "titulo": "04. Ficha de uma versão",
+  "ucs": "UC06, UC08, UC09, UC13, UC15",
+  "requisitos": "RF08, RF11, RF13, RF14, RF15, RF17, RF28, RF29, RI05, RI06, RI08, RI13",
+  "regras": "RN01, RN02, RN04, RN05",
+  "resumo": "Tudo sobre uma versão: quem a fez, em que estado está, os parâmetros e o que se pode fazer a seguir. Aqui, a versão 3 em revisão, vista pelo Aprovador.",
+  "notas": [
+   "Exportar a ficha da versão em PDF e a lista de parâmetros em CSV (RF28, RF29).",
+   "Quadro de identificação, como na legenda de um desenho técnico: receita, produto, versão, autor e datas. O carimbo mostra o estado em texto e em cor (RI05).",
+   "Tabela de parâmetros com mínimo, nominal e máximo. A faixa desenha a tolerância: a barra azul vai do mínimo ao máximo e o traço escuro marca o nominal.",
+   "Painel de decisão, só para o Aprovador e só em versões em revisão. A rejeição exige comentário (RF13, RN05) e as duas decisões pedem confirmação (RI06). Quem criou a versão vê aqui um aviso em vez do formulário: quem cria não decide (RF14, RN04).",
+   "Comparar com outra versão da mesma receita (RF17, RI08). Numa versão aprovada, o painel de decisão dá lugar a «Retirar de uso», que pede o motivo (RF15, RN05), e a «Em uso», com as máquinas e o envio simulado (RI13)."
+  ]
+ },
+ {
+  "ficheiro": "05-editor",
+  "titulo": "05. Editor de parâmetros",
+  "ucs": "UC06, UC07",
+  "requisitos": "RF08, RF09, RF10, RF11, RF12, RI04, RI06, RI07",
+  "regras": "RN02, RN06, RN07, RN08",
+  "resumo": "Onde o Técnico de Processo escreve os valores de uma versão em rascunho. Só os rascunhos se editam.",
+  "notas": [
+   "Cada linha é um parâmetro da versão. Os limites absolutos do parâmetro aparecem por baixo do nome (RN07).",
+   "Verificação imediata de mínimo ≤ nominal ≤ máximo e dos limites absolutos, com o erro escrito junto à linha e os campos assinalados (RF09, RI04, RI07).",
+   "Retirar uma linha. A alteração só se grava quando se carrega em «Guardar», tudo de uma vez (RNF06).",
+   "Última linha para acrescentar um parâmetro do catálogo. Um parâmetro só pode estar uma vez na versão (RN08).",
+   "Notas da versão: o que mudou e porquê, para ajudar quem vai aprovar (RF11).",
+   "«Guardar rascunho» é o botão por omissão (a tecla Enter grava, nunca retira uma linha). «Guardar e submeter» envia para aprovação e pede confirmação (RF12, RI06); sem parâmetros não se submete (RN06)."
+  ]
+ },
+ {
+  "ficheiro": "06-comparar",
+  "titulo": "06. Comparação de duas versões",
+  "ucs": "UC13",
+  "requisitos": "RF17, RI05, RI08",
+  "regras": "RN03",
+  "resumo": "Ver, parâmetro a parâmetro, o que mudou entre duas versões da mesma receita.",
+  "notas": [
+   "Resumo em números: quantos parâmetros foram alterados, acrescentados, retirados e quantos ficaram iguais (RF17).",
+   "As duas versões lado a lado, com os valores mínimo, nominal e máximo de cada uma (RI08).",
+   "A linha fica realçada e tem uma etiqueta em texto («Alterado», «Retirado», «Acrescentado»), para não depender só da cor (RI05).",
+   "Só se comparam versões da mesma receita; o número da versão é sequencial e nunca se repete (RN03)."
+  ]
+ },
+ {
+  "ficheiro": "07-aprovacoes",
+  "titulo": "07. Fila de aprovações e confirmação",
+  "ucs": "UC08, UC09",
+  "requisitos": "RF13, RF14, RF16, RI06",
+  "regras": "RN04, RN05",
+  "resumo": "As versões que esperam decisão e a caixa que pede confirmação antes de rejeitar.",
+  "notas": [
+   "As versões em revisão aparecem da mais antiga para a mais recente, para ninguém esperar mais do que os outros (RF16). Cada linha diz quem criou a versão, quando foi submetida, quantos parâmetros tem e o que mudou.",
+   "«Analisar» abre a ficha da versão, onde se decide. Quem criou a versão vê ali um aviso em vez do formulário, porque quem cria não decide (RF14, RN04).",
+   "Na ficha da versão, «Aprovar» e «Rejeitar» pedem confirmação: a caixa diz exatamente o que vai acontecer e permite cancelar (RI06). Para rejeitar, o comentário é obrigatório (RN05)."
+  ]
+ },
+ {
+  "ficheiro": "08-atribuicoes",
+  "titulo": "08. Atribuições de receitas às máquinas",
+  "ucs": "UC10",
+  "requisitos": "RF18, RF19, RI05, RI06",
+  "regras": "RN09, RN10, RN11",
+  "resumo": "Escolher que versão aprovada cada máquina deve usar, e retirá-la quando deixar de servir.",
+  "notas": [
+   "Só se oferecem versões aprovadas e máquinas ativas; o servidor volta a verificar (RF18, RN09). Sem data de início, a receita passa a vigorar logo.",
+   "Para a mesma máquina e a mesma receita só há uma atribuição em aberto (RN10). Uma máquina pode ter várias receitas, como a INJ-02.",
+   "A situação em texto e em cor: «Vigente», «Agendada» (início no futuro) ou «Terminada» (RI05). «Em curso» avisa que há um lote a decorrer na máquina.",
+   "«Terminar» pede confirmação (RI06) e define a data de fim (RF19). Não se termina com um lote em curso. Quando uma versão fica obsoleta, as suas atribuições terminam sozinhas (RN11)."
+  ]
+ },
+ {
+  "ficheiro": "09-operador-maquinas",
+  "titulo": "09. Operador: escolher a máquina (tablet)",
+  "ucs": "UC11",
+  "requisitos": "RF20, RI01, RI03, RI05",
+  "regras": "RN09",
+  "resumo": "Primeiro ecrã do Operador depois de iniciar sessão, pensado para tablet e para dedos: o menu é só o que ele precisa.",
+  "notas": [
+   "Cartões e botões grandes, com pelo menos 44 px de altura, para usar com luvas ou com o dedo (RI01, RI03).",
+   "O estado da máquina e do lote em curso em texto e em cor (RI05).",
+   "Uma máquina em manutenção ou sem receita vigente não deixa iniciar nada: o cartão diz porquê (RN09)."
+  ]
+ },
+ {
+  "ficheiro": "10-operador-receita",
+  "titulo": "10. Operador: receita vigente e lote (tablet)",
+  "ucs": "UC11, UC12",
+  "requisitos": "RF20, RF21, RF22, RI03, RI06, RI11",
+  "regras": "RN12, RN13, RN14",
+  "resumo": "A receita a usar, com os valores bem grandes, e a abertura e o fecho do lote.",
+  "notas": [
+   "O valor a usar de cada parâmetro é o que mais se destaca (RI03).",
+   "Dos lados, o mínimo e o máximo. A faixa desenha o intervalo do mínimo ao máximo e marca o valor nominal (RI03).",
+   "Campo do código do lote, que aceita um leitor de códigos de barras (funciona como um teclado). Já traz o código seguinte da sequência (RI11, RN14).",
+   "«Iniciar lote» só funciona com receita vigente, máquina ativa e nenhum outro lote em curso nessa máquina (RF21, RN12). Enquanto há um lote em curso, o campo e o botão não aparecem.",
+   "Lote em curso, desenhado por baixo só para mostrar os dois momentos do ecrã (no protótipo aparece por cima da receita): quantidade produzida, observações, e os botões «Concluir» e «Interromper», que pedem confirmação (RF22, RI06). Um lote terminado já não se altera (RN13)."
+  ]
+ },
+ {
+  "ficheiro": "11-lote",
+  "titulo": "11. Rastreabilidade de um lote",
+  "ucs": "UC14, UC15",
+  "requisitos": "RF23, RF27, RF29, RI05",
+  "regras": "RN03, RN13",
+  "resumo": "A prova do que foi usado num lote: que máquina, que versão, que valores e quem aprovou.",
+  "notas": [
+   "Quadro de identificação do lote: receita, máquina, versão, operador, início, fim e quantidade. O carimbo diz quem aprovou a versão e quando (RF27).",
+   "Os valores da versão que estava em uso. Como uma versão aprovada nunca se altera, esta tabela é sempre a verdade desse lote (RN03, RN13).",
+   "Relatório do lote em PDF, para juntar a uma reclamação ou a uma auditoria (RF29)."
+  ]
+ },
+ {
+  "ficheiro": "12-auditoria",
+  "titulo": "12. Auditoria",
+  "ucs": "UC14, UC15",
+  "requisitos": "RF24, RF26, RF28, RS10, RS11, RI09",
+  "regras": "RN15",
+  "resumo": "Quem fez o quê e quando. Só se lê; nada se altera nem se apaga.",
+  "notas": [
+   "Filtros por utilizador, tipo de objeto, ação e período (RF24, RI09).",
+   "Só há consulta: não há botões de alterar nem de apagar, e a base de dados também o impede (RN15, RS10).",
+   "Exportar o resultado do filtro em CSV, com ponto e vírgula e acentos certos para abrir no Excel (RF28).",
+   "Também ficam registados os inícios de sessão, as tentativas falhadas e as mudanças de perfil (RS11)."
+  ]
+ },
+ {
+  "ficheiro": "13-utilizadores",
+  "titulo": "13. Utilizadores",
+  "ucs": "UC02",
+  "requisitos": "RF02, RF04, RS03, RS04",
+  "regras": "RN16",
+  "resumo": "Gestão das contas pelo Administrador: a lista e, noutra página, o formulário. O mesmo desenho serve as máquinas (UC03) e os parâmetros (UC04).",
+  "notas": [
+   "Só o Administrador vê este ecrã; o servidor recusa o acesso aos outros perfis (RF04, RS04).",
+   "Pesquisa por nome, utilizador ou e-mail e filtro por perfil (RF02).",
+   "A coluna «Conta» diz se a conta está ativa, desativada ou bloqueada por tentativas falhadas (RS03). As contas desativadas ficam esbatidas na lista.",
+   "«Editar» abre o formulário. Não há botão de apagar: as contas desativam-se, para manter a rastreabilidade (RN16)."
+  ]
+ },
+ {
+  "ficheiro": "14-utilizador-formulario",
+  "titulo": "14. Utilizador: criar e editar",
+  "ucs": "UC02",
+  "requisitos": "RF02, RF03, RS02, RS03, RS12",
+  "regras": "RN16",
+  "resumo": "O formulário do Administrador para criar uma conta ou editar uma que existe.",
+  "notas": [
+   "Só se guardam o nome, o nome de utilizador e o e-mail de cada pessoa (RS12). O nome de utilizador não se altera depois de criado.",
+   "A palavra-passe inicial tem de ter pelo menos 10 caracteres, com letras e números; na base de dados fica só o resumo criptográfico (RS02, RS03). Ao editar, o campo é opcional e serve para repor a palavra-passe e desbloquear a conta.",
+   "Ao editar aparece o campo «Conta», para desativar. As contas não se apagam, para manter o histórico (RN16). O Administrador não se desativa nem muda o seu próprio perfil, para o sistema nunca ficar sem quem o administre."
+  ]
+ }
+]

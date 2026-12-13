@@ -40,6 +40,7 @@ def abrir_envio_simulado(pg):
 
 
 # (ficheiro, utilizador, caminho, largura, altura, página inteira, passo opcional)
+# «página inteira» é True (a página toda), False (só o que se vê) ou um número: a página toda, cortada nessa altura em píxeis
 ECRAS = [
     ("01-entrar", None, "/entrar", 1100, 700, False, None),
     ("02-painel-tecnico", "rmoreira", "/", 1280, 800, True, None),
@@ -52,7 +53,7 @@ ECRAS = [
     ("09-versao-rejeitada", "rmoreira", "/versoes/5", 1280, 900, True, None),
     ("10-parametros", "rmoreira", "/parametros", 1280, 800, True, None),
     ("11-atribuicoes", "rmoreira", "/atribuicoes", 1280, 900, True, None),
-    ("12-envio-simulado", "rmoreira", "/versoes/2", 1280, 900, True, abrir_envio_simulado),
+    ("12-envio-simulado", "rmoreira", "/versoes/2", 1280, 900, 1545, abrir_envio_simulado),
     ("13-painel-aprovador", "cpinto", "/", 1280, 800, True, None),
     ("14-aprovacoes", "cpinto", "/aprovacoes", 1280, 700, True, None),
     ("15-decisao-versao", "cpinto", "/versoes/3", 1280, 900, True, None),
@@ -60,7 +61,7 @@ ECRAS = [
     ("17-lotes", "cpinto", "/lotes", 1280, 800, True, None),
     ("18-rastreabilidade-lote", "cpinto", "/lotes/L2610-001", 1280, 800, True, None),
     ("19-operador-maquinas", "tcosta", "/operador", 1180, 820, True, None),
-    ("20-operador-receita", "tcosta", "/operador/maquina/2", 1180, 1100, True, None),
+    ("20-operador-receita", "tcosta", "/operador/maquina/2", 1180, 1100, 1200, None),
     ("21-operador-tablet", "tcosta", "/operador/maquina/2", 1024, 768, False, None),
     ("22-versao-telemovel", "rmoreira", "/versoes/2", 390, 844, False, None),
     ("23-auditoria", "admin", "/auditoria", 1280, 800, True, None),
@@ -80,7 +81,9 @@ def entrar(pagina, utilizador):
 def main():
     SAIDA.mkdir(parents=True, exist_ok=True)
     with sync_playwright() as p:
-        navegador = p.chromium.launch(executable_path=CHROME, args=["--no-sandbox"])
+        # --lang e LANGUAGE fazem o Chrome escrever os campos de data em português (dd/mm/aaaa) em vez de mm/dd/yyyy
+        navegador = p.chromium.launch(executable_path=CHROME, args=["--no-sandbox", "--lang=pt-PT"],
+                                      env={**os.environ, "LANGUAGE": "pt-PT", "LANG": "pt_PT.UTF-8"})
         sessoes = {}
         for ficheiro, utilizador, caminho, largura, altura, inteira, passo in ECRAS:
             chave = utilizador or "anonimo"
@@ -99,7 +102,11 @@ def main():
                 passo(pg)
             pg.evaluate("document.fonts.ready")
             destino = SAIDA / f"{ficheiro}.png"
-            pg.screenshot(path=str(destino), full_page=inteira)
+            if isinstance(inteira, bool):
+                pg.screenshot(path=str(destino), full_page=inteira)
+            else:
+                total = pg.evaluate("document.documentElement.scrollHeight")
+                pg.screenshot(path=str(destino), full_page=True, clip={"x": 0, "y": 0, "width": largura, "height": min(total, inteira)})
             print("capturado", destino)
         navegador.close()
 

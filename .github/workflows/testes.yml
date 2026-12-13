@@ -1,0 +1,51 @@
+# Corre os testes automáticos a cada envio para o main e a cada pedido de junção.
+# Usa um MySQL 8.0 como serviço; a conta root cria as bases de dados de teste.
+name: Testes
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  testes:
+    runs-on: ubuntu-latest
+
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ROOT_PASSWORD: palavra-passe-so-do-ci
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 -ppalavra-passe-so-do-ci"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=10
+
+    env:
+      GESREC_ADMIN_USER: root
+      GESREC_ADMIN_PASSWORD: palavra-passe-so-do-ci
+      GESREC_ADMIN_HOST: 127.0.0.1
+      GESREC_ADMIN_PORT: "3306"
+
+    steps:
+      - name: Obter o código
+        uses: actions/checkout@v4
+
+      - name: Instalar o Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: |
+            requirements.txt
+            requirements-dev.txt
+
+      - name: Instalar as dependências
+        run: pip install -r requirements-dev.txt
+
+      # O Chrome já vem nos servidores do GitHub; os testes no navegador usam-no.
+      - name: Correr os testes
+        run: python -m pytest tests -q

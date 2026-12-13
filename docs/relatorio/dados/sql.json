@@ -1,0 +1,203 @@
+{
+ "consultas": [
+  {
+   "id": "Q1",
+   "uc": "UC11",
+   "titulo": "receitas vigentes em cada máquina",
+   "sql": "SELECT maquina, receita, receita_nome, numero_versao, data_inicio\n  FROM vw_receitas_vigentes\n ORDER BY maquina, receita;"
+  },
+  {
+   "id": "Q2",
+   "uc": "UC11",
+   "titulo": "parâmetros da receita vigente na máquina INJ-01",
+   "sql": "SELECT vp.parametro, vp.unidade, vp.valor_nominal, vp.valor_min, vp.valor_max\n  FROM vw_receitas_vigentes rv\n  JOIN vw_parametros_versao vp ON vp.id_versao = rv.id_versao\n WHERE rv.maquina = 'INJ-01'\n ORDER BY vp.parametro;"
+  },
+  {
+   "id": "Q3",
+   "uc": "UC05",
+   "titulo": "histórico das versões da receita REC-001, com criador e aprovador",
+   "sql": "SELECT v.numero_versao, v.estado, uc.nome AS criador, ua.nome AS aprovador,\n       v.criada_em, v.decidida_em\n  FROM versao_receita v\n  JOIN receita r ON r.id_receita = v.id_receita\n  JOIN utilizador uc ON uc.id_utilizador = v.id_criador\n  LEFT JOIN utilizador ua ON ua.id_utilizador = v.id_aprovador\n WHERE r.codigo = 'REC-001'\n ORDER BY v.numero_versao;"
+  },
+  {
+   "id": "Q4",
+   "uc": "UC13",
+   "titulo": "diferenças entre as versões 1 e 2 da REC-001",
+   "sql": "WITH v1 AS (SELECT * FROM vw_parametros_versao WHERE receita = 'REC-001' AND numero_versao = 1),\n     v2 AS (SELECT * FROM vw_parametros_versao WHERE receita = 'REC-001' AND numero_versao = 2)\nSELECT v1.parametro, v1.valor_nominal AS nominal_v1, v2.valor_nominal AS nominal_v2,\n       CASE WHEN v2.id_parametro IS NULL THEN 'retirado'\n            WHEN v1.valor_nominal <> v2.valor_nominal OR v1.valor_min <> v2.valor_min\n                 OR v1.valor_max <> v2.valor_max THEN 'alterado'\n            ELSE 'igual' END AS diferenca\n  FROM v1 LEFT JOIN v2 ON v2.id_parametro = v1.id_parametro\nUNION ALL\nSELECT v2.parametro, NULL, v2.valor_nominal, 'acrescentado'\n  FROM v2 LEFT JOIN v1 ON v1.id_parametro = v2.id_parametro\n WHERE v1.id_parametro IS NULL;"
+  },
+  {
+   "id": "Q5",
+   "uc": "UC14",
+   "titulo": "rastreabilidade do lote L2610-001",
+   "sql": "SELECT codigo_lote, maquina, receita, numero_versao, operador, aprovador,\n       parametro, unidade, valor_min, valor_nominal, valor_max\n  FROM vw_rastreabilidade_lote\n WHERE codigo_lote = 'L2610-001'\n ORDER BY parametro;"
+  },
+  {
+   "id": "Q6",
+   "uc": "UC14",
+   "titulo": "execuções e peças produzidas por receita e versão",
+   "sql": "SELECT r.codigo AS receita, v.numero_versao, COUNT(*) AS execucoes,\n       COALESCE(SUM(e.quantidade), 0) AS pecas\n  FROM execucao e\n  JOIN atribuicao a ON a.id_atribuicao = e.id_atribuicao\n  JOIN versao_receita v ON v.id_versao = a.id_versao\n  JOIN receita r ON r.id_receita = v.id_receita\n GROUP BY r.codigo, v.numero_versao\n ORDER BY r.codigo, v.numero_versao;"
+  },
+  {
+   "id": "Q7",
+   "uc": "UC11",
+   "titulo": "máquinas ativas sem receita vigente",
+   "sql": "SELECT m.codigo, m.designacao\n  FROM maquina m\n WHERE m.estado = 'ATIVA'\n   AND NOT EXISTS (SELECT 1 FROM vw_receitas_vigentes rv WHERE rv.id_maquina = m.id_maquina);"
+  },
+  {
+   "id": "Q8",
+   "uc": "UC14",
+   "titulo": "auditoria das versões, por ordem cronológica",
+   "sql": "SELECT a.quando, u.nome AS utilizador, a.acao, a.detalhe\n  FROM auditoria a\n  LEFT JOIN utilizador u ON u.id_utilizador = a.id_utilizador\n WHERE a.entidade = 'VERSAO'\n ORDER BY a.quando, a.id_auditoria;"
+  }
+ ],
+ "testes": [
+  {
+   "id": "T1",
+   "rn": "RN04",
+   "titulo": "o criador da versão 3 da REC-001 tenta aprová-la",
+   "sql": "UPDATE versao_receita SET estado = 'APROVADA', id_aprovador = 2 WHERE id_versao = 3;",
+   "esperado": "Check constraint 'ck_rn04_criador_diferente_aprovador' is violated."
+  },
+  {
+   "id": "T2",
+   "rn": "RN02",
+   "titulo": "alterar um parâmetro de uma versão aprovada",
+   "sql": "UPDATE versao_parametro SET valor_nominal = 221 WHERE id_versao = 2 AND id_parametro = 1;",
+   "esperado": "RN02: só se alteram parâmetros de versões em rascunho."
+  },
+  {
+   "id": "T3",
+   "rn": "RN09",
+   "titulo": "atribuir uma versão que ainda não está aprovada",
+   "sql": "INSERT INTO atribuicao (id_maquina, id_versao, id_atribuidor) VALUES (5, 3, 2);",
+   "esperado": "RN09: só se atribuem versões aprovadas."
+  },
+  {
+   "id": "T4",
+   "rn": "RN10",
+   "titulo": "atribuir outra vez a REC-001 à INJ-01",
+   "sql": "INSERT INTO atribuicao (id_maquina, id_versao, id_atribuidor) VALUES (1, 2, 2);",
+   "esperado": "RN10: a máquina já tem uma atribuição em aberto desta receita."
+  },
+  {
+   "id": "T5",
+   "rn": "RN12",
+   "titulo": "iniciar uma execução com uma atribuição já terminada",
+   "sql": "INSERT INTO execucao (codigo_lote, id_atribuicao, id_operador) VALUES ('L-TESTE-1', 1, 5);",
+   "esperado": "RN12: a execução exige uma atribuição vigente de uma versão aprovada."
+  },
+  {
+   "id": "T6",
+   "rn": "RN07",
+   "titulo": "parâmetro fora dos limites absolutos (temperatura da estufa, máximo de 250 °C)",
+   "sql": "UPDATE versao_parametro SET valor_nominal = 255, valor_max = 260 WHERE id_versao = 7 AND id_parametro = 8;",
+   "esperado": "RN07: valores fora dos limites absolutos do parâmetro."
+  },
+  {
+   "id": "T7",
+   "rn": "RN15",
+   "titulo": "alterar um registo de auditoria",
+   "sql": "UPDATE auditoria SET detalhe = 'alterado' WHERE id_auditoria = 1;",
+   "esperado": "RN15: os registos de auditoria não se alteram."
+  },
+  {
+   "id": "T8",
+   "rn": "RN13",
+   "titulo": "alterar uma execução terminada",
+   "sql": "UPDATE execucao SET quantidade = 1 WHERE id_execucao = 1;",
+   "esperado": "RN13: uma execução terminada não se altera."
+  }
+ ],
+ "grants": [
+  {
+   "tabela": "utilizador",
+   "privilegios": [
+    "SELECT",
+    "INSERT",
+    "UPDATE"
+   ]
+  },
+  {
+   "tabela": "maquina",
+   "privilegios": [
+    "SELECT",
+    "INSERT",
+    "UPDATE"
+   ]
+  },
+  {
+   "tabela": "parametro",
+   "privilegios": [
+    "SELECT",
+    "INSERT",
+    "UPDATE"
+   ]
+  },
+  {
+   "tabela": "receita",
+   "privilegios": [
+    "SELECT",
+    "INSERT",
+    "UPDATE"
+   ]
+  },
+  {
+   "tabela": "versao_receita",
+   "privilegios": [
+    "SELECT",
+    "INSERT",
+    "UPDATE"
+   ]
+  },
+  {
+   "tabela": "versao_parametro",
+   "privilegios": [
+    "SELECT",
+    "INSERT",
+    "UPDATE",
+    "DELETE"
+   ]
+  },
+  {
+   "tabela": "atribuicao",
+   "privilegios": [
+    "SELECT",
+    "INSERT",
+    "UPDATE"
+   ]
+  },
+  {
+   "tabela": "execucao",
+   "privilegios": [
+    "SELECT",
+    "INSERT",
+    "UPDATE"
+   ]
+  },
+  {
+   "tabela": "auditoria",
+   "privilegios": [
+    "SELECT",
+    "INSERT"
+   ]
+  },
+  {
+   "tabela": "vw_parametros_versao",
+   "privilegios": [
+    "SELECT"
+   ]
+  },
+  {
+   "tabela": "vw_receitas_vigentes",
+   "privilegios": [
+    "SELECT"
+   ]
+  },
+  {
+   "tabela": "vw_rastreabilidade_lote",
+   "privilegios": [
+    "SELECT"
+   ]
+  }
+ ],
+ "linhas_script": 809
+}

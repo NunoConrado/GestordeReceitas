@@ -1,0 +1,378 @@
+{
+ "commits": [
+  {
+   "hash": "6d5b9a9",
+   "data": "13/12/2026 09:54",
+   "autor": "Claude",
+   "pais": [
+    "ef1c651fcf37488a49fbb968ff63e7fa324e89d1"
+   ],
+   "refs": [
+    "HEAD -> docs/relatorio"
+   ],
+   "assunto": "Acrescenta o README e a execução automática dos testes no GitHub"
+  },
+  {
+   "hash": "ef1c651",
+   "data": "13/12/2026 09:54",
+   "autor": "Claude",
+   "pais": [
+    "3676b195ee4cf41345dcf7bf05681bba557179c9"
+   ],
+   "refs": [],
+   "assunto": "Tira de novo as capturas, sem a nota de demonstração, e corta as duas páginas compridas"
+  },
+  {
+   "hash": "3676b19",
+   "data": "13/12/2026 09:54",
+   "autor": "Claude",
+   "pais": [
+    "5ba14d35844d0c5d2820534a863c324344ee1c49"
+   ],
+   "refs": [],
+   "assunto": "Acerta o wireframe 10: a máquina é a mesma nos dois momentos do ecrã"
+  },
+  {
+   "hash": "5ba14d3",
+   "data": "13/12/2026 09:54",
+   "autor": "Claude",
+   "pais": [
+    "1c89e47eef48cfeff393fcefedf0b27a53aa95c0",
+    "c9b0be394015f4a4cc4c8faf8c81753fde31a622"
+   ],
+   "refs": [],
+   "assunto": "Junta a correção da nota de demonstração do ecrã de entrada"
+  },
+  {
+   "hash": "c9b0be3",
+   "data": "13/12/2026 09:54",
+   "autor": "Claude",
+   "pais": [
+    "26cfd15ec67a59db3142c79046f7c4d82110da9a"
+   ],
+   "refs": [
+    "correcao/nota-de-demonstracao"
+   ],
+   "assunto": "Acerta no código as referências às secções do relatório"
+  },
+  {
+   "hash": "26cfd15",
+   "data": "13/12/2026 09:54",
+   "autor": "Claude",
+   "pais": [
+    "1c89e47eef48cfeff393fcefedf0b27a53aa95c0"
+   ],
+   "refs": [],
+   "assunto": "O ecrã de entrada só mostra as contas de demonstração com GESREC_DEMO=1 (RS16)"
+  },
+  {
+   "hash": "1c89e47",
+   "data": "13/12/2026 09:39",
+   "autor": "Claude",
+   "pais": [
+    "ff1193c9136bfa0537f23774493b3cd838869452"
+   ],
+   "refs": [],
+   "assunto": "Volta a tirar as capturas de ecrã, com a letra corrigida e os campos de data em português"
+  },
+  {
+   "hash": "7417ba4",
+   "data": "13/12/2026 09:37",
+   "autor": "Claude",
+   "pais": [
+    "15b4a987ed69e5495d757c09e7bd7b38f515581f"
+   ],
+   "refs": [
+    "correcao/tamanho-da-letra"
+   ],
+   "assunto": "Corrige o tamanho mínimo da letra (RI10) e acrescenta o teste que o verifica"
+  },
+  {
+   "hash": "ff1193c",
+   "data": "13/12/2026 09:37",
+   "autor": "Claude",
+   "pais": [
+    "15b4a987ed69e5495d757c09e7bd7b38f515581f",
+    "7417ba4f26ec419d5a0d7f9bd25410b67890b8b9"
+   ],
+   "refs": [],
+   "assunto": "Junta a correção do tamanho mínimo da letra"
+  },
+  {
+   "hash": "15b4a98",
+   "data": "13/12/2026 09:37",
+   "autor": "Claude",
+   "pais": [
+    "8303d108b68472076510079806cddc0d914cb6ee"
+   ],
+   "refs": [],
+   "assunto": "Acrescenta o teste do histórico de versões de uma receita (RF25)"
+  },
+  {
+   "hash": "8303d10",
+   "data": "12/12/2026 23:34",
+   "autor": "Claude",
+   "pais": [
+    "f78e33935650030abb113b7342dee1adb5fa9e63"
+   ],
+   "refs": [],
+   "assunto": "Acrescenta testes de falha a meio (RNF06), de cliques do Operador (RNF03) e de filtros dos lotes (RF23); extrai os dados do relatório"
+  },
+  {
+   "hash": "f78e339",
+   "data": "12/12/2026 23:28",
+   "autor": "Claude",
+   "pais": [
+    "8e48a22bb68b3bf3b75f0b141b584f03bef7e691"
+   ],
+   "refs": [],
+   "assunto": "Acrescenta a medição de desempenho com 10 000 versões e 100 000 execuções (RNF01 e RNF02)"
+  },
+  {
+   "hash": "8e48a22",
+   "data": "12/12/2026 23:22",
+   "autor": "Claude",
+   "pais": [
+    "0b8e8ea7cd006d6d31605e51c615a0e58699e421"
+   ],
+   "refs": [],
+   "assunto": "Corrige os wireframes para coincidirem com os dados de exemplo e com o protótipo"
+  },
+  {
+   "hash": "0b8e8ea",
+   "data": "12/12/2026 23:12",
+   "autor": "Claude",
+   "pais": [
+    "b2b4d08e43dd8ba590d4f66020ce0c6b85413815"
+   ],
+   "refs": [
+    "docs/diagramas"
+   ],
+   "assunto": "Acrescenta os diagramas: casos de uso, processos, classes, modelo de dados e estados"
+  },
+  {
+   "hash": "b2b4d08",
+   "data": "12/12/2026 22:58",
+   "autor": "Claude",
+   "pais": [
+    "b53d0b301501db06b180a45dc94e5eaaf53b4f00"
+   ],
+   "refs": [
+    "feature/aplicacao"
+   ],
+   "assunto": "Acrescenta os mockups dos ecrãs principais"
+  },
+  {
+   "hash": "b53d0b3",
+   "data": "12/12/2026 22:51",
+   "autor": "Claude",
+   "pais": [
+    "ce959feaefcecef75b0cd21a828144b9e1307a14"
+   ],
+   "refs": [],
+   "assunto": "Amplia as capturas de ecrã e evita que o ecrã do operador salte para o fim"
+  },
+  {
+   "hash": "ce959fe",
+   "data": "12/12/2026 22:48",
+   "autor": "Claude",
+   "pais": [
+    "4bb1da298abd84ea9ec5d6725aa229d2e0e7ecd4"
+   ],
+   "refs": [],
+   "assunto": "Acrescenta os testes dos fluxos de trabalho e os testes em navegador real"
+  },
+  {
+   "hash": "4bb1da2",
+   "data": "12/12/2026 22:48",
+   "autor": "Claude",
+   "pais": [
+    "18cc9e20cf359f29b5506f3339099a78e5ce1da8"
+   ],
+   "refs": [],
+   "assunto": "Acrescenta os testes de segurança e dos utilitários da aplicação"
+  },
+  {
+   "hash": "18cc9e2",
+   "data": "12/12/2026 22:48",
+   "autor": "Claude",
+   "pais": [
+    "6c6a0eb5156c4bd71daad89d417c19efeca363e1"
+   ],
+   "refs": [],
+   "assunto": "Simplifica as permissões de exportação e corrige as colunas em ecrãs estreitos"
+  },
+  {
+   "hash": "6c6a0eb",
+   "data": "12/12/2026 22:39",
+   "autor": "Claude",
+   "pais": [
+    "e73b4730e4f610c2cc9be05db9fecf04f0cce6be"
+   ],
+   "refs": [],
+   "assunto": "Acrescenta o script de capturas de ecrã e a versão anterior do relatório"
+  },
+  {
+   "hash": "ffcdf07",
+   "data": "12/12/2026 22:39",
+   "autor": "Claude",
+   "pais": [
+    "eaf8277dc34b3becabe498cfe64a9bd5c8135d38"
+   ],
+   "refs": [
+    "correcao/um-lote-por-maquina"
+   ],
+   "assunto": "Acrescenta à RN12 a regra de um só lote em curso por máquina"
+  },
+  {
+   "hash": "560e5c7",
+   "data": "12/12/2026 22:39",
+   "autor": "Claude",
+   "pais": [
+    "eaf8277dc34b3becabe498cfe64a9bd5c8135d38",
+    "ffcdf072a6a2815abd6fc8cdacdc91b4be70f54f"
+   ],
+   "refs": [
+    "origin/main",
+    "origin/HEAD",
+    "main"
+   ],
+   "assunto": "Junta a correção da regra de um lote por máquina"
+  },
+  {
+   "hash": "e73b473",
+   "data": "12/12/2026 22:39",
+   "autor": "Claude",
+   "pais": [
+    "28b441c5eef0aa45d1749117d56a27e1cc49d3e6"
+   ],
+   "refs": [],
+   "assunto": "Acrescenta os ecrãs, o estilo e o JavaScript de apoio"
+  },
+  {
+   "hash": "28b441c",
+   "data": "12/12/2026 22:39",
+   "autor": "Claude",
+   "pais": [
+    "190506278711b1ae30f0fe52ebcc3423bf86b60c"
+   ],
+   "refs": [],
+   "assunto": "Acrescenta as rotas da aplicação (Flask)"
+  },
+  {
+   "hash": "1905062",
+   "data": "12/12/2026 22:39",
+   "autor": "Claude",
+   "pais": [
+    "da90d4bd4b2861732005c5430527006d7b74efbb"
+   ],
+   "refs": [],
+   "assunto": "Acrescenta a camada de dados, a segurança e a lógica de negócio"
+  },
+  {
+   "hash": "da90d4b",
+   "data": "12/12/2026 22:39",
+   "autor": "Claude",
+   "pais": [
+    "560e5c7c7aaba8a2badbf3c1cb2d0e4f95bd79f6"
+   ],
+   "refs": [],
+   "assunto": "Acrescenta os tipos de letra B612 e Barlow Semi Condensed"
+  },
+  {
+   "hash": "b65822c",
+   "data": "12/12/2026 22:23",
+   "autor": "Claude",
+   "pais": [
+    "000da0575a67b71c6a3177f189e76f1626358f17"
+   ],
+   "refs": [
+    "feature/base-de-dados"
+   ],
+   "assunto": "Adiciona testes automáticos às regras de negócio da base de dados"
+  },
+  {
+   "hash": "eaf8277",
+   "data": "12/12/2026 22:23",
+   "autor": "Claude",
+   "pais": [
+    "7dbe7e57f181265164da445e10b4f03c7415213e",
+    "b65822c87594d70716e3c7824f7750f5b47f3aa0"
+   ],
+   "refs": [],
+   "assunto": "Junta a base de dados e os respetivos testes"
+  },
+  {
+   "hash": "000da05",
+   "data": "12/12/2026 22:23",
+   "autor": "Claude",
+   "pais": [
+    "7dbe7e57f181265164da445e10b4f03c7415213e"
+   ],
+   "refs": [],
+   "assunto": "Adiciona o script da base de dados (9 tabelas, 2 ligações N:N)"
+  },
+  {
+   "hash": "7dbe7e5",
+   "data": "17/11/2026 15:03",
+   "autor": "NunoConrado",
+   "pais": [],
+   "refs": [
+    "grafted"
+   ],
+   "assunto": "Initial commit"
+  }
+ ],
+ "ramos": [
+  "correcao/nota-de-demonstracao",
+  "correcao/tamanho-da-letra",
+  "correcao/um-lote-por-maquina",
+  "docs/diagramas",
+  "docs/relatorio",
+  "feature/aplicacao",
+  "feature/base-de-dados",
+  "main"
+ ],
+ "etiquetas": [],
+ "grafico": [
+  "* 6d5b9a9 (HEAD -> docs/relatorio) Acrescenta o README e a execução automática dos testes no GitHub",
+  "* ef1c651 Tira de novo as capturas, sem a nota de demonstração, e corta as duas páginas compridas",
+  "* 3676b19 Acerta o wireframe 10: a máquina é a mesma nos dois momentos do ecrã",
+  "*   5ba14d3 Junta a correção da nota de demonstração do ecrã de entrada",
+  "|\\  ",
+  "| * c9b0be3 (correcao/nota-de-demonstracao) Acerta no código as referências às secções do relatório",
+  "| * 26cfd15 O ecrã de entrada só mostra as contas de demonstração com GESREC_DEMO=1 (RS16)",
+  "|/  ",
+  "* 1c89e47 Volta a tirar as capturas de ecrã, com a letra corrigida e os campos de data em português",
+  "*   ff1193c Junta a correção do tamanho mínimo da letra",
+  "|\\  ",
+  "| * 7417ba4 (correcao/tamanho-da-letra) Corrige o tamanho mínimo da letra (RI10) e acrescenta o teste que o verifica",
+  "|/  ",
+  "* 15b4a98 Acrescenta o teste do histórico de versões de uma receita (RF25)",
+  "* 8303d10 Acrescenta testes de falha a meio (RNF06), de cliques do Operador (RNF03) e de filtros dos lotes (RF23); extrai os dados do relatório",
+  "* f78e339 Acrescenta a medição de desempenho com 10 000 versões e 100 000 execuções (RNF01 e RNF02)",
+  "* 8e48a22 Corrige os wireframes para coincidirem com os dados de exemplo e com o protótipo",
+  "* 0b8e8ea (docs/diagramas) Acrescenta os diagramas: casos de uso, processos, classes, modelo de dados e estados",
+  "* b2b4d08 (feature/aplicacao) Acrescenta os mockups dos ecrãs principais",
+  "* b53d0b3 Amplia as capturas de ecrã e evita que o ecrã do operador salte para o fim",
+  "* ce959fe Acrescenta os testes dos fluxos de trabalho e os testes em navegador real",
+  "* 4bb1da2 Acrescenta os testes de segurança e dos utilitários da aplicação",
+  "* 18cc9e2 Simplifica as permissões de exportação e corrige as colunas em ecrãs estreitos",
+  "* 6c6a0eb Acrescenta o script de capturas de ecrã e a versão anterior do relatório",
+  "* e73b473 Acrescenta os ecrãs, o estilo e o JavaScript de apoio",
+  "* 28b441c Acrescenta as rotas da aplicação (Flask)",
+  "* 1905062 Acrescenta a camada de dados, a segurança e a lógica de negócio",
+  "* da90d4b Acrescenta os tipos de letra B612 e Barlow Semi Condensed",
+  "*   560e5c7 (origin/main, origin/HEAD, main) Junta a correção da regra de um lote por máquina",
+  "|\\  ",
+  "| * ffcdf07 (correcao/um-lote-por-maquina) Acrescenta à RN12 a regra de um só lote em curso por máquina",
+  "|/  ",
+  "*   eaf8277 Junta a base de dados e os respetivos testes",
+  "|\\  ",
+  "| * b65822c (feature/base-de-dados) Adiciona testes automáticos às regras de negócio da base de dados",
+  "| * 000da05 Adiciona o script da base de dados (9 tabelas, 2 ligações N:N)",
+  "|/  ",
+  "* 7dbe7e5 (grafted) Initial commit"
+ ],
+ "ficheiros_seguidos": 171
+}
