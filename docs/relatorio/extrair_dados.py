@@ -305,6 +305,22 @@ def executar_testes():
         raise SystemExit("Há testes a falhar: o resultado ficou guardado, mas convém corrigir antes de gerar o relatório.")
 
 
+def limpar_grafico(linhas, ramos):
+    """Tira do gráfico o que depende de onde o repositório foi clonado: a marca de clone parcial e os ramos remotos."""
+    def conhecido(x):
+        return x == "grafted" or x.startswith(("HEAD", "tag: ", "origin/")) or x in ramos
+    saida = []
+    for linha in linhas:
+        m = re.match(r"^([^0-9a-f]*)([0-9a-f]{7}) \(([^)]*)\) (.*)$", linha)
+        if m:
+            itens = [x.strip() for x in m.group(3).split(",")]
+            if all(conhecido(x) for x in itens):
+                manter = [x for x in itens if x != "grafted" and not x.startswith("origin/")]
+                linha = f"{m.group(1)}{m.group(2)} " + (f"({', '.join(manter)}) " if manter else "") + m.group(4)
+        saida.append(linha)
+    return saida
+
+
 def git():
     def correr(*args):
         return subprocess.run(["git", *args], cwd=RAIZ, capture_output=True, text=True, check=True).stdout
@@ -317,8 +333,8 @@ def git():
     for linha in correr("for-each-ref", "refs/tags", "--format=%(refname:short)\x1f%(objecttype)\x1f%(*objectname:short)\x1f%(objectname:short)\x1f%(contents:subject)").splitlines():
         n, tipo, alvo, obj, assunto = linha.split("\x1f")
         etiquetas.append({"nome": n, "tipo": tipo, "commit": alvo or obj, "mensagem": assunto})
-    grafico = correr("log", "--all", "--graph", "--oneline", "--decorate", "--no-color")
-    guardar("git", {"commits": commits, "ramos": ramos, "etiquetas": etiquetas, "grafico": grafico.splitlines(),
+    grafico = limpar_grafico(correr("log", "--all", "--graph", "--oneline", "--decorate", "--no-color").splitlines(), ramos)
+    guardar("git", {"commits": commits, "ramos": ramos, "etiquetas": etiquetas, "grafico": grafico,
                     "ficheiros_seguidos": len(correr("ls-files").splitlines())})
 
 
