@@ -1,12 +1,12 @@
 {
- "executado_em": "13/12/2026 09:51",
- "resumo": "270 passed in 64.78s (0:01:04)",
+ "executado_em": "13/12/2026 09:58",
+ "resumo": "270 passed in 62.91s (0:01:02)",
  "codigo_de_saida": 0,
  "total": 270,
  "passaram": 270,
  "falharam": 0,
  "ignorados": 0,
- "segundos": 64.8,
+ "segundos": 62.9,
  "ficheiros": {
   "test_bd_regras.py": {
    "total": 51,
@@ -18,19 +18,19 @@
    "total": 24,
    "falharam": 0,
    "ignorados": 0,
-   "segundos": 55.0
+   "segundos": 53.8
   },
   "test_fluxos_app.py": {
    "total": 37,
    "falharam": 0,
    "ignorados": 0,
-   "segundos": 4.7
+   "segundos": 4.4
   },
   "test_seguranca_app.py": {
    "total": 132,
    "falharam": 0,
    "ignorados": 0,
-   "segundos": 4.1
+   "segundos": 3.7
   },
   "test_util.py": {
    "total": 26,
