@@ -283,6 +283,16 @@ def test_falha_a_meio_de_uma_operacao_nao_deixa_nada_gravado_rnf06(entrar, db_ap
     assert (depois[0] - antes[0], depois[1] - antes[1], depois[2] - antes[2]) == (1, 2, 1)
 
 
+def test_pagina_da_receita_mostra_o_historico_de_versoes_rf25(entrar, db_app):
+    """A página de uma receita lista todas as versões, com o estado, quem as criou e quem decidiu."""
+    receita = db_app.um("SELECT id_receita AS i FROM receita WHERE codigo = 'REC-001'")["i"]
+    html = pagina(entrar("rmoreira").get(f"/receitas/{receita}"))
+    for v in ("v1", "v2", "v3"):
+        assert f"<b>{v}</b>" in html, v
+    for esperado in ("Obsoleta", "Aprovada", "Em revisão", "Sofia Almeida", "Rui Moreira", "Carlos Pinto"):
+        assert esperado in html, esperado
+
+
 def test_comparar_versoes(entrar):
     html = pagina(entrar("rmoreira").get("/comparar?a=2&b=3"))
     resumo = dict(re.findall(r"<b>(\d+)</b><span>(\w+)</span>", html)[i][::-1] for i in range(4))
