@@ -19,6 +19,7 @@ está em `docs/relatorio/saida/GesRec_relatorio_E2.docx` e em `.pdf`.
 | `db/carregar_bd.py` | Carrega o script no MySQL a partir da linha de comandos. |
 | `gesrec/` | A aplicação (Flask): vistas, serviços, acesso aos dados, segurança, modelos HTML, estilos e tipos de letra. |
 | `tests/` | Os testes automáticos: base de dados, fluxos da aplicação, segurança, funções de apoio e navegador. |
+| `Dockerfile`, `docker-compose.yml`, `iniciar_windows.bat` | Arranque local da aplicação e do MySQL com Docker Desktop no Windows. |
 | `scripts/` | A medição de desempenho e as capturas de ecrã. |
 | `docs/mockups/` | Os wireframes de cada ecrã (HTML e PNG) e o programa que os gera. |
 | `docs/diagramas/` | Os diagramas (casos de uso, processos, classes, entidade-relação e estados) e o programa que os gera. |
@@ -30,6 +31,16 @@ está em `docs/relatorio/saida/GesRec_relatorio_E2.docx` e em `.pdf`.
 
 Precisa de Python 3 (testado com a versão 3.13) e de MySQL 8.0.16 ou superior (testado com a 8.0.46). O MySQL
 Workbench é opcional.
+
+### Arranque rápido no Windows
+
+Instale e inicie o Docker Desktop, abra a pasta do projeto no Explorador de Ficheiros e execute `iniciar_windows.bat`.
+O script inicia a base de dados e a aplicação, espera que estejam prontas e abre <http://127.0.0.1:5000> no navegador.
+No primeiro arranque, o Docker precisa de transferir as imagens e pode demorar alguns minutos. As contas de demonstração
+estão disponíveis no ecrã de entrada. Para parar a aplicação, execute `docker compose down` nessa pasta; os dados ficam
+guardados no volume local do Docker.
+
+Esta configuração é apenas para desenvolvimento local: usa contas de demonstração e não deve ser exposta à Internet.
 
 1. Criar o ambiente virtual e instalar as dependências.
 

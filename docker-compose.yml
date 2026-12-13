@@ -1,0 +1,45 @@
+services:
+  db:
+    image: mysql:8.0.46
+    environment:
+      MYSQL_ROOT_PASSWORD: ${GESREC_ADMIN_PASSWORD:-gesrec-local-demo}
+    volumes:
+      - gesrec_db:/var/lib/mysql
+      - ./db/gesrec_schema.sql:/docker-entrypoint-initdb.d/001_gesrec.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uroot -p\"$$MYSQL_ROOT_PASSWORD\" --silent"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 20s
+    restart: unless-stopped
+
+  app:
+    build: .
+    environment:
+      GESREC_SECRET_KEY: ${GESREC_SECRET_KEY:-gesrec-local-demo-change-me}
+      GESREC_DB_HOST: db
+      GESREC_DB_PORT: "3306"
+      GESREC_DB_USER: gesrec_app
+      GESREC_DB_PASSWORD: Gesrec_App_2026
+      GESREC_DB_NAME: gesrec
+      GESREC_DEMO: "1"
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:5000:5000"
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:5000/entrar', timeout=3)"
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 20s
+    restart: unless-stopped
+
+volumes:
+  gesrec_db:
