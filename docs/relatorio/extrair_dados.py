@@ -6,6 +6,7 @@ código e não de texto escrito à mão, e o gerador do relatório (gerar_relato
 Uso (na raiz do projeto, com as variáveis de ambiente GESREC_ADMIN_* dos testes):
     python docs/relatorio/extrair_dados.py            # classes, base de dados, SQL, testes, wireframes, métricas
     python docs/relatorio/extrair_dados.py --git      # só o histórico do Git (correr depois das integrações)
+    python docs/relatorio/extrair_dados.py --testes   # corre todos os testes e guarda o resultado (cerca de 1 minuto)
 """
 import ast
 import html
@@ -129,6 +130,72 @@ def sql():
     guardar("sql", {"consultas": consultas, "testes": testes, "grants": grants, "linhas_script": len(linhas)})
 
 
+def executar_sql():
+    """Corre as consultas Q1 a Q8 e os testes T1 a T8 do script numa base de dados temporária e guarda o que devolvem."""
+    import datetime
+    import decimal
+
+    import carregar_bd
+    import pymysql
+    nome = "gesrec_doc"
+    carregar_bd.carregar(nome)
+    cx = carregar_bd.ligar(database=nome)
+    dados = json.loads((SAIDA / "sql.json").read_text(encoding="utf-8"))
+
+    def fmt(v):
+        if v is None:
+            return None
+        if isinstance(v, decimal.Decimal):
+            s = format(v.normalize(), "f")
+            return s.replace(".", ",")
+        if isinstance(v, datetime.datetime):
+            return v.strftime("%d/%m/%Y %H:%M")
+        return str(v)
+
+    consultas, testes = [], []
+    for q in dados["consultas"]:
+        with cx.cursor() as cur:
+            cur.execute(q["sql"])
+            colunas = [d[0] for d in cur.description]
+            linhas = cur.fetchall()
+        consultas.append({"id": q["id"], "colunas": colunas, "n_linhas": len(linhas), "linhas": [[fmt(v) for v in l] for l in linhas[:12]]})
+    for t in dados["testes"]:
+        cx.begin()
+        try:
+            with cx.cursor() as cur:
+                cur.execute(t["sql"])
+            msg = None
+        except pymysql.err.MySQLError as e:
+            msg = e.args[1] if len(e.args) > 1 else str(e)
+        finally:
+            cx.rollback()
+        testes.append({"id": t["id"], "mensagem": msg, "coincide": msg is not None and msg.strip() == t["esperado"].strip()})
+    def tab(sql):
+        with cx.cursor() as cur:
+            cur.execute(sql)
+            cols = [d[0] for d in cur.description]
+            return {"colunas": cols, "linhas": [[fmt(v) for v in l] for l in cur.fetchall()]}
+
+    exemplo = {
+        "utilizadores": tab("SELECT nome, username, perfil FROM utilizador ORDER BY id_utilizador"),
+        "maquinas": tab("SELECT codigo, designacao, estado FROM maquina ORDER BY id_maquina"),
+        "versoes": tab("SELECT r.codigo AS receita, v.numero_versao AS versao, v.estado, uc.nome AS criador, ua.nome AS aprovador "
+                       "FROM versao_receita v JOIN receita r ON r.id_receita = v.id_receita "
+                       "JOIN utilizador uc ON uc.id_utilizador = v.id_criador "
+                       "LEFT JOIN utilizador ua ON ua.id_utilizador = v.id_aprovador ORDER BY r.codigo, v.numero_versao"),
+        "lotes": tab("SELECT e.codigo_lote AS lote, m.codigo AS maquina, r.codigo AS receita, v.numero_versao AS versao, e.estado, e.quantidade "
+                     "FROM execucao e JOIN atribuicao a ON a.id_atribuicao = e.id_atribuicao "
+                     "JOIN maquina m ON m.id_maquina = a.id_maquina JOIN versao_receita v ON v.id_versao = a.id_versao "
+                     "JOIN receita r ON r.id_receita = v.id_receita ORDER BY e.inicio"),
+    }
+    with cx.cursor() as cur:
+        cur.execute(f"DROP DATABASE {nome}")
+    cx.close()
+    assert all(x["coincide"] for x in testes), [x for x in testes if not x["coincide"]]
+    guardar("execucao_sql", {"consultas": consultas, "testes": testes, "exemplo": exemplo,
+                             "executado_em": datetime.datetime.now().strftime("%d/%m/%Y %H:%M")})
+
+
 # ------------------------------------------------------------------ testes automáticos
 
 def testes():
@@ -192,6 +259,52 @@ def metricas():
     guardar("metricas", m)
 
 
+def executar_testes():
+    """Corre a bateria completa de testes e guarda o resultado real (para o capítulo de testes do relatório)."""
+    import datetime
+    import importlib.metadata as md
+    import platform
+    import tempfile
+    import xml.etree.ElementTree as ET
+
+    with tempfile.TemporaryDirectory() as tmp:
+        xml = Path(tmp) / "resultado.xml"
+        inicio = datetime.datetime.now()
+        proc = subprocess.run([sys.executable, "-m", "pytest", "tests", "-q", "-p", "no:logging", f"--junitxml={xml}"],
+                              cwd=RAIZ, capture_output=True, text=True)
+        resumo = [l for l in proc.stdout.splitlines() if " passed" in l or " failed" in l or " error" in l]
+        raiz = ET.parse(xml).getroot()
+    ficheiros = {}
+    for caso in raiz.iter("testcase"):
+        nome = caso.get("classname", "").split(".")[-1] + ".py"
+        f = ficheiros.setdefault(nome, {"total": 0, "falharam": 0, "ignorados": 0, "segundos": 0.0})
+        f["total"] += 1
+        f["segundos"] += float(caso.get("time") or 0)
+        if caso.find("failure") is not None or caso.find("error") is not None:
+            f["falharam"] += 1
+        if caso.find("skipped") is not None:
+            f["ignorados"] += 1
+    for f in ficheiros.values():
+        f["segundos"] = round(f["segundos"], 1)
+    suite = raiz if raiz.tag == "testsuite" else raiz.find("testsuite")
+    segundos = round(float(suite.get("time") or 0), 1)
+    total = sum(f["total"] for f in ficheiros.values())
+    falharam = sum(f["falharam"] for f in ficheiros.values())
+    ignorados = sum(f["ignorados"] for f in ficheiros.values())
+    versao = lambda pacote: md.version(pacote)
+    guardar("execucao_testes", {
+        "executado_em": inicio.strftime("%d/%m/%Y %H:%M"), "resumo": resumo[-1].strip(" =") if resumo else "",
+        "codigo_de_saida": proc.returncode, "total": total, "passaram": total - falharam - ignorados,
+        "falharam": falharam, "ignorados": ignorados, "segundos": segundos,
+        "ficheiros": dict(sorted(ficheiros.items())),
+        "ambiente": {"python": platform.python_version(), "sistema": platform.platform(), "pytest": versao("pytest"), "flask": versao("Flask"),
+                     "pymysql": versao("PyMySQL"), "bcrypt": versao("bcrypt"), "reportlab": versao("reportlab"), "playwright": versao("playwright")},
+    })
+    if proc.returncode != 0:
+        print(proc.stdout[-3000:])
+        raise SystemExit("Há testes a falhar: o resultado ficou guardado, mas convém corrigir antes de gerar o relatório.")
+
+
 def git():
     def correr(*args):
         return subprocess.run(["git", *args], cwd=RAIZ, capture_output=True, text=True, check=True).stdout
@@ -212,11 +325,14 @@ def git():
 if __name__ == "__main__":
     if "--git" in sys.argv:
         git()
+    elif "--testes" in sys.argv:
+        executar_testes()
     else:
         print("A recolher os dados do relatório...")
         classes()
         base_de_dados()
         sql()
+        executar_sql()
         testes()
         wireframes()
         metricas()

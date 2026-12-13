@@ -138,8 +138,8 @@
    "O valor a usar de cada parâmetro é o que mais se destaca (RI03).",
    "Dos lados, o mínimo e o máximo. A faixa desenha o intervalo do mínimo ao máximo e marca o valor nominal (RI03).",
    "Campo do código do lote, que aceita um leitor de códigos de barras (funciona como um teclado). Já traz o código seguinte da sequência (RI11, RN14).",
-   "«Iniciar lote» só funciona com receita vigente, máquina ativa e nenhum outro lote em curso nessa máquina (RF21, RN12).",
-   "Lote em curso: quantidade produzida, observações, e os botões «Concluir» e «Interromper», que pedem confirmação (RF22, RI06). Um lote terminado já não se altera (RN13)."
+   "«Iniciar lote» só funciona com receita vigente, máquina ativa e nenhum outro lote em curso nessa máquina (RF21, RN12). Enquanto há um lote em curso, o campo e o botão não aparecem.",
+   "Lote em curso, desenhado por baixo só para mostrar os dois momentos do ecrã (no protótipo aparece por cima da receita): quantidade produzida, observações, e os botões «Concluir» e «Interromper», que pedem confirmação (RF22, RI06). Um lote terminado já não se altera (RN13)."
   ]
  },
  {

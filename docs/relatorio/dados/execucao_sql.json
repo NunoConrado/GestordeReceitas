@@ -1,0 +1,689 @@
+{
+ "consultas": [
+  {
+   "id": "Q1",
+   "colunas": [
+    "maquina",
+    "receita",
+    "receita_nome",
+    "numero_versao",
+    "data_inicio"
+   ],
+   "n_linhas": 4,
+   "linhas": [
+    [
+     "EST-01",
+     "REC-003",
+     "Cura de resina epóxi",
+     "1",
+     "12/10/2026 08:00"
+    ],
+    [
+     "INJ-01",
+     "REC-001",
+     "Tampa PP 45 mm",
+     "2",
+     "06/10/2026 07:30"
+    ],
+    [
+     "INJ-02",
+     "REC-001",
+     "Tampa PP 45 mm",
+     "2",
+     "06/10/2026 09:05"
+    ],
+    [
+     "INJ-02",
+     "REC-002",
+     "Caixa ABS 120x80",
+     "1",
+     "20/10/2026 08:00"
+    ]
+   ]
+  },
+  {
+   "id": "Q2",
+   "colunas": [
+    "parametro",
+    "unidade",
+    "valor_nominal",
+    "valor_min",
+    "valor_max"
+   ],
+   "n_linhas": 7,
+   "linhas": [
+    [
+     "Pressão de compactação",
+     "bar",
+     "470",
+     "440",
+     "500"
+    ],
+    [
+     "Pressão de injeção",
+     "bar",
+     "980",
+     "930",
+     "1030"
+    ],
+    [
+     "Temperatura do cilindro",
+     "°C",
+     "225",
+     "220",
+     "230"
+    ],
+    [
+     "Temperatura do molde",
+     "°C",
+     "40",
+     "35",
+     "45"
+    ],
+    [
+     "Tempo de arrefecimento",
+     "s",
+     "20",
+     "18",
+     "22"
+    ],
+    [
+     "Tempo de ciclo",
+     "s",
+     "38",
+     "35",
+     "41"
+    ],
+    [
+     "Velocidade de injeção",
+     "mm/s",
+     "60",
+     "55",
+     "65"
+    ]
+   ]
+  },
+  {
+   "id": "Q3",
+   "colunas": [
+    "numero_versao",
+    "estado",
+    "criador",
+    "aprovador",
+    "criada_em",
+    "decidida_em"
+   ],
+   "n_linhas": 3,
+   "linhas": [
+    [
+     "1",
+     "OBSOLETA",
+     "Rui Moreira",
+     "Carlos Pinto",
+     "20/08/2026 10:00",
+     "22/08/2026 11:30"
+    ],
+    [
+     "2",
+     "APROVADA",
+     "Sofia Almeida",
+     "Carlos Pinto",
+     "28/09/2026 14:00",
+     "05/10/2026 15:00"
+    ],
+    [
+     "3",
+     "EM_REVISAO",
+     "Rui Moreira",
+     null,
+     "24/11/2026 09:30",
+     null
+    ]
+   ]
+  },
+  {
+   "id": "Q4",
+   "colunas": [
+    "parametro",
+    "nominal_v1",
+    "nominal_v2",
+    "diferenca"
+   ],
+   "n_linhas": 7,
+   "linhas": [
+    [
+     "Temperatura do cilindro",
+     "220",
+     "225",
+     "alterado"
+    ],
+    [
+     "Pressão de injeção",
+     "950",
+     "980",
+     "alterado"
+    ],
+    [
+     "Velocidade de injeção",
+     "60",
+     "60",
+     "igual"
+    ],
+    [
+     "Tempo de arrefecimento",
+     "18",
+     "20",
+     "alterado"
+    ],
+    [
+     "Pressão de compactação",
+     "450",
+     "470",
+     "alterado"
+    ],
+    [
+     "Temperatura do molde",
+     "40",
+     "40",
+     "igual"
+    ],
+    [
+     "Tempo de ciclo",
+     null,
+     "38",
+     "acrescentado"
+    ]
+   ]
+  },
+  {
+   "id": "Q5",
+   "colunas": [
+    "codigo_lote",
+    "maquina",
+    "receita",
+    "numero_versao",
+    "operador",
+    "aprovador",
+    "parametro",
+    "unidade",
+    "valor_min",
+    "valor_nominal",
+    "valor_max"
+   ],
+   "n_linhas": 7,
+   "linhas": [
+    [
+     "L2610-001",
+     "INJ-01",
+     "REC-001",
+     "2",
+     "Tiago Costa",
+     "Carlos Pinto",
+     "Pressão de compactação",
+     "bar",
+     "440",
+     "470",
+     "500"
+    ],
+    [
+     "L2610-001",
+     "INJ-01",
+     "REC-001",
+     "2",
+     "Tiago Costa",
+     "Carlos Pinto",
+     "Pressão de injeção",
+     "bar",
+     "930",
+     "980",
+     "1030"
+    ],
+    [
+     "L2610-001",
+     "INJ-01",
+     "REC-001",
+     "2",
+     "Tiago Costa",
+     "Carlos Pinto",
+     "Temperatura do cilindro",
+     "°C",
+     "220",
+     "225",
+     "230"
+    ],
+    [
+     "L2610-001",
+     "INJ-01",
+     "REC-001",
+     "2",
+     "Tiago Costa",
+     "Carlos Pinto",
+     "Temperatura do molde",
+     "°C",
+     "35",
+     "40",
+     "45"
+    ],
+    [
+     "L2610-001",
+     "INJ-01",
+     "REC-001",
+     "2",
+     "Tiago Costa",
+     "Carlos Pinto",
+     "Tempo de arrefecimento",
+     "s",
+     "18",
+     "20",
+     "22"
+    ],
+    [
+     "L2610-001",
+     "INJ-01",
+     "REC-001",
+     "2",
+     "Tiago Costa",
+     "Carlos Pinto",
+     "Tempo de ciclo",
+     "s",
+     "35",
+     "38",
+     "41"
+    ],
+    [
+     "L2610-001",
+     "INJ-01",
+     "REC-001",
+     "2",
+     "Tiago Costa",
+     "Carlos Pinto",
+     "Velocidade de injeção",
+     "mm/s",
+     "55",
+     "60",
+     "65"
+    ]
+   ]
+  },
+  {
+   "id": "Q6",
+   "colunas": [
+    "receita",
+    "numero_versao",
+    "execucoes",
+    "pecas"
+   ],
+   "n_linhas": 4,
+   "linhas": [
+    [
+     "REC-001",
+     "1",
+     "2",
+     "8100"
+    ],
+    [
+     "REC-001",
+     "2",
+     "3",
+     "5600"
+    ],
+    [
+     "REC-002",
+     "1",
+     "1",
+     "2800"
+    ],
+    [
+     "REC-003",
+     "1",
+     "1",
+     "300"
+    ]
+   ]
+  },
+  {
+   "id": "Q7",
+   "colunas": [
+    "codigo",
+    "designacao"
+   ],
+   "n_linhas": 1,
+   "linhas": [
+    [
+     "INJ-05",
+     "Injetora 5 (80 t)"
+    ]
+   ]
+  },
+  {
+   "id": "Q8",
+   "colunas": [
+    "quando",
+    "utilizador",
+    "acao",
+    "detalhe"
+   ],
+   "n_linhas": 13,
+   "linhas": [
+    [
+     "20/08/2026 10:00",
+     "Rui Moreira",
+     "CRIAR_VERSAO",
+     "REC-001 v1"
+    ],
+    [
+     "21/08/2026 09:00",
+     "Rui Moreira",
+     "SUBMETER",
+     "REC-001 v1"
+    ],
+    [
+     "22/08/2026 11:30",
+     "Carlos Pinto",
+     "APROVAR",
+     "REC-001 v1"
+    ],
+    [
+     "28/09/2026 14:00",
+     "Sofia Almeida",
+     "CRIAR_VERSAO",
+     "REC-001 v2, a partir da v1"
+    ],
+    [
+     "29/09/2026 10:00",
+     "Sofia Almeida",
+     "SUBMETER",
+     "REC-001 v2"
+    ],
+    [
+     "05/10/2026 15:00",
+     "Carlos Pinto",
+     "APROVAR",
+     "REC-001 v2"
+    ],
+    [
+     "06/10/2026 09:00",
+     "Carlos Pinto",
+     "OBSOLETAR",
+     "REC-001 v1: substituída pela versão 2."
+    ],
+    [
+     "15/10/2026 10:00",
+     "Carlos Pinto",
+     "APROVAR",
+     "REC-002 v1"
+    ],
+    [
+     "10/11/2026 11:00",
+     "Sofia Almeida",
+     "CRIAR_VERSAO",
+     "REC-002 v2, a partir da v1"
+    ],
+    [
+     "11/11/2026 09:00",
+     "Sofia Almeida",
+     "SUBMETER",
+     "REC-002 v2"
+    ],
+    [
+     "12/11/2026 10:20",
+     "Carlos Pinto",
+     "REJEITAR",
+     "REC-002 v2: temperatura acima do limite recomendado"
+    ],
+    [
+     "24/11/2026 09:30",
+     "Rui Moreira",
+     "CRIAR_VERSAO",
+     "REC-001 v3, a partir da v2"
+    ]
+   ]
+  }
+ ],
+ "testes": [
+  {
+   "id": "T1",
+   "mensagem": "Check constraint 'ck_rn04_criador_diferente_aprovador' is violated.",
+   "coincide": true
+  },
+  {
+   "id": "T2",
+   "mensagem": "RN02: só se alteram parâmetros de versões em rascunho.",
+   "coincide": true
+  },
+  {
+   "id": "T3",
+   "mensagem": "RN09: só se atribuem versões aprovadas.",
+   "coincide": true
+  },
+  {
+   "id": "T4",
+   "mensagem": "RN10: a máquina já tem uma atribuição em aberto desta receita.",
+   "coincide": true
+  },
+  {
+   "id": "T5",
+   "mensagem": "RN12: a execução exige uma atribuição vigente de uma versão aprovada.",
+   "coincide": true
+  },
+  {
+   "id": "T6",
+   "mensagem": "RN07: valores fora dos limites absolutos do parâmetro.",
+   "coincide": true
+  },
+  {
+   "id": "T7",
+   "mensagem": "RN15: os registos de auditoria não se alteram.",
+   "coincide": true
+  },
+  {
+   "id": "T8",
+   "mensagem": "RN13: uma execução terminada não se altera.",
+   "coincide": true
+  }
+ ],
+ "exemplo": {
+  "utilizadores": {
+   "colunas": [
+    "nome",
+    "username",
+    "perfil"
+   ],
+   "linhas": [
+    [
+     "Marta Oliveira",
+     "admin",
+     "ADMIN"
+    ],
+    [
+     "Rui Moreira",
+     "rmoreira",
+     "TECNICO"
+    ],
+    [
+     "Sofia Almeida",
+     "salmeida",
+     "TECNICO"
+    ],
+    [
+     "Carlos Pinto",
+     "cpinto",
+     "APROVADOR"
+    ],
+    [
+     "Tiago Costa",
+     "tcosta",
+     "OPERADOR"
+    ],
+    [
+     "Inês Rocha",
+     "irocha",
+     "OPERADOR"
+    ]
+   ]
+  },
+  "maquinas": {
+   "colunas": [
+    "codigo",
+    "designacao",
+    "estado"
+   ],
+   "linhas": [
+    [
+     "INJ-01",
+     "Injetora 1 (150 t)",
+     "ATIVA"
+    ],
+    [
+     "INJ-02",
+     "Injetora 2 (200 t)",
+     "ATIVA"
+    ],
+    [
+     "EST-01",
+     "Estufa de cura 1",
+     "ATIVA"
+    ],
+    [
+     "EXT-01",
+     "Extrusora 1",
+     "EM_MANUTENCAO"
+    ],
+    [
+     "INJ-05",
+     "Injetora 5 (80 t)",
+     "ATIVA"
+    ]
+   ]
+  },
+  "versoes": {
+   "colunas": [
+    "receita",
+    "versao",
+    "estado",
+    "criador",
+    "aprovador"
+   ],
+   "linhas": [
+    [
+     "REC-001",
+     "1",
+     "OBSOLETA",
+     "Rui Moreira",
+     "Carlos Pinto"
+    ],
+    [
+     "REC-001",
+     "2",
+     "APROVADA",
+     "Sofia Almeida",
+     "Carlos Pinto"
+    ],
+    [
+     "REC-001",
+     "3",
+     "EM_REVISAO",
+     "Rui Moreira",
+     null
+    ],
+    [
+     "REC-002",
+     "1",
+     "APROVADA",
+     "Rui Moreira",
+     "Carlos Pinto"
+    ],
+    [
+     "REC-002",
+     "2",
+     "REJEITADA",
+     "Sofia Almeida",
+     "Carlos Pinto"
+    ],
+    [
+     "REC-003",
+     "1",
+     "APROVADA",
+     "Sofia Almeida",
+     "Carlos Pinto"
+    ],
+    [
+     "REC-003",
+     "2",
+     "RASCUNHO",
+     "Sofia Almeida",
+     null
+    ]
+   ]
+  },
+  "lotes": {
+   "colunas": [
+    "lote",
+    "maquina",
+    "receita",
+    "versao",
+    "estado",
+    "quantidade"
+   ],
+   "linhas": [
+    [
+     "L2609-001",
+     "INJ-01",
+     "REC-001",
+     "1",
+     "CONCLUIDA",
+     "4200"
+    ],
+    [
+     "L2609-002",
+     "INJ-02",
+     "REC-001",
+     "1",
+     "CONCLUIDA",
+     "3900"
+    ],
+    [
+     "L2610-001",
+     "INJ-01",
+     "REC-001",
+     "2",
+     "CONCLUIDA",
+     "4500"
+    ],
+    [
+     "L2610-002",
+     "INJ-02",
+     "REC-001",
+     "2",
+     "INTERROMPIDA",
+     "1100"
+    ],
+    [
+     "L2611-001",
+     "INJ-02",
+     "REC-002",
+     "1",
+     "CONCLUIDA",
+     "2800"
+    ],
+    [
+     "L2611-002",
+     "EST-01",
+     "REC-003",
+     "1",
+     "CONCLUIDA",
+     "300"
+    ],
+    [
+     "L2612-001",
+     "INJ-01",
+     "REC-001",
+     "2",
+     "EM_CURSO",
+     null
+    ]
+   ]
+  }
+ },
+ "executado_em": "13/12/2026 09:51"
+}

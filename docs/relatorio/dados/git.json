@@ -1,15 +1,131 @@
 {
  "commits": [
   {
+   "hash": "6d5b9a9",
+   "data": "13/12/2026 09:54",
+   "autor": "Claude",
+   "pais": [
+    "ef1c651fcf37488a49fbb968ff63e7fa324e89d1"
+   ],
+   "refs": [
+    "HEAD -> docs/relatorio"
+   ],
+   "assunto": "Acrescenta o README e a execução automática dos testes no GitHub"
+  },
+  {
+   "hash": "ef1c651",
+   "data": "13/12/2026 09:54",
+   "autor": "Claude",
+   "pais": [
+    "3676b195ee4cf41345dcf7bf05681bba557179c9"
+   ],
+   "refs": [],
+   "assunto": "Tira de novo as capturas, sem a nota de demonstração, e corta as duas páginas compridas"
+  },
+  {
+   "hash": "3676b19",
+   "data": "13/12/2026 09:54",
+   "autor": "Claude",
+   "pais": [
+    "5ba14d35844d0c5d2820534a863c324344ee1c49"
+   ],
+   "refs": [],
+   "assunto": "Acerta o wireframe 10: a máquina é a mesma nos dois momentos do ecrã"
+  },
+  {
+   "hash": "5ba14d3",
+   "data": "13/12/2026 09:54",
+   "autor": "Claude",
+   "pais": [
+    "1c89e47eef48cfeff393fcefedf0b27a53aa95c0",
+    "c9b0be394015f4a4cc4c8faf8c81753fde31a622"
+   ],
+   "refs": [],
+   "assunto": "Junta a correção da nota de demonstração do ecrã de entrada"
+  },
+  {
+   "hash": "c9b0be3",
+   "data": "13/12/2026 09:54",
+   "autor": "Claude",
+   "pais": [
+    "26cfd15ec67a59db3142c79046f7c4d82110da9a"
+   ],
+   "refs": [
+    "correcao/nota-de-demonstracao"
+   ],
+   "assunto": "Acerta no código as referências às secções do relatório"
+  },
+  {
+   "hash": "26cfd15",
+   "data": "13/12/2026 09:54",
+   "autor": "Claude",
+   "pais": [
+    "1c89e47eef48cfeff393fcefedf0b27a53aa95c0"
+   ],
+   "refs": [],
+   "assunto": "O ecrã de entrada só mostra as contas de demonstração com GESREC_DEMO=1 (RS16)"
+  },
+  {
+   "hash": "1c89e47",
+   "data": "13/12/2026 09:39",
+   "autor": "Claude",
+   "pais": [
+    "ff1193c9136bfa0537f23774493b3cd838869452"
+   ],
+   "refs": [],
+   "assunto": "Volta a tirar as capturas de ecrã, com a letra corrigida e os campos de data em português"
+  },
+  {
+   "hash": "7417ba4",
+   "data": "13/12/2026 09:37",
+   "autor": "Claude",
+   "pais": [
+    "15b4a987ed69e5495d757c09e7bd7b38f515581f"
+   ],
+   "refs": [
+    "correcao/tamanho-da-letra"
+   ],
+   "assunto": "Corrige o tamanho mínimo da letra (RI10) e acrescenta o teste que o verifica"
+  },
+  {
+   "hash": "ff1193c",
+   "data": "13/12/2026 09:37",
+   "autor": "Claude",
+   "pais": [
+    "15b4a987ed69e5495d757c09e7bd7b38f515581f",
+    "7417ba4f26ec419d5a0d7f9bd25410b67890b8b9"
+   ],
+   "refs": [],
+   "assunto": "Junta a correção do tamanho mínimo da letra"
+  },
+  {
+   "hash": "15b4a98",
+   "data": "13/12/2026 09:37",
+   "autor": "Claude",
+   "pais": [
+    "8303d108b68472076510079806cddc0d914cb6ee"
+   ],
+   "refs": [],
+   "assunto": "Acrescenta o teste do histórico de versões de uma receita (RF25)"
+  },
+  {
+   "hash": "8303d10",
+   "data": "12/12/2026 23:34",
+   "autor": "Claude",
+   "pais": [
+    "f78e33935650030abb113b7342dee1adb5fa9e63"
+   ],
+   "refs": [],
+   "assunto": "Acrescenta testes de falha a meio (RNF06), de cliques do Operador (RNF03) e de filtros dos lotes (RF23); extrai os dados do relatório"
+  },
+  {
    "hash": "f78e339",
    "data": "12/12/2026 23:28",
    "autor": "Claude",
    "pais": [
     "8e48a22bb68b3bf3b75f0b141b584f03bef7e691"
    ],
-   "refs": [
-    "HEAD -> docs/relatorio"
-   ],
+   "refs": [],
    "assunto": "Acrescenta a medição de desempenho com 10 000 versões e 100 000 execuções (RNF01 e RNF02)"
   },
   {
@@ -208,6 +324,8 @@
   }
  ],
  "ramos": [
+  "correcao/nota-de-demonstracao",
+  "correcao/tamanho-da-letra",
   "correcao/um-lote-por-maquina",
   "docs/diagramas",
   "docs/relatorio",
@@ -217,7 +335,22 @@
  ],
  "etiquetas": [],
  "grafico": [
-  "* f78e339 (HEAD -> docs/relatorio) Acrescenta a medição de desempenho com 10 000 versões e 100 000 execuções (RNF01 e RNF02)",
+  "* 6d5b9a9 (HEAD -> docs/relatorio) Acrescenta o README e a execução automática dos testes no GitHub",
+  "* ef1c651 Tira de novo as capturas, sem a nota de demonstração, e corta as duas páginas compridas",
+  "* 3676b19 Acerta o wireframe 10: a máquina é a mesma nos dois momentos do ecrã",
+  "*   5ba14d3 Junta a correção da nota de demonstração do ecrã de entrada",
+  "|\\  ",
+  "| * c9b0be3 (correcao/nota-de-demonstracao) Acerta no código as referências às secções do relatório",
+  "| * 26cfd15 O ecrã de entrada só mostra as contas de demonstração com GESREC_DEMO=1 (RS16)",
+  "|/  ",
+  "* 1c89e47 Volta a tirar as capturas de ecrã, com a letra corrigida e os campos de data em português",
+  "*   ff1193c Junta a correção do tamanho mínimo da letra",
+  "|\\  ",
+  "| * 7417ba4 (correcao/tamanho-da-letra) Corrige o tamanho mínimo da letra (RI10) e acrescenta o teste que o verifica",
+  "|/  ",
+  "* 15b4a98 Acrescenta o teste do histórico de versões de uma receita (RF25)",
+  "* 8303d10 Acrescenta testes de falha a meio (RNF06), de cliques do Operador (RNF03) e de filtros dos lotes (RF23); extrai os dados do relatório",
+  "* f78e339 Acrescenta a medição de desempenho com 10 000 versões e 100 000 execuções (RNF01 e RNF02)",
   "* 8e48a22 Corrige os wireframes para coincidirem com os dados de exemplo e com o protótipo",
   "* 0b8e8ea (docs/diagramas) Acrescenta os diagramas: casos de uso, processos, classes, modelo de dados e estados",
   "* b2b4d08 (feature/aplicacao) Acrescenta os mockups dos ecrãs principais",
@@ -241,5 +374,5 @@
   "|/  ",
   "* 7dbe7e5 (grafted) Initial commit"
  ],
- "ficheiros_seguidos": 161
+ "ficheiros_seguidos": 171
 }

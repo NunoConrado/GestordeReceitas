@@ -1,5 +1,5 @@
 {
- "total": 261,
+ "total": 270,
  "ficheiros": {
   "test_bd_regras.py": {
    "total": 51,
@@ -183,7 +183,7 @@
    "doc_modulo": "Testes à base de dados: estrutura, dados de exemplo, regras de negócio e consultas.\n\nCada teste corre numa transação que se desfaz no fim. A coluna «Regra» da secção de\ntestes do relatório corresponde aos códigos RNxx usados aqui."
   },
   "test_e2e_navegador.py": {
-   "total": 17,
+   "total": 24,
    "funcoes": [
     {
      "nome": "test_paginas_carregam_sem_erros_na_consola_nem_violacoes_de_csp",
@@ -246,6 +246,11 @@
      "doc": ""
     },
     {
+     "nome": "test_letra_visivel_nunca_fica_abaixo_de_14_px_ri10",
+     "casos": 7,
+     "doc": "RI10: nenhum texto visível tem menos de 14 px (o texto corrente tem 15 px e as etiquetas 14 px)."
+    },
+    {
      "nome": "test_contraste_do_texto_principal",
      "casos": 1,
      "doc": "O texto e as etiquetas de estado têm de cumprir o contraste AA (4,5 para 1) do WCAG."
@@ -254,7 +259,7 @@
    "doc_modulo": "Testes de ponta a ponta, num navegador real (Chrome, através do Playwright).\n\nVão ao que os testes HTTP não veem: JavaScript, caixas de confirmação, política de segurança de conteúdo,\ntipos de letra, tamanho dos botões no tablet e ecrãs pequenos. Se o Playwright ou o Chrome não estiverem\ninstalados, estes testes são ignorados.\n\nVariável de ambiente: CHROME_PATH (por omissão /usr/bin/google-chrome)."
   },
   "test_fluxos_app.py": {
-   "total": 36,
+   "total": 37,
    "funcoes": [
     {
      "nome": "test_ciclo_completo_da_receita_ao_lote",
@@ -305,6 +310,11 @@
      "nome": "test_falha_a_meio_de_uma_operacao_nao_deixa_nada_gravado_rnf06",
      "casos": 1,
      "doc": "Criar uma versão com cópia faz três gravações: a versão, os parâmetros copiados e o registo de auditoria."
+    },
+    {
+     "nome": "test_pagina_da_receita_mostra_o_historico_de_versoes_rf25",
+     "casos": 1,
+     "doc": "A página de uma receita lista todas as versões, com o estado, quem as criou e quem decidiu."
     },
     {
      "nome": "test_comparar_versoes",
@@ -440,7 +450,7 @@
    "doc_modulo": "Testes funcionais da aplicação: o ciclo de vida de uma receita, as regras de negócio vistas pela\ninterface, os dados mestre e as exportações. Cada ecrã é usado como o utilizador o usaria (pedidos HTTP)."
   },
   "test_seguranca_app.py": {
-   "total": 131,
+   "total": 132,
    "funcoes": [
     {
      "nome": "test_login_certo_vai_para_o_painel",
@@ -563,6 +573,11 @@
      "doc": ""
     },
     {
+     "nome": "test_ecra_de_entrada_so_mostra_contas_e_palavra_passe_em_modo_de_demonstracao",
+     "casos": 1,
+     "doc": ""
+    },
+    {
      "nome": "test_identificadores_invalidos_dao_404",
      "casos": 1,
      "doc": ""
@@ -573,7 +588,7 @@
      "doc": ""
     }
    ],
-   "doc_modulo": "Testes de segurança e de permissões da aplicação (RS01 a RS12)."
+   "doc_modulo": "Testes de segurança e de permissões da aplicação (RS01 a RS16)."
   },
   "test_util.py": {
    "total": 26,
