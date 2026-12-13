@@ -80,7 +80,9 @@ def entrar(pagina, utilizador):
 def main():
     SAIDA.mkdir(parents=True, exist_ok=True)
     with sync_playwright() as p:
-        navegador = p.chromium.launch(executable_path=CHROME, args=["--no-sandbox"])
+        # --lang e LANGUAGE fazem o Chrome escrever os campos de data em português (dd/mm/aaaa) em vez de mm/dd/yyyy
+        navegador = p.chromium.launch(executable_path=CHROME, args=["--no-sandbox", "--lang=pt-PT"],
+                                      env={**os.environ, "LANGUAGE": "pt-PT", "LANG": "pt_PT.UTF-8"})
         sessoes = {}
         for ficheiro, utilizador, caminho, largura, altura, inteira, passo in ECRAS:
             chave = utilizador or "anonimo"
