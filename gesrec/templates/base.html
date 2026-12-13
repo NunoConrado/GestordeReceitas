@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block titulo %}GesRec{% endblock %} · GesRec</title>
+<link rel="icon" href="{{ url_for('static', filename='favicon.svg') }}" type="image/svg+xml">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/gesrec.css') }}">
+<script src="{{ url_for('static', filename='js/gesrec.js') }}" defer></script>
+</head>
+<body class="{% block classe %}{% endblock %}">
+<a class="salto" href="#conteudo">Saltar para o conteúdo</a>
+<header class="topo">
+  <div class="topo-in">
+    <a class="marca" href="{{ url_for('consultas.painel') }}" aria-label="GesRec, página inicial">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="4" fill="#1f3f8f"/><rect x="6" y="14" width="20" height="5" fill="#b9c9ec"/><rect x="15" y="9" width="3" height="15" fill="#fff"/></svg>
+      GesRec
+    </a>
+    {% if g.utilizador %}
+    <nav class="principal" aria-label="Principal">
+      <a href="{{ url_for('consultas.painel') }}" {% if request.endpoint == 'consultas.painel' %}aria-current="page"{% endif %}>Início</a>
+      {% for endpoint, rotulo in MENUS[g.utilizador.perfil] %}
+      <a href="{{ url_for(endpoint) }}" {% if secao(request.endpoint) == endpoint %}aria-current="page"{% endif %}>{{ rotulo }}</a>
+      {% endfor %}
+    </nav>
+    <div class="utilizador">
+      <a href="{{ url_for('acesso.conta') }}">{{ g.utilizador.nome }}</a>
+      <span class="perfil">{{ PERFIS[g.utilizador.perfil] }}</span>
+      <form method="post" action="{{ url_for('acesso.sair') }}"><input type="hidden" name="csrf" value="{{ csrf_token() }}"><button class="btn-texto" type="submit">Sair</button></form>
+    </div>
+    {% endif %}
+  </div>
+</header>
+<main id="conteudo">
+  {% for categoria, mensagem in get_flashed_messages(with_categories=true) %}
+  <p class="aviso aviso-{{ categoria }}" role="{{ 'alert' if categoria == 'erro' else 'status' }}">{{ mensagem }}</p>
+  {% endfor %}
+  {% block conteudo %}{% endblock %}
+</main>
+<dialog class="confirmar" id="dlg-confirmar" aria-labelledby="dlg-titulo">
+  <h2 id="dlg-titulo">Confirmar</h2>
+  <p id="dlg-texto"></p>
+  <div class="botoes">
+    <button type="button" class="btn-sec" id="dlg-cancelar">Cancelar</button>
+    <button type="button" class="btn" id="dlg-ok">Confirmar</button>
+  </div>
+</dialog>
+</body>
+</html>

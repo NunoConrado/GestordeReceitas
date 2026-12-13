@@ -1,0 +1,115 @@
+{% extends "base.html" %}
+{% from "_macros.html" import selo, faixa_tol, csrf %}
+{% block titulo %}{{ v.receita_codigo }} v{{ v.numero_versao }}{% endblock %}
+{% block conteudo %}
+{% set u = g.utilizador %}
+<div class="pagina-cab">
+  <div><p class="migalhas"><a href="{{ url_for('receitas.lista') }}">Receitas</a> / <a href="{{ url_for('receitas.detalhe', id_receita=v.id_receita) }}">{{ v.receita_codigo }}</a></p>
+    <h1><span class="mono">{{ v.receita_codigo }}</span> versão {{ v.numero_versao }}</h1></div>
+  <div class="acoes">
+    {% if v.estado == 'RASCUNHO' and pode('versoes.editar') %}<a class="btn" href="{{ url_for('receitas.versao_editar', id_versao=v.id_versao) }}">Editar parâmetros</a>{% endif %}
+    <a class="btn btn-sec" href="{{ url_for('receitas.versao_pdf', id_versao=v.id_versao) }}">Ficha em PDF</a>
+    <a class="btn btn-sec" href="{{ url_for('receitas.versao_csv', id_versao=v.id_versao) }}">Exportar CSV</a>
+  </div>
+</div>
+
+<dl class="legenda">
+  <div><dt>Receita</dt><dd class="grande">{{ v.receita_nome }}</dd></div>
+  <div><dt>Produto</dt><dd>{{ v.produto }}</dd></div>
+  <div><dt>Versão</dt><dd class="grande mono">{{ v.numero_versao }}</dd></div>
+  <div class="carimbo"><div class="carimbo-caixa carimbo-{{ v.estado }}">{{ ESTADOS[v.estado] }}
+    <small>{% if v.estado in ('APROVADA', 'REJEITADA') %}{{ v.aprovador }}, {{ v.decidida_em|data }}
+    {% elif v.estado == 'OBSOLETA' %}desde {{ v.obsoleta_em|data }}
+    {% elif v.estado == 'EM_REVISAO' %}submetida em {{ v.submetida_em|data }}
+    {% else %}ainda não submetida{% endif %}</small></div></div>
+  <div><dt>Criada por</dt><dd>{{ v.criador }}<br><span class="suave pequeno">{{ v.criada_em|dt }}</span></dd></div>
+  <div><dt>Submetida em</dt><dd>{{ v.submetida_em|dt }}</dd></div>
+  <div><dt>{{ 'Rejeitada por' if v.estado == 'REJEITADA' else 'Aprovada por' }}</dt><dd>{% if v.aprovador %}{{ v.aprovador }}<br><span class="suave pequeno">{{ v.decidida_em|dt }}</span>{% else %}—{% endif %}</dd></div>
+</dl>
+
+<div class="grelha cols-2-1">
+  <div>
+    <div class="tabela-caixa espaco-baixo"><table class="tabela">
+      <caption>Parâmetros ({{ linhas|length }})</caption>
+      <thead><tr><th>Parâmetro</th><th>Unidade</th><th class="num">Mínimo</th><th class="num">Nominal</th><th class="num">Máximo</th><th>Faixa</th></tr></thead>
+      <tbody>
+      {% for l in linhas %}
+      <tr><td><b>{{ l.parametro }}</b></td><td>{{ l.unidade }}</td>
+        <td class="num">{{ l.valor_min|num }}</td><td class="num"><b>{{ l.valor_nominal|num }}</b></td><td class="num">{{ l.valor_max|num }}</td>
+        <td class="faixa-td">{{ faixa_tol(l.valor_min, l.valor_nominal, l.valor_max) }}</td></tr>
+      {% else %}
+      <tr><td colspan="6" class="suave">Esta versão ainda não tem parâmetros.</td></tr>
+      {% endfor %}
+      </tbody>
+    </table></div>
+    {% if v.notas %}<div class="painel"><h3>Notas da versão</h3><p class="sem-margem">{{ v.notas }}</p></div>{% endif %}
+    {% if v.comentario_decisao %}<div class="painel"><h3>Comentário da decisão</h3><p class="sem-margem">{{ v.comentario_decisao }}</p></div>{% endif %}
+    {% if v.motivo_obsolescencia %}<div class="painel"><h3>Motivo da obsolescência</h3><p class="sem-margem">{{ v.motivo_obsolescencia }}</p></div>{% endif %}
+  </div>
+
+  <div>
+    {% if v.estado == 'RASCUNHO' and pode('versoes.submeter') %}
+    <div class="painel">
+      <h2>Submeter para revisão</h2>
+      <p class="suave">Depois de submetida, a versão deixa de se poder alterar. Precisa de pelo menos um parâmetro.</p>
+      <form method="post" action="{{ url_for('receitas.versao_submeter', id_versao=v.id_versao) }}">
+        {{ csrf() }}
+        <button class="btn" type="submit" data-confirmar="A versão {{ v.numero_versao }} de {{ v.receita_codigo }} fica bloqueada e segue para aprovação.">Submeter</button>
+      </form>
+    </div>
+    {% elif v.estado == 'EM_REVISAO' and pode('versoes.decidir') %}
+    <div class="painel">
+      <h2>Decisão</h2>
+      {% if v.id_criador == u.id_utilizador %}
+      <p class="aviso aviso-aviso sem-margem">Foi quem criou esta versão, por isso não a pode aprovar nem rejeitar. Tem de ser outro aprovador (RN04).</p>
+      {% else %}
+      <form method="post" action="{{ url_for('receitas.versao_decidir', id_versao=v.id_versao) }}">
+        {{ csrf() }}
+        <div class="campo"><label for="comentario">Comentário</label>
+          <textarea id="comentario" name="comentario" maxlength="300"></textarea>
+          <p class="ajuda">Obrigatório para rejeitar. Opcional para aprovar.</p></div>
+        <div class="botoes">
+          <button class="btn" type="submit" name="decisao" value="aprovar" data-confirmar="Aprovar a versão {{ v.numero_versao }} de {{ v.receita_codigo }}? Depois já não se altera.">Aprovar</button>
+          <button class="btn-perigo" type="submit" name="decisao" value="rejeitar" data-exige="comentario" data-confirmar="Rejeitar a versão {{ v.numero_versao }} de {{ v.receita_codigo }}?">Rejeitar</button>
+        </div>
+      </form>
+      {% endif %}
+    </div>
+    {% elif v.estado == 'APROVADA' and pode('versoes.obsoletar') %}
+    <div class="painel">
+      <h2>Retirar de uso</h2>
+      <p class="suave">Ao tornar a versão obsoleta, terminam as atribuições às máquinas. Não se pode desfazer.</p>
+      <form method="post" action="{{ url_for('receitas.versao_obsoletar', id_versao=v.id_versao) }}">
+        {{ csrf() }}
+        <div class="campo"><label for="motivo">Motivo</label><textarea id="motivo" name="motivo" maxlength="300" required></textarea></div>
+        <div class="botoes"><button class="btn-perigo" type="submit" data-exige="motivo" data-confirmar="Tornar obsoleta a versão {{ v.numero_versao }} de {{ v.receita_codigo }}? As máquinas deixam de a usar.">Tornar obsoleta</button></div>
+      </form>
+    </div>
+    {% endif %}
+
+    {% if v.estado == 'APROVADA' %}
+    <div class="painel">
+      <h2>Em uso</h2>
+      {% if maquinas %}
+      <ul class="lista-simples">{% for m in maquinas %}<li><b class="mono">{{ m.codigo }}</b><span class="suave pequeno">desde {{ m.data_inicio|dt }}</span></li>{% endfor %}</ul>
+      {% if pode('receitas.gerir') %}
+      <form method="post" action="{{ url_for('receitas.versao_enviar', id_versao=v.id_versao) }}" class="espaco-cima">{{ csrf() }}
+        <button class="btn btn-sec" type="submit">Enviar às máquinas (simulado)</button></form>{% endif %}
+      {% else %}<p class="suave sem-margem">Ainda não está atribuída a nenhuma máquina.{% if pode('atribuicoes.gerir') %} <a href="{{ url_for('producao.atribuicoes') }}">Atribuir agora</a>.{% endif %}</p>{% endif %}
+    </div>
+    {% endif %}
+
+    {% if pode('versoes.comparar') and (ref or outras) %}
+    <div class="painel">
+      <h2>Comparar</h2>
+      <form method="get" action="{{ url_for('receitas.comparar') }}">
+        <input type="hidden" name="a" value="{{ v.id_versao }}">
+        <div class="campo"><label for="b">Com a versão</label>
+          <select id="b" name="b">{% for o in outras %}<option value="{{ o.id_versao }}" {{ 'selected' if ref and ref.id_versao == o.id_versao }}>{{ o.numero_versao }} ({{ ESTADOS[o.estado]|lower }})</option>{% endfor %}</select></div>
+        <div class="botoes"><button class="btn btn-sec" type="submit">Ver diferenças</button></div>
+      </form>
+    </div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% from "_macros.html" import selo, faixa_tol, csrf %}
+{% block titulo %}{{ m.codigo }}{% endblock %}
+{% block classe %}modo-operador{% endblock %}
+{% block conteudo %}
+<div class="pagina-cab"><div><p class="migalhas"><a href="{{ url_for('producao.operador') }}">Máquinas</a></p>
+  <h1><span class="mono">{{ m.codigo }}</span> {{ m.designacao }}</h1>
+  <p class="sub">{{ m.tipo }}{% if m.localizacao %}, {{ m.localizacao }}{% endif %} {{ selo(m.estado) }}</p></div></div>
+
+{% if lote %}
+<div class="cartao-lote">
+  <div class="grelha cols-2-1">
+    <div><span class="suave">Lote em curso</span><div class="codigo">{{ lote.codigo_lote }}</div>
+      <p class="sem-margem">{{ lote.receita }} versão {{ lote.numero_versao }}. Começou às {{ lote.inicio|dt }}, por {{ lote.operador }}.</p></div>
+  </div>
+  <form method="post" action="{{ url_for('producao.terminar', id_execucao=lote.id_execucao) }}" class="espaco-cima">
+    {{ csrf() }}
+    <div class="form-grelha">
+      <div class="campo"><label for="quantidade">Quantidade produzida (peças)</label><input type="text" inputmode="numeric" id="quantidade" name="quantidade" autocomplete="off"></div>
+      <div class="campo"><label for="observacoes">Observações (obrigatórias se interromper)</label><input type="text" id="observacoes" name="observacoes" maxlength="300" autocomplete="off"></div>
+    </div>
+    <div class="botoes">
+      <button class="btn btn-grande" type="submit" name="resultado" value="concluir" data-exige="quantidade" data-confirmar="Concluir o lote {{ lote.codigo_lote }}? Depois já não se altera.">Concluir lote</button>
+      <button class="btn-perigo btn-grande" type="submit" name="resultado" value="interromper" data-exige="observacoes" data-confirmar="Interromper o lote {{ lote.codigo_lote }}? Fica registado como interrompido.">Interromper</button>
+    </div>
+  </form>
+</div>
+{% endif %}
+
+{% if not vigentes %}
+<div class="vazio"><p>Esta máquina não tem receita vigente.</p><p class="suave sem-margem">Peça ao técnico de processo para atribuir uma receita aprovada.</p></div>
+{% endif %}
+
+{% for v in vigentes %}
+<div class="painel">
+  <div class="painel-cab"><h2><span class="mono">{{ v.receita }}</span> versão {{ v.numero_versao }}</h2><span class="suave">{{ v.receita_nome }}. Produto: {{ v.produto }}</span></div>
+  {% for p in v.parametros %}
+  <div class="param-op">
+    <div class="nome">{{ p.parametro }}<small>{{ p.unidade }}</small></div>
+    <div class="valores-op">
+      <div><small>Mínimo</small><span class="lim">{{ p.valor_min|num }}</span></div>
+      <div><small>Valor a usar</small><span class="nom">{{ p.valor_nominal|num }}</span> <span class="un">{{ p.unidade }}</span></div>
+      <div><small>Máximo</small><span class="lim">{{ p.valor_max|num }}</span></div>
+    </div>
+    <div class="faixa-op">{{ faixa_tol(p.valor_min, p.valor_nominal, p.valor_max, grande=true) }}</div>
+  </div>
+  {% endfor %}
+  {% if not lote and m.estado == 'ATIVA' %}
+  <form method="post" action="{{ url_for('producao.iniciar') }}" class="espaco-cima">
+    {{ csrf() }}
+    <input type="hidden" name="id_atribuicao" value="{{ v.id_atribuicao }}"><input type="hidden" name="id_maquina" value="{{ m.id_maquina }}">
+    <div class="filtros sem-margem">
+      <div class="campo larga"><label for="lote-{{ v.id_atribuicao }}">Código do lote</label>
+        <input type="text" id="lote-{{ v.id_atribuicao }}" name="codigo_lote" value="{{ sugestao }}" required maxlength="30" autocomplete="off" {% if loop.first %}data-foco="sem-saltar"{% endif %}>
+        <p class="ajuda">Leia o código de barras ou escreva-o. Se não souber, fica o próximo da sequência.</p></div>
+      <button class="btn btn-grande" type="submit">Iniciar lote</button>
+    </div>
+  </form>
+  {% endif %}
+</div>
+{% endfor %}
+{% endblock %}

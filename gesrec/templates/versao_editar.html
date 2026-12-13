@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% from "_macros.html" import selo, csrf %}
+{% block titulo %}Editar {{ v.receita_codigo }} v{{ v.numero_versao }}{% endblock %}
+{% block conteudo %}
+<div class="pagina-cab">
+  <div><p class="migalhas"><a href="{{ url_for('receitas.lista') }}">Receitas</a> / <a href="{{ url_for('receitas.detalhe', id_receita=v.id_receita) }}">{{ v.receita_codigo }}</a> / <a href="{{ url_for('receitas.versao', id_versao=v.id_versao) }}">versão {{ v.numero_versao }}</a></p>
+    <h1>Editar parâmetros</h1>
+    <p class="sub">{{ v.receita_nome }}, versão {{ v.numero_versao }} {{ selo(v.estado) }}</p></div>
+</div>
+{% if erro %}<p class="aviso aviso-erro" role="alert">{{ erro.mensagem }}</p>{% endif %}
+
+<form method="post" id="form-versao" novalidate>
+  {{ csrf() }}
+  <button type="submit" class="so-leitor" tabindex="-1" aria-hidden="true">Guardar rascunho</button>
+  <div class="tabela-caixa editor"><table class="tabela">
+    <caption>Parâmetros da versão</caption>
+    <thead><tr><th>Parâmetro</th><th>Unidade</th><th class="num">Mínimo</th><th class="num">Nominal</th><th class="num">Máximo</th><th></th></tr></thead>
+    <tbody>
+    {% for l in linhas %}
+    {% set e = erros.get(l.id_parametro) %}
+    {% set c = catalogo[l.id_parametro] %}
+    <tr class="linha-param {{ 'linha-erro' if e }}" data-abs-min="{{ c.limite_abs_min|num if c.limite_abs_min is not none }}" data-abs-max="{{ c.limite_abs_max|num if c.limite_abs_max is not none }}">
+      <td class="nome-par">{{ l.parametro }}
+        {% if c.limite_abs_min is not none or c.limite_abs_max is not none %}<span class="limites">Limites absolutos: {{ c.limite_abs_min|num if c.limite_abs_min is not none else '—' }} a {{ c.limite_abs_max|num if c.limite_abs_max is not none else '—' }} {{ l.unidade }}</span>{% endif %}
+        <p class="erro-linha" id="erro-{{ l.id_parametro }}" {% if not e %}hidden{% endif %}>{{ e or '' }}</p></td>
+      <td class="un">{{ l.unidade }}</td>
+      {% for campo, rotulo in (('min', 'Mínimo'), ('nom', 'Nominal'), ('max', 'Máximo')) %}
+      <td><label class="so-leitor" for="{{ campo }}_{{ l.id_parametro }}">{{ rotulo }} de {{ l.parametro }}</label>
+        <input type="text" inputmode="decimal" id="{{ campo }}_{{ l.id_parametro }}" name="{{ campo }}_{{ l.id_parametro }}" data-campo="{{ campo }}"
+               value="{{ l[campo if campo != 'nom' else 'nominal'] }}"
+               {% if e %}aria-invalid="true" aria-describedby="erro-{{ l.id_parametro }}"{% endif %}></td>
+      {% endfor %}
+      <td class="acao"><button class="btn-perigo btn-pequeno" type="submit" name="remover" value="{{ l.id_parametro }}">Retirar</button></td>
+    </tr>
+    {% else %}
+    <tr><td colspan="6" class="suave">Ainda não há parâmetros. Escolha um na linha de baixo e indique os valores.</td></tr>
+    {% endfor %}
+    {% if livres %}
+    <tr class="nova linha-param">
+      <td class="nome-par"><label for="novo_parametro" class="rotulo">Acrescentar parâmetro</label>
+        <select id="novo_parametro" name="novo_parametro">
+          <option value="">Escolher...</option>
+          {% for p in livres %}<option value="{{ p.id_parametro }}" {{ 'selected' if nova and nova.id_parametro|string == p.id_parametro|string }}>{{ p.nome }} ({{ p.unidade }})</option>{% endfor %}
+        </select></td>
+      <td class="un"></td>
+      <td><label class="so-leitor" for="novo_min">Mínimo do novo parâmetro</label><input type="text" inputmode="decimal" id="novo_min" name="novo_min" value="{{ nova.min if nova }}" data-campo="min"></td>
+      <td><label class="so-leitor" for="novo_nom">Nominal do novo parâmetro</label><input type="text" inputmode="decimal" id="novo_nom" name="novo_nom" value="{{ nova.nominal if nova }}" data-campo="nom"></td>
+      <td><label class="so-leitor" for="novo_max">Máximo do novo parâmetro</label><input type="text" inputmode="decimal" id="novo_max" name="novo_max" value="{{ nova.max if nova }}" data-campo="max"></td>
+      <td></td>
+    </tr>
+    {% endif %}
+    </tbody>
+  </table></div>
+
+  <div class="painel espaco-cima">
+    <div class="campo"><label for="notas">Notas da versão (opcional)</label>
+      <textarea id="notas" name="notas" maxlength="300">{{ request.form.get('notas') if request.method == 'POST' else (v.notas or '') }}</textarea>
+      <p class="ajuda">O que mudou e porquê. Ajuda quem vai aprovar.</p></div>
+  </div>
+
+  <div class="barra-fixa">
+    <button class="btn" type="submit">Guardar rascunho</button>
+    <button class="btn btn-sec" type="submit" name="destino" value="submeter" data-confirmar="A versão fica bloqueada e segue para aprovação.">Guardar e submeter</button>
+    <a class="btn btn-sec" href="{{ url_for('receitas.versao', id_versao=v.id_versao) }}">Voltar sem guardar</a>
+    <span class="suave pequeno">Mínimo ≤ nominal ≤ máximo, dentro dos limites absolutos do parâmetro.</span>
+  </div>
+</form>
+{% endblock %}

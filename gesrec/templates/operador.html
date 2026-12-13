@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% from "_macros.html" import selo %}
+{% block titulo %}Receita da máquina{% endblock %}
+{% block classe %}modo-operador{% endblock %}
+{% block conteudo %}
+<div class="pagina-cab"><h1>Em que máquina vai trabalhar?</h1></div>
+<div class="op-maquinas">
+{% for m in maquinas %}
+  <div class="cartao-op {{ 'parada' if m.estado != 'ATIVA' }}">
+    <div><h2 class="mono">{{ m.codigo }}</h2><span class="suave">{{ m.designacao }}</span></div>
+    <div>{{ selo(m.estado) }}</div>
+    {% if m.lote %}<div class="linha-receita em-curso">{{ selo('EM_CURSO') }} <b class="mono">{{ m.lote.codigo_lote }}</b><br><span class="suave pequeno">desde {{ m.lote.inicio|dt }}</span></div>{% endif %}
+    {% for v in m.vigentes %}<div class="linha-receita"><b>{{ v.receita }}</b> versão {{ v.numero_versao }}<br><span class="suave">{{ v.receita_nome }}</span></div>
+    {% else %}<div class="linha-receita suave">Sem receita vigente.</div>{% endfor %}
+    <a class="btn" href="{{ url_for('producao.operador_maquina', id_maquina=m.id_maquina) }}">Abrir</a>
+  </div>
+{% endfor %}
+</div>
+{% endblock %}

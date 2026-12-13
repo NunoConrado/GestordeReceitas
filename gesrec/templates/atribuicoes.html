@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% from "_macros.html" import paginacao, selo, csrf %}
+{% block titulo %}Atribuições{% endblock %}
+{% block conteudo %}
+<div class="pagina-cab"><h1>Atribuições às máquinas</h1>
+  <p class="sub">Que versão aprovada vigora em cada máquina.</p></div>
+
+<div class="painel">
+  <h2>Atribuir uma receita</h2>
+  <form method="post" action="{{ url_for('producao.atribuir') }}" class="filtros sem-margem">
+    {{ csrf() }}
+    <div class="campo"><label for="id_maquina">Máquina</label>
+      <select id="id_maquina" name="id_maquina" required><option value="">Escolher...</option>{% for m in maquinas %}<option value="{{ m.id_maquina }}">{{ m.codigo }} {{ m.designacao }}</option>{% endfor %}</select></div>
+    <div class="campo larga"><label for="id_versao">Versão aprovada</label>
+      <select id="id_versao" name="id_versao" required><option value="">Escolher...</option>{% for v in versoes %}<option value="{{ v.id_versao }}">{{ v.receita }} versão {{ v.numero_versao }}: {{ v.receita_nome }}</option>{% endfor %}</select></div>
+    <div class="campo"><label for="inicio">Início (opcional)</label><input type="datetime-local" id="inicio" name="inicio"></div>
+    <button class="btn" type="submit">Atribuir</button>
+  </form>
+  <p class="ajuda pequeno suave espaco-cima sem-margem">Sem data de início, a receita passa a vigorar agora. Só aparecem máquinas ativas e versões aprovadas.</p>
+</div>
+
+<form class="filtros" method="get">
+  <div class="campo"><label for="maquina">Máquina</label>
+    <select id="maquina" name="maquina"><option value="">Todas</option>{% for m in maquinas %}<option value="{{ m.id_maquina }}" {{ 'selected' if maquina == m.id_maquina }}>{{ m.codigo }}</option>{% endfor %}</select></div>
+  <div class="campo"><label for="historico">Mostrar</label>
+    <select id="historico" name="historico"><option value="0">Só as em aberto</option><option value="1" {{ 'selected' if historico }}>Também o histórico</option></select></div>
+  <button class="btn btn-sec" type="submit">Filtrar</button>
+</form>
+
+{% if itens %}
+<div class="tabela-caixa"><table class="tabela">
+  <thead><tr><th>Máquina</th><th>Receita</th><th>Versão</th><th>Início</th><th>Fim</th><th>Situação</th><th>Atribuída por</th><th></th></tr></thead>
+  <tbody>{% for a in itens %}
+  <tr>
+    <td class="mono"><b>{{ a.maquina }}</b></td>
+    <td><a href="{{ url_for('receitas.detalhe', id_receita=a.id_receita) }}">{{ a.receita }}</a> <span class="suave">{{ a.receita_nome }}</span></td>
+    <td><a class="mono" href="{{ url_for('receitas.versao', id_versao=a.id_versao) }}">v{{ a.numero_versao }}</a></td>
+    <td>{{ a.data_inicio|dt }}</td><td>{{ a.data_fim|dt }}</td>
+    <td>{% if a.vigente %}{{ selo('VIGENTE') }}{% elif a.agendada %}{{ selo('AGENDADA') }}{% else %}{{ selo('TERMINADA') }}{% endif %}
+        {% if a.em_curso %} {{ selo('EM_CURSO') }}{% endif %}</td>
+    <td>{{ a.atribuidor }}</td>
+    <td class="acao">{% if a.aberta %}
+      <form method="post" action="{{ url_for('producao.revogar', id_atribuicao=a.id_atribuicao) }}" class="em-linha">{{ csrf() }}
+        <button class="btn-perigo btn-pequeno" type="submit" data-confirmar="Terminar a atribuição de {{ a.receita }} versão {{ a.numero_versao }} na máquina {{ a.maquina }}?">Terminar</button></form>{% endif %}</td>
+  </tr>{% endfor %}</tbody>
+</table></div>
+{{ paginacao(pag, 'producao.atribuicoes', historico=1 if historico else 0, maquina=maquina) }}
+{% else %}<div class="vazio">Não há atribuições {{ 'registadas' if historico else 'em aberto' }}.</div>{% endif %}
+{% endblock %}

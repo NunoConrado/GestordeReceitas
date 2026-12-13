@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% from "_macros.html" import csrf %}
+{% block titulo %}Entrar{% endblock %}
+{% block conteudo %}
+<div class="entrar">
+  <div class="painel">
+    <h1><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="4" fill="#1f3f8f"/><rect x="6" y="14" width="20" height="5" fill="#b9c9ec"/><rect x="15" y="9" width="3" height="15" fill="#fff"/></svg>GesRec</h1>
+    <p class="suave">Gestão de receitas de máquina</p>
+    {% if erro %}<p class="aviso aviso-erro" role="alert">{{ erro }}</p>{% endif %}
+    <form method="post" autocomplete="off" novalidate>
+      <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+      <div class="campo"><label for="username">Nome de utilizador</label>
+        <input type="text" id="username" name="username" value="{{ username }}" required autofocus autocapitalize="none" autocomplete="username"></div>
+      <div class="campo espaco-cima"><label for="password">Palavra-passe</label>
+        <input type="password" id="password" name="password" required autocomplete="current-password"></div>
+      <button class="btn" type="submit">Entrar</button>
+    </form>
+    <p class="demo">Instalação de demonstração. Utilizadores: admin, rmoreira, cpinto, tcosta. Palavra-passe: GesRec2026!</p>
+  </div>
+</div>
+{% endblock %}

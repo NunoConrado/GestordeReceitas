@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% from "_macros.html" import campo, csrf %}
+{% block titulo %}{{ 'Editar parâmetro' if p else 'Novo parâmetro' }}{% endblock %}
+{% block conteudo %}
+{% macro val(x) %}{% if x is none %}{% elif x is string %}{{ x }}{% else %}{{ x|num }}{% endif %}{% endmacro %}
+{% set d = f if f else (p or {}) %}
+<div class="pagina-cab"><div><p class="migalhas"><a href="{{ url_for('cadastros.parametros') }}">Parâmetros</a></p>
+  <h1>{{ p.nome if p else 'Novo parâmetro' }}</h1></div></div>
+<div class="painel">
+  {% if erro %}<p class="aviso aviso-erro" role="alert">{{ erro.mensagem }}</p>{% endif %}
+  <form method="post">
+    {{ csrf() }}
+    <div class="form-grelha">
+      {{ campo('nome', 'Nome', d.nome) }}
+      {{ campo('unidade', 'Unidade', d.unidade, ajuda='°C, bar, s, mm/s...') }}
+      {{ campo('limite_abs_min', 'Limite absoluto mínimo', val(d.get('limite_abs_min')), obrigatorio=false, ajuda='O mínimo de uma receita nunca pode ficar abaixo disto.', extra='inputmode="decimal"') }}
+      {{ campo('limite_abs_max', 'Limite absoluto máximo', val(d.get('limite_abs_max')), obrigatorio=false, ajuda='O máximo de uma receita nunca pode ficar acima disto.', extra='inputmode="decimal"') }}
+      {% if p %}
+      <div class="campo"><label for="c-ativo">Estado</label>
+        <select id="c-ativo" name="ativo"><option value="1" {{ 'selected' if (not f and p.ativo) or (f and d.ativo == '1') }}>Ativo</option><option value="0" {{ 'selected' if (not f and not p.ativo) or (f and d.ativo == '0') }}>Desativado</option></select>
+        <p class="ajuda">Um parâmetro desativado não se acrescenta a receitas novas.</p></div>
+      {% endif %}
+    </div>
+    <div class="botoes"><button class="btn" type="submit">Guardar</button><a class="btn btn-sec" href="{{ url_for('cadastros.parametros') }}">Cancelar</a></div>
+  </form>
+</div>
+{% endblock %}

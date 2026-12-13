@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="pt-PT"><head><meta charset="utf-8"><title>Ficha de uma versão · mockup · GesRec</title>
+<link rel="stylesheet" href="../wireframe.css"></head>
+<body><div class="folha">
+<div class="navega"><a href="../index.html">Todos os ecrãs</a><a href="03-receitas.html">« Lista de receitas</a><span class="sep"><a href="05-editor.html">Editor de parâmetros »</a></span></div>
+<h1>04. Ficha de uma versão</h1>
+<p class="meta"><b>Casos de uso:</b> UC06, UC08, UC09, UC13, UC15 · <b>Requisitos:</b> RF08, RF11, RF13, RF14, RF15, RF17, RF28, RF29, RI05, RI06, RI08, RI13 · <b>Regras de negócio:</b> RN01, RN02, RN04, RN05</p>
+<p class="meta">Tudo sobre uma versão: quem a fez, em que estado está, os parâmetros e o que se pode fazer a seguir. Aqui, a versão 3 em revisão, vista pelo Aprovador.</p>
+<div class="moldura" id="moldura"><div class="ecra " style="width:1100px"><div class="topo"><div class="logo"><b></b>GesRec</div><div class="menu rel"><span class="">Início</span><span class="">Aprovações</span><span class="ativo">Receitas</span><span class="">Lotes</span><span class="">Auditoria</span></div><div class="quem"><u>Carlos Pinto</u> &nbsp;|&nbsp; Aprovador (Qualidade) &nbsp;|&nbsp; <u>Sair</u></div></div><div class="corpo">
+    <p class="migalhas">Receitas / REC-001</p>
+    <div class="linha entre esp"><h2 class="t"><span class="mono">REC-001</span> versão 3</h2><div class="linha rel"><i class="n ">1</i><span class="btn">Ficha em PDF</span><span class="btn">Exportar CSV</span></div></div>
+    
+    <div class="legenda rel"><i class="n ">2</i>
+      <div><small>Receita</small><span class="g">Tampa PP 45 mm</span></div>
+      <div><small>Produto</small>Tampa de polipropileno 45 mm</div>
+      <div><small>Versão</small><span class="g mono">3</span></div>
+      <div class="carimbo"><div class="carimbo-caixa" style="border-color:#8a5a00;color:#8a5a00">Em revisão<br><small>submetida em 25/11/2026</small></div></div>
+      <div><small>Criada por</small>Rui Moreira<br><span class="suave peq">24/11/2026 09:30</span></div>
+      <div><small>Submetida em</small>25/11/2026 08:45</div>
+      <div><small>Aprovada por</small>—</div>
+    </div>
+    <div class="linha"><div class="c2"><div class="caixa-tab rel"><i class="n ">3</i><h3>Parâmetros (6)</h3><table class="tab"><thead><tr><th>Parâmetro</th><th>Unidade</th><th>Mínimo</th><th>Nominal</th><th>Máximo</th><th>Faixa</th></tr></thead><tbody><tr><td><b>Pressão de compactação</b></td><td>bar</td><td class="num-c">440</td><td><b>470</b></td><td>500</td><td><span class="faixa"></span></td></tr><tr><td><b>Pressão de injeção</b></td><td>bar</td><td class="num-c">980</td><td><b>1030</b></td><td>1080</td><td><span class="faixa"></span></td></tr><tr><td><b>Temperatura do cilindro</b></td><td>°C</td><td>220</td><td><b>225</b></td><td>230</td><td><span class="faixa"></span></td></tr><tr><td><b>Temperatura do molde</b></td><td>°C</td><td>35</td><td><b>40</b></td><td>45</td><td><span class="faixa"></span></td></tr><tr><td><b>Tempo de arrefecimento</b></td><td>s</td><td>19</td><td><b>21</b></td><td>23</td><td><span class="faixa"></span></td></tr></tbody></table></div></div><div class="col">
+    <div class="painel esp rel"><i class="n ">4</i><h3 class="s">Decisão</h3><div class="campo rel"><label>Comentário</label><div class="entrada area">&nbsp;</div><p class="ajuda">Obrigatório para rejeitar. Opcional para aprovar.</p></div><div class="linha" style="gap:10px"><span class="btn p">Aprovar</span><span class="btn perigo">Rejeitar</span></div></div>
+    <div class="painel esp rel"><i class="n ">5</i><h3 class="s">Comparar</h3><div class="campo rel"><label>Com a versão</label><div class="entrada cheia sel">2 (aprovada)</div></div><span class="btn">Ver diferenças</span></div>
+    <div class="painel cinza rel"><i class="n ">6</i><h3 class="s">Em versões aprovadas</h3><p class="peq" style="margin:0 0 8px"><b>Em uso:</b> INJ-01, INJ-02</p><p style="margin:0 0 10px"><span class="btn peq">Enviar às máquinas (simulado)</span></p><p class="peq" style="margin:0"><b>Tornar obsoleta:</b> motivo obrigatório</p></div></div></div></div></div></div>
+<ol class="legenda-notas"><li><i class="n fora">1</i><span>Exportar a ficha da versão em PDF e a lista de parâmetros em CSV (RF28, RF29).</span></li><li><i class="n fora">2</i><span>Quadro de identificação, como na legenda de um desenho técnico: receita, produto, versão, autor e datas. O carimbo mostra o estado em texto e em cor (RI05).</span></li><li><i class="n fora">3</i><span>Tabela de parâmetros com mínimo, nominal e máximo. A faixa desenha a tolerância: a barra azul vai do mínimo ao máximo e o traço escuro marca o nominal.</span></li><li><i class="n fora">4</i><span>Painel de decisão, só para o Aprovador e só em versões em revisão. A rejeição exige comentário (RF13, RN05); quem criou a versão não decide (RF14, RN04). Pede confirmação (RI06).</span></li><li><i class="n fora">5</i><span>Comparar com outra versão da mesma receita (RF17, RI08).</span></li><li><i class="n fora">6</i><span>Numa versão aprovada aparecem, em vez da decisão, «Em uso» (máquinas, e o envio simulado RI13) e «Tornar obsoleta», que pede o motivo (RF15, RN05).</span></li></ol>
+</div></body></html>
