@@ -275,13 +275,18 @@ def test_rn16_parametro_desativado_nao_entra_em_versoes(sql):
 
 
 def test_conta_da_aplicacao_tem_privilegios_minimos(sql, bd_nome):
-    concessoes = " ".join(l[next(iter(l))] for l in sql.todos("SHOW GRANTS FOR 'gesrec_app'@'localhost'"))
-    for proibido in ("DROP", "ALTER", "CREATE", "ALL PRIVILEGES"):
-        assert proibido not in concessoes
-    # sem DELETE nas tabelas com histórico
-    assert re.search(r"DELETE ON `%s`\.`versao_parametro`" % bd_nome, concessoes)
-    assert not re.search(r"DELETE[^`]*ON `%s`\.`(receita|utilizador|execucao|auditoria)`" % bd_nome,
-                         concessoes)
+    for host in ("localhost", "%"):
+        concessoes = " ".join(
+            l[next(iter(l))] for l in sql.todos(
+                "SHOW GRANTS FOR 'gesrec_app'@%s", (host,)
+            )
+        )
+        for proibido in ("DROP", "ALTER", "CREATE", "ALL PRIVILEGES"):
+            assert proibido not in concessoes
+        # sem DELETE nas tabelas com histórico
+        assert re.search(r"DELETE ON `%s`\.`versao_parametro`" % bd_nome, concessoes)
+        assert not re.search(r"DELETE[^`]*ON `%s`\.`(receita|utilizador|execucao|auditoria)`" % bd_nome,
+                             concessoes)
 
 
 # ------------------------------------------------------------------ consultas

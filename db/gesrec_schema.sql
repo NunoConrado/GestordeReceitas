@@ -685,18 +685,31 @@ INSERT INTO auditoria (quando, id_utilizador, acao, entidade, id_entidade, detal
 -- numa instalação real deve ser trocada.
 -- ---------------------------------------------------------------------
 CREATE USER IF NOT EXISTS 'gesrec_app'@'localhost' IDENTIFIED BY 'Gesrec_App_2026';
+CREATE USER IF NOT EXISTS 'gesrec_app'@'%' IDENTIFIED BY 'Gesrec_App_2026';
 GRANT SELECT, INSERT, UPDATE ON gesrec.utilizador     TO 'gesrec_app'@'localhost';
+GRANT SELECT, INSERT, UPDATE ON gesrec.utilizador     TO 'gesrec_app'@'%';
 GRANT SELECT, INSERT, UPDATE ON gesrec.maquina        TO 'gesrec_app'@'localhost';
+GRANT SELECT, INSERT, UPDATE ON gesrec.maquina        TO 'gesrec_app'@'%';
 GRANT SELECT, INSERT, UPDATE ON gesrec.parametro      TO 'gesrec_app'@'localhost';
+GRANT SELECT, INSERT, UPDATE ON gesrec.parametro      TO 'gesrec_app'@'%';
 GRANT SELECT, INSERT, UPDATE ON gesrec.receita        TO 'gesrec_app'@'localhost';
+GRANT SELECT, INSERT, UPDATE ON gesrec.receita        TO 'gesrec_app'@'%';
 GRANT SELECT, INSERT, UPDATE ON gesrec.versao_receita TO 'gesrec_app'@'localhost';
+GRANT SELECT, INSERT, UPDATE ON gesrec.versao_receita TO 'gesrec_app'@'%';
 GRANT SELECT, INSERT, UPDATE, DELETE ON gesrec.versao_parametro TO 'gesrec_app'@'localhost';
+GRANT SELECT, INSERT, UPDATE, DELETE ON gesrec.versao_parametro TO 'gesrec_app'@'%';
 GRANT SELECT, INSERT, UPDATE ON gesrec.atribuicao     TO 'gesrec_app'@'localhost';
+GRANT SELECT, INSERT, UPDATE ON gesrec.atribuicao     TO 'gesrec_app'@'%';
 GRANT SELECT, INSERT, UPDATE ON gesrec.execucao       TO 'gesrec_app'@'localhost';
+GRANT SELECT, INSERT, UPDATE ON gesrec.execucao       TO 'gesrec_app'@'%';
 GRANT SELECT, INSERT         ON gesrec.auditoria      TO 'gesrec_app'@'localhost';
+GRANT SELECT, INSERT         ON gesrec.auditoria      TO 'gesrec_app'@'%';
 GRANT SELECT ON gesrec.vw_parametros_versao      TO 'gesrec_app'@'localhost';
+GRANT SELECT ON gesrec.vw_parametros_versao      TO 'gesrec_app'@'%';
 GRANT SELECT ON gesrec.vw_receitas_vigentes      TO 'gesrec_app'@'localhost';
+GRANT SELECT ON gesrec.vw_receitas_vigentes      TO 'gesrec_app'@'%';
 GRANT SELECT ON gesrec.vw_rastreabilidade_lote   TO 'gesrec_app'@'localhost';
+GRANT SELECT ON gesrec.vw_rastreabilidade_lote   TO 'gesrec_app'@'%';
 
 -- ---------------------------------------------------------------------
 -- 7. Consultas de demonstração
